@@ -1,0 +1,66 @@
+name: Submit a Physics Tool / Repository
+description: Recommend an open-source physics tool from any of the 13 supported platforms (GitHub, lab GitLabs, HepForge, ASCL, swMATH, PyPI/Conda, Julia/MATLAB, Zenodo, Hugging Face, journals, SourceForge, lab websites).
+title: "[Submit] <platform/name>"
+labels: ["submission", "enhancement"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Source Platform
+      options:
+        - GitHub (github.com/owner/repo)
+        - GitLab / Lab Forge (gitlab.cern.ch, git.ligo.org, gitlab.desy.de, ...)
+        - HepForge
+        - ASCL (Astrophysics Source Code Library)
+        - Physics Directory (Scikit-HEP / Astropy affiliated / Qiskit ecosystem / RSD)
+        - swMATH / zbMATH Open
+        - PyPI / Conda-Forge / Spack / Debian
+        - JuliaHub / MATLAB File Exchange
+        - Zenodo / Figshare Archive
+        - Hugging Face (Model / Dataset / Space)
+        - Peer-Reviewed Journal (JOSS / CPC / SciPost Physics Codebases)
+        - SourceForge
+        - Lab / Collaboration Website / Standalone Code
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Canonical URL or Repository Slug
+      description: "Example: scikit-hep/uproot5, https://gitlab.cern.ch/garfield/garfieldpp, or https://fluka.cern/"
+      placeholder: owner/repo or https://...
+    validations:
+      required: true
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Primary Physics Domain
+      options:
+        - Particle & High-Energy Physics
+        - Nuclear & Radiation Physics
+        - Accelerator & Beam Physics
+        - Astrophysics & Cosmology
+        - Gravitation, Relativity & Gravitational Waves
+        - Condensed Matter & Many-Body Physics
+        - Quantum Information & Computing
+        - Optics, Photonics & AMO Physics
+        - Plasma Physics & Fusion
+        - Fluid Dynamics, Turbulence & CFD
+        - Continuum Mechanics, FEM & Multiphysics
+        - Geophysics, Space & Atmospheric Physics
+        - Statistical, Nonlinear & Mathematical Physics
+        - AI4Physics & Scientific ML
+        - Instrumentation, DAQ & Data Analysis
+        - General Physics, Education & Curated Lists
+    validations:
+      required: true
+  - type: input
+    id: zh_summary
+    attributes:
+      label: Optional Chinese Summary (中文简介，可选)
+      placeholder: 一句话概括该工具的核心功能与适用场景
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional Notes (Optional)
+      placeholder: Key methods, experiments or file formats supported, the paper it accompanies, or why it belongs in OpenPhysIndex

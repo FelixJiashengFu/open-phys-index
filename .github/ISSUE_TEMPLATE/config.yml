@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Live OpenPhysIndex Web Atlas
+    url: https://felixjiashengfu.github.io/open-phys-index/
+    about: Search the catalog of open-source physics tools across 13 platforms before submitting a new entry.

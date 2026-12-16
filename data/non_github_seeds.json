@@ -1,0 +1,3778 @@
+[
+ {
+  "id": "academic:fluka",
+  "full_name": "academic:FLUKA",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://fluka.cern/",
+  "github_url": "",
+  "description": "Fully integrated Monte Carlo code for particle transport and interactions with matter, used for shielding, dosimetry, hadron therapy and detector design.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "Academic-Free",
+  "topics": [
+   "monte-carlo",
+   "radiation-transport",
+   "hadron-therapy",
+   "shielding",
+   "dosimetry"
+  ],
+  "homepage": "https://fluka.cern/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Register and download from https://fluka.cern/download",
+  "is_peer_reviewed": true,
+  "domains": [
+   "nuclear-radiation",
+   "hep-particle"
+  ],
+  "subcategories": [
+   "radiation-medical",
+   "detector-simulation"
+  ]
+ },
+ {
+  "id": "academic:phits",
+  "full_name": "academic:PHITS",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://phits.jaea.go.jp/",
+  "github_url": "",
+  "description": "Particle and Heavy Ion Transport code System from JAEA for Monte Carlo transport of all particles over wide energy ranges.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "Academic-Free",
+  "topics": [
+   "monte-carlo",
+   "radiation-transport",
+   "heavy-ion",
+   "dosimetry"
+  ],
+  "homepage": "https://phits.jaea.go.jp/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Request a license at https://phits.jaea.go.jp/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "nuclear-radiation"
+  ],
+  "subcategories": [
+   "radiation-medical",
+   "reactor-neutronics"
+  ]
+ },
+ {
+  "id": "academic:penelope",
+  "full_name": "academic:PENELOPE",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.oecd-nea.org/tools/abstract/detail/nea-1997",
+  "github_url": "",
+  "description": "Monte Carlo simulation of coupled electron-photon transport in arbitrary materials, distributed through the OECD/NEA Data Bank.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "Academic-Free",
+  "topics": [
+   "monte-carlo",
+   "electron-photon-transport",
+   "dosimetry",
+   "medical-physics"
+  ],
+  "homepage": "https://www.oecd-nea.org/tools/abstract/detail/nea-1997",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Request from the OECD/NEA Data Bank",
+  "is_peer_reviewed": true,
+  "domains": [
+   "nuclear-radiation"
+  ],
+  "subcategories": [
+   "radiation-medical"
+  ]
+ },
+ {
+  "id": "academic:srim",
+  "full_name": "academic:SRIM",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "http://www.srim.org/",
+  "github_url": "",
+  "description": "Stopping and Range of Ions in Matter: the TRIM Monte Carlo code for ion stopping powers, ranges and radiation damage.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Other",
+  "license": "Freeware",
+  "topics": [
+   "ion-stopping",
+   "ion-range",
+   "trim",
+   "radiation-damage",
+   "ion-implantation"
+  ],
+  "homepage": "http://www.srim.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from http://www.srim.org/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "nuclear-radiation",
+   "condensed-matter"
+  ],
+  "subcategories": [
+   "radiation-medical",
+   "band-structure-solids"
+  ]
+ },
+ {
+  "id": "academic:talys",
+  "full_name": "academic:TALYS",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://nds.iaea.org/talys/",
+  "github_url": "",
+  "description": "Nuclear reaction code for the analysis and prediction of nuclear reactions from 1 keV to 200 MeV, widely used to produce evaluated nuclear data.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "",
+  "topics": [
+   "nuclear-reactions",
+   "cross-sections",
+   "nuclear-data",
+   "optical-model"
+  ],
+  "homepage": "https://nds.iaea.org/talys/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://nds.iaea.org/talys/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "nuclear-radiation"
+  ],
+  "subcategories": [
+   "nuclear-structure",
+   "nuclear-data"
+  ]
+ },
+ {
+  "id": "academic:urqmd",
+  "full_name": "academic:UrQMD",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://itp.uni-frankfurt.de/~bleicher/index.html",
+  "github_url": "",
+  "description": "Ultra-relativistic Quantum Molecular Dynamics: microscopic transport model for heavy-ion collisions and hadronic cascades.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "",
+  "topics": [
+   "heavy-ion-collisions",
+   "transport-model",
+   "hadronic-cascade"
+  ],
+  "homepage": "https://itp.uni-frankfurt.de/~bleicher/index.html",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from the UrQMD homepage",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle",
+   "nuclear-radiation"
+  ],
+  "subcategories": [
+   "event-generators",
+   "nuclear-structure"
+  ]
+ },
+ {
+  "id": "academic:kshell",
+  "full_name": "academic:KSHELL",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://sites.google.com/alumni.tsukuba.ac.jp/kshell-nuclear/",
+  "github_url": "",
+  "description": "Thick-restart block Lanczos shell-model code for large-scale nuclear structure calculations on parallel machines.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "",
+  "topics": [
+   "shell-model",
+   "nuclear-structure",
+   "lanczos"
+  ],
+  "homepage": "https://sites.google.com/alumni.tsukuba.ac.jp/kshell-nuclear/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from the KSHELL homepage",
+  "is_peer_reviewed": true,
+  "domains": [
+   "nuclear-radiation"
+  ],
+  "subcategories": [
+   "nuclear-structure"
+  ]
+ },
+ {
+  "id": "academic:fastjet",
+  "full_name": "academic:FastJet",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://fastjet.fr/",
+  "github_url": "",
+  "description": "Fast implementations of sequential-recombination jet algorithms (anti-kt, Cambridge/Aachen, kt) plus jet substructure tools for collider physics.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-2.0",
+  "topics": [
+   "jet-clustering",
+   "anti-kt",
+   "particle-physics",
+   "lhc"
+  ],
+  "homepage": "https://fastjet.fr/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://fastjet.fr/ (or pip install fastjet)",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "event-generators",
+   "hep-analysis"
+  ]
+ },
+ {
+  "id": "academic:powheg-box",
+  "full_name": "academic:POWHEG-BOX",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://powhegbox.mib.infn.it/",
+  "github_url": "",
+  "description": "Framework for matching NLO QCD calculations with parton showers via the POWHEG method, with a library of collider processes.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "",
+  "topics": [
+   "nlo",
+   "parton-shower",
+   "matching",
+   "collider-phenomenology"
+  ],
+  "homepage": "https://powhegbox.mib.infn.it/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Checkout via SVN from https://powhegbox.mib.infn.it/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "event-generators"
+  ]
+ },
+ {
+  "id": "academic:feynarts",
+  "full_name": "academic:FeynArts",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://feynarts.de/",
+  "github_url": "",
+  "description": "Mathematica package for generating and visualizing Feynman diagrams and amplitudes; companion to FormCalc and LoopTools.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Mathematica",
+  "license": "LGPL-3.0",
+  "topics": [
+   "feynman-diagrams",
+   "mathematica",
+   "one-loop",
+   "amplitudes"
+  ],
+  "homepage": "https://feynarts.de/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://feynarts.de/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "amplitudes-loops"
+  ]
+ },
+ {
+  "id": "academic:formcalc",
+  "full_name": "academic:FormCalc",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://feynarts.de/formcalc/",
+  "github_url": "",
+  "description": "Mathematica/FORM package that simplifies tree and one-loop Feynman amplitudes from FeynArts and generates Fortran code for cross sections.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Mathematica",
+  "license": "LGPL-3.0",
+  "topics": [
+   "one-loop",
+   "form",
+   "amplitudes",
+   "cross-sections"
+  ],
+  "homepage": "https://feynarts.de/formcalc/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://feynarts.de/formcalc/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "amplitudes-loops"
+  ]
+ },
+ {
+  "id": "academic:looptools",
+  "full_name": "academic:LoopTools",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://feynarts.de/looptools/",
+  "github_url": "",
+  "description": "Library for the numerical evaluation of scalar and tensor one-loop integrals, with Fortran, C++ and Mathematica interfaces.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "LGPL-3.0",
+  "topics": [
+   "one-loop-integrals",
+   "passarino-veltman",
+   "fortran"
+  ],
+  "homepage": "https://feynarts.de/looptools/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://feynarts.de/looptools/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "amplitudes-loops"
+  ]
+ },
+ {
+  "id": "academic:micromegas",
+  "full_name": "academic:micrOMEGAs",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://lapth.cnrs.fr/micromegas/",
+  "github_url": "",
+  "description": "Code for dark-matter relic density, direct and indirect detection rates in generic BSM models.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "",
+  "topics": [
+   "dark-matter",
+   "relic-density",
+   "direct-detection",
+   "bsm"
+  ],
+  "homepage": "https://lapth.cnrs.fr/micromegas/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://lapth.cnrs.fr/micromegas/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "pheno-bsm"
+  ]
+ },
+ {
+  "id": "academic:feynrules",
+  "full_name": "academic:FeynRules",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://feynrules.irmp.ucl.ac.be/",
+  "github_url": "",
+  "description": "Mathematica package that derives Feynman rules from a Lagrangian and exports UFO models for event generators.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Mathematica",
+  "license": "",
+  "topics": [
+   "lagrangian",
+   "feynman-rules",
+   "ufo",
+   "bsm"
+  ],
+  "homepage": "https://feynrules.irmp.ucl.ac.be/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://feynrules.irmp.ucl.ac.be/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "pheno-bsm",
+   "amplitudes-loops"
+  ]
+ },
+ {
+  "id": "academic:globes",
+  "full_name": "academic:GLoBES",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.mpi-hd.mpg.de/personalhomes/globes/",
+  "github_url": "",
+  "description": "General Long Baseline Experiment Simulator for neutrino oscillation experiments and their physics reach.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "GPL-2.0",
+  "topics": [
+   "neutrino-oscillation",
+   "long-baseline",
+   "sensitivity"
+  ],
+  "homepage": "https://www.mpi-hd.mpg.de/personalhomes/globes/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from the GLoBES homepage",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "neutrino-astroparticle"
+  ]
+ },
+ {
+  "id": "academic:openqcd",
+  "full_name": "academic:openQCD",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://luscher.web.cern.ch/luscher/openQCD/",
+  "github_url": "",
+  "description": "Lattice QCD simulation package with open boundary conditions, HMC and RHMC for O(a)-improved Wilson quarks.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "GPL-2.0",
+  "topics": [
+   "lattice-qcd",
+   "hmc",
+   "wilson-fermions"
+  ],
+  "homepage": "https://luscher.web.cern.ch/luscher/openQCD/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download tarball from the openQCD homepage",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "lattice-qcd"
+  ]
+ },
+ {
+  "id": "academic:gambit",
+  "full_name": "academic:GAMBIT",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://gambitbsm.org/",
+  "github_url": "",
+  "description": "Global and Modular BSM Inference Tool for combined global fits of new-physics models to collider, flavour and astroparticle data.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "BSD-3-Clause",
+  "topics": [
+   "global-fits",
+   "bsm",
+   "dark-matter",
+   "scanning"
+  ],
+  "homepage": "https://gambitbsm.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://gambitbsm.org/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle",
+   "ai4physics"
+  ],
+  "subcategories": [
+   "pheno-bsm",
+   "sbi-bayesian"
+  ]
+ },
+ {
+  "id": "academic:mcfm",
+  "full_name": "academic:MCFM",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://mcfm.fnal.gov/",
+  "github_url": "",
+  "description": "Monte Carlo for FeMtobarn processes: parton-level NLO/NNLO predictions for hadron collider processes.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "GPL-3.0",
+  "topics": [
+   "nlo",
+   "nnlo",
+   "parton-level",
+   "collider"
+  ],
+  "homepage": "https://mcfm.fnal.gov/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://mcfm.fnal.gov/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "event-generators",
+   "amplitudes-loops"
+  ]
+ },
+ {
+  "id": "academic:qgraf",
+  "full_name": "academic:QGRAF",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "http://cfif.ist.utl.pt/~paulo/qgraf.html",
+  "github_url": "",
+  "description": "Efficient Feynman diagram generator for multi-loop calculations.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "",
+  "topics": [
+   "feynman-diagrams",
+   "diagram-generation",
+   "multiloop"
+  ],
+  "homepage": "http://cfif.ist.utl.pt/~paulo/qgraf.html",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from the QGRAF homepage",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "amplitudes-loops"
+  ]
+ },
+ {
+  "id": "academic:litered",
+  "full_name": "academic:LiteRed",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.inp.nsk.su/~lee/programs/LiteRed/",
+  "github_url": "",
+  "description": "Mathematica package for heuristic IBP reduction of multiloop Feynman integrals to master integrals.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Mathematica",
+  "license": "",
+  "topics": [
+   "ibp-reduction",
+   "master-integrals",
+   "multiloop"
+  ],
+  "homepage": "https://www.inp.nsk.su/~lee/programs/LiteRed/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from the LiteRed homepage",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "amplitudes-loops"
+  ]
+ },
+ {
+  "id": "academic:feyngame",
+  "full_name": "academic:FeynGame",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://web.physik.rwth-aachen.de/user/harlander/software/feyngame/",
+  "github_url": "",
+  "description": "Java tool for drawing Feynman diagrams and learning about them in a game-like setting.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Java",
+  "license": "",
+  "topics": [
+   "feynman-diagrams",
+   "drawing",
+   "physics-education"
+  ],
+  "homepage": "https://web.physik.rwth-aachen.de/user/harlander/software/feyngame/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download jar from the FeynGame homepage",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle",
+   "general-education"
+  ],
+  "subcategories": [
+   "amplitudes-loops",
+   "edu-simulations"
+  ]
+ },
+ {
+  "id": "academic:cernlib",
+  "full_name": "academic:CERNLIB",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://cernlib.web.cern.ch/",
+  "github_url": "",
+  "description": "Historic CERN Program Library (PAW, MINUIT, GEANT3, HBOOK) that underpinned decades of HEP analysis.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "GPL-2.0",
+  "topics": [
+   "paw",
+   "minuit",
+   "geant3",
+   "legacy"
+  ],
+  "homepage": "https://cernlib.web.cern.ch/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download archive from https://cernlib.web.cern.ch/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle",
+   "instrumentation-data"
+  ],
+  "subcategories": [
+   "hep-analysis",
+   "fitting-uncertainty"
+  ]
+ },
+ {
+  "id": "academic:elegant",
+  "full_name": "academic:elegant",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.aps.anl.gov/Accelerator-Operations-Physics/Software",
+  "github_url": "",
+  "description": "ELEctron Generation ANd Tracking: 6D tracking and lattice optimization for linacs and storage rings from Argonne APS.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "",
+  "topics": [
+   "particle-tracking",
+   "lattice-optimization",
+   "storage-ring",
+   "linac"
+  ],
+  "homepage": "https://www.aps.anl.gov/Accelerator-Operations-Physics/Software",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from the APS software page",
+  "is_peer_reviewed": true,
+  "domains": [
+   "accelerator-beam"
+  ],
+  "subcategories": [
+   "beam-dynamics",
+   "light-sources-fel"
+  ]
+ },
+ {
+  "id": "academic:spectra",
+  "full_name": "academic:SPECTRA",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://spectrax.org/spectra/",
+  "github_url": "",
+  "description": "Computes synchrotron radiation characteristics (flux, brilliance, power) from bending magnets, wigglers and undulators.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "",
+  "topics": [
+   "synchrotron-radiation",
+   "undulator",
+   "brilliance"
+  ],
+  "homepage": "https://spectrax.org/spectra/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://spectrax.org/spectra/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "accelerator-beam"
+  ],
+  "subcategories": [
+   "light-sources-fel"
+  ]
+ },
+ {
+  "id": "academic:lcode",
+  "full_name": "academic:LCODE",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://lcode.info/",
+  "github_url": "",
+  "description": "Quasistatic code for simulating plasma wakefield acceleration driven by particle beams or lasers.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "",
+  "topics": [
+   "plasma-wakefield",
+   "quasistatic",
+   "pwfa"
+  ],
+  "homepage": "https://lcode.info/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://lcode.info/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "accelerator-beam",
+   "plasma-fusion"
+  ],
+  "subcategories": [
+   "laser-plasma-accel",
+   "pic-kinetic"
+  ]
+ },
+ {
+  "id": "academic:flash",
+  "full_name": "academic:FLASH",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://flash.rochester.edu/site/flashcode/",
+  "github_url": "",
+  "description": "Publicly available adaptive-mesh multiphysics code for astrophysics and high-energy-density physics, maintained at the University of Rochester.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "",
+  "topics": [
+   "amr",
+   "hydrodynamics",
+   "mhd",
+   "hedp",
+   "supernova"
+  ],
+  "homepage": "https://flash.rochester.edu/site/flashcode/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Request access at https://flash.rochester.edu/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "astro-cosmo",
+   "plasma-fusion"
+  ],
+  "subcategories": [
+   "astro-simulation",
+   "plasma-diagnostics"
+  ]
+ },
+ {
+  "id": "academic:pluto",
+  "full_name": "academic:PLUTO",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "http://plutocode.ph.unito.it/",
+  "github_url": "",
+  "description": "Modular Godunov-type code for (relativistic) hydrodynamics and MHD in astrophysical fluid dynamics.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "",
+  "topics": [
+   "mhd",
+   "hydrodynamics",
+   "relativistic",
+   "astrophysical-fluid"
+  ],
+  "homepage": "http://plutocode.ph.unito.it/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from http://plutocode.ph.unito.it/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "astro-cosmo",
+   "plasma-fusion"
+  ],
+  "subcategories": [
+   "astro-simulation",
+   "mhd-equilibrium"
+  ]
+ },
+ {
+  "id": "academic:heasoft",
+  "full_name": "academic:HEASoft",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://heasarc.gsfc.nasa.gov/docs/software/heasoft/",
+  "github_url": "",
+  "description": "NASA HEASARC software suite for X-ray and gamma-ray astronomy, including XSPEC spectral fitting and FTOOLS.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "",
+  "topics": [
+   "x-ray-astronomy",
+   "xspec",
+   "ftools",
+   "nasa"
+  ],
+  "homepage": "https://heasarc.gsfc.nasa.gov/docs/software/heasoft/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://heasarc.gsfc.nasa.gov/lheasoft/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "astro-cosmo"
+  ],
+  "subcategories": [
+   "radio-highenergy-instr"
+  ]
+ },
+ {
+  "id": "academic:casa",
+  "full_name": "academic:CASA",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://casa.nrao.edu/",
+  "github_url": "",
+  "description": "Common Astronomy Software Applications from NRAO/ESO/NAOJ for calibration and imaging of radio interferometer data (ALMA, VLA).",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "",
+  "topics": [
+   "radio-astronomy",
+   "interferometry",
+   "alma",
+   "vla"
+  ],
+  "homepage": "https://casa.nrao.edu/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "pip install casatools casatasks",
+  "is_peer_reviewed": true,
+  "domains": [
+   "astro-cosmo"
+  ],
+  "subcategories": [
+   "radio-highenergy-instr"
+  ]
+ },
+ {
+  "id": "academic:topcat",
+  "full_name": "academic:TOPCAT",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.star.bris.ac.uk/~mbt/topcat/",
+  "github_url": "",
+  "description": "Interactive viewer and editor for tabular astronomical data with VO access, cross-matching and high-dimensional plotting.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Java",
+  "license": "",
+  "topics": [
+   "astronomy",
+   "votable",
+   "cross-match",
+   "visualization"
+  ],
+  "homepage": "https://www.star.bris.ac.uk/~mbt/topcat/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download topcat-full.jar from the TOPCAT homepage",
+  "is_peer_reviewed": true,
+  "domains": [
+   "astro-cosmo",
+   "general-education"
+  ],
+  "subcategories": [
+   "astro-core",
+   "physics-viz"
+  ]
+ },
+ {
+  "id": "academic:chianti",
+  "full_name": "academic:CHIANTI",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.chiantidatabase.org/",
+  "github_url": "",
+  "description": "Atomic database and software for spectroscopic diagnostics of astrophysical plasmas, especially the solar corona.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "IDL",
+  "license": "",
+  "topics": [
+   "atomic-database",
+   "solar-spectroscopy",
+   "emission-lines"
+  ],
+  "homepage": "https://www.chiantidatabase.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download CHIANTI (Python access: pip install fiasco)",
+  "is_peer_reviewed": true,
+  "domains": [
+   "optics-amo",
+   "geo-space"
+  ],
+  "subcategories": [
+   "atomic-spectra",
+   "solar-heliophysics"
+  ]
+ },
+ {
+  "id": "academic:solarsoft",
+  "full_name": "academic:SolarSoft",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.lmsal.com/solarsoft/",
+  "github_url": "",
+  "description": "Community IDL library for solar physics data analysis covering missions such as SDO, SOHO, Hinode and RHESSI.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "IDL",
+  "license": "",
+  "topics": [
+   "solar-physics",
+   "idl",
+   "sdo",
+   "instrument-calibration"
+  ],
+  "homepage": "https://www.lmsal.com/solarsoft/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Install via the SolarSoft (SSW) installer",
+  "is_peer_reviewed": true,
+  "domains": [
+   "geo-space"
+  ],
+  "subcategories": [
+   "solar-heliophysics"
+  ]
+ },
+ {
+  "id": "academic:spedas",
+  "full_name": "academic:SPEDAS",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "http://spedas.org/",
+  "github_url": "",
+  "description": "Space Physics Environment Data Analysis Software (IDL) for multi-mission magnetospheric and heliospheric data.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "IDL",
+  "license": "",
+  "topics": [
+   "space-physics",
+   "themis",
+   "mms",
+   "space-plasma"
+  ],
+  "homepage": "http://spedas.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from http://spedas.org/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "geo-space"
+  ],
+  "subcategories": [
+   "space-magnetosphere"
+  ]
+ },
+ {
+  "id": "academic:iri",
+  "full_name": "academic:IRI",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://irimodel.org/",
+  "github_url": "",
+  "description": "International Reference Ionosphere: COSPAR/URSI empirical model of ionospheric densities and temperatures.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "",
+  "topics": [
+   "ionosphere",
+   "empirical-model",
+   "electron-density"
+  ],
+  "homepage": "https://irimodel.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download Fortran source from https://irimodel.org/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "geo-space"
+  ],
+  "subcategories": [
+   "space-magnetosphere"
+  ]
+ },
+ {
+  "id": "academic:einstein-toolkit",
+  "full_name": "academic:Einstein Toolkit",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://einsteintoolkit.org/",
+  "github_url": "",
+  "description": "Community infrastructure for relativistic astrophysics and numerical relativity built on the Cactus framework.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "",
+  "topics": [
+   "numerical-relativity",
+   "cactus",
+   "grmhd",
+   "binary-black-holes"
+  ],
+  "homepage": "https://einsteintoolkit.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Use GetComponents per https://einsteintoolkit.org/download.html",
+  "is_peer_reviewed": true,
+  "domains": [
+   "gravitation-gw"
+  ],
+  "subcategories": [
+   "numerical-relativity"
+  ]
+ },
+ {
+  "id": "academic:xact",
+  "full_name": "academic:xAct",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.xact.es/",
+  "github_url": "",
+  "description": "Suite of Mathematica packages for fast abstract tensor computer algebra in general relativity and field theory.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Mathematica",
+  "license": "",
+  "topics": [
+   "tensor-calculus",
+   "general-relativity",
+   "perturbation-theory"
+  ],
+  "homepage": "https://www.xact.es/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://www.xact.es/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "stat-nonlinear",
+   "gravitation-gw"
+  ],
+  "subcategories": [
+   "symbolic-math-physics",
+   "gr-tools-blackholes"
+  ]
+ },
+ {
+  "id": "academic:bhptoolkit",
+  "full_name": "academic:BHPToolkit",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://bhptoolkit.org/",
+  "github_url": "",
+  "description": "Black Hole Perturbation Toolkit: open codes and data for Teukolsky, self-force and EMRI waveform calculations.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Mathematica",
+  "license": "",
+  "topics": [
+   "black-hole-perturbation",
+   "teukolsky",
+   "self-force",
+   "emri"
+  ],
+  "homepage": "https://bhptoolkit.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "See https://bhptoolkit.org/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "gravitation-gw"
+  ],
+  "subcategories": [
+   "waveforms-pn",
+   "gr-tools-blackholes"
+  ]
+ },
+ {
+  "id": "academic:sagemanifolds",
+  "full_name": "academic:SageManifolds",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://sagemanifolds.obspm.fr/",
+  "github_url": "",
+  "description": "Differential geometry and tensor calculus on manifolds within SageMath, with general relativity examples.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Python",
+  "license": "GPL-2.0",
+  "topics": [
+   "differential-geometry",
+   "tensor-calculus",
+   "general-relativity"
+  ],
+  "homepage": "https://sagemanifolds.obspm.fr/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Included in SageMath",
+  "is_peer_reviewed": true,
+  "domains": [
+   "stat-nonlinear",
+   "gravitation-gw"
+  ],
+  "subcategories": [
+   "symbolic-math-physics",
+   "gr-tools-blackholes"
+  ]
+ },
+ {
+  "id": "academic:berkeleygw",
+  "full_name": "academic:BerkeleyGW",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://berkeleygw.org/",
+  "github_url": "",
+  "description": "Massively parallel GW and GW plus Bethe-Salpeter equation code for quasiparticle and optical properties of materials.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "BSD-3-Clause",
+  "topics": [
+   "gw-approximation",
+   "bethe-salpeter",
+   "excitons",
+   "quasiparticles"
+  ],
+  "homepage": "https://berkeleygw.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://berkeleygw.org/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "condensed-matter"
+  ],
+  "subcategories": [
+   "band-structure-solids"
+  ]
+ },
+ {
+  "id": "academic:epw",
+  "full_name": "academic:EPW",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://epw-code.org/",
+  "github_url": "",
+  "description": "Electron-phonon coupling with Wannier functions for transport, superconductivity and phonon-assisted processes.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "GPL-2.0",
+  "topics": [
+   "electron-phonon",
+   "wannier",
+   "superconductivity"
+  ],
+  "homepage": "https://epw-code.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Bundled with Quantum ESPRESSO",
+  "is_peer_reviewed": true,
+  "domains": [
+   "condensed-matter"
+  ],
+  "subcategories": [
+   "band-structure-solids",
+   "magnetism-superconductivity"
+  ]
+ },
+ {
+  "id": "academic:alps",
+  "full_name": "academic:ALPS",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://alps.comp-phys.org/",
+  "github_url": "",
+  "description": "Algorithms and Libraries for Physics Simulations: QMC, DMRG and exact diagonalization for strongly correlated lattice models.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "",
+  "topics": [
+   "quantum-monte-carlo",
+   "dmrg",
+   "exact-diagonalization",
+   "lattice-models"
+  ],
+  "homepage": "https://alps.comp-phys.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "See https://alps.comp-phys.org/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "condensed-matter"
+  ],
+  "subcategories": [
+   "qmc-manybody",
+   "tensor-networks"
+  ]
+ },
+ {
+  "id": "academic:oommf",
+  "full_name": "academic:OOMMF",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://math.nist.gov/oommf/",
+  "github_url": "",
+  "description": "NIST Object Oriented MicroMagnetic Framework for solving the Landau-Lifshitz-Gilbert equation.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "Public Domain",
+  "topics": [
+   "micromagnetics",
+   "llg",
+   "magnetization"
+  ],
+  "homepage": "https://math.nist.gov/oommf/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://math.nist.gov/oommf/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "condensed-matter"
+  ],
+  "subcategories": [
+   "magnetism-superconductivity"
+  ]
+ },
+ {
+  "id": "academic:gpelab",
+  "full_name": "academic:GPELab",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://gpelab.math.cnrs.fr/",
+  "github_url": "",
+  "description": "MATLAB toolbox for ground states and dynamics of Gross-Pitaevskii equations for Bose-Einstein condensates.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "MATLAB",
+  "license": "",
+  "topics": [
+   "gross-pitaevskii",
+   "bose-einstein-condensate",
+   "matlab"
+  ],
+  "homepage": "https://gpelab.math.cnrs.fr/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://gpelab.math.cnrs.fr/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "optics-amo"
+  ],
+  "subcategories": [
+   "cold-atoms-quantum-optics"
+  ]
+ },
+ {
+  "id": "academic:nist-atomic-spectra-database",
+  "full_name": "academic:NIST Atomic Spectra Database",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://physics.nist.gov/asd",
+  "github_url": "",
+  "description": "Critically evaluated atomic energy levels, wavelengths and transition probabilities from NIST.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Other",
+  "license": "Public Domain",
+  "topics": [
+   "atomic-spectra",
+   "energy-levels",
+   "transition-probabilities"
+  ],
+  "homepage": "https://physics.nist.gov/asd",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Query online at https://physics.nist.gov/asd",
+  "is_peer_reviewed": true,
+  "domains": [
+   "optics-amo"
+  ],
+  "subcategories": [
+   "atomic-spectra"
+  ]
+ },
+ {
+  "id": "academic:autostructure",
+  "full_name": "academic:AUTOSTRUCTURE",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://amdpp.phys.strath.ac.uk/autos/",
+  "github_url": "",
+  "description": "General program for atomic structure, radiative and collisional rates used in plasma modeling (ADAS/AMDPP).",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "",
+  "topics": [
+   "atomic-structure",
+   "dielectronic-recombination",
+   "plasma-modeling"
+  ],
+  "homepage": "https://amdpp.phys.strath.ac.uk/autos/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://amdpp.phys.strath.ac.uk/autos/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "optics-amo",
+   "plasma-fusion"
+  ],
+  "subcategories": [
+   "atomic-spectra",
+   "plasma-diagnostics"
+  ]
+ },
+ {
+  "id": "academic:gene",
+  "full_name": "academic:GENE",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://genecode.org/",
+  "github_url": "",
+  "description": "Gyrokinetic Electromagnetic Numerical Experiment for microturbulence in tokamaks and stellarators.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "",
+  "topics": [
+   "gyrokinetics",
+   "turbulence",
+   "tokamak",
+   "stellarator"
+  ],
+  "homepage": "https://genecode.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Request access at https://genecode.org/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "plasma-fusion"
+  ],
+  "subcategories": [
+   "gyrokinetic-transport"
+  ]
+ },
+ {
+  "id": "academic:bolsig+",
+  "full_name": "academic:BOLSIG+",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.bolsig.laplace.univ-tlse.fr/",
+  "github_url": "",
+  "description": "Boltzmann equation solver for electron transport coefficients and rate coefficients in weakly ionized gases.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Other",
+  "license": "Freeware",
+  "topics": [
+   "boltzmann-solver",
+   "electron-transport",
+   "low-temperature-plasma"
+  ],
+  "homepage": "https://www.bolsig.laplace.univ-tlse.fr/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://www.bolsig.laplace.univ-tlse.fr/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "plasma-fusion"
+  ],
+  "subcategories": [
+   "plasma-diagnostics"
+  ]
+ },
+ {
+  "id": "academic:lxcat",
+  "full_name": "academic:LXCat",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://lxcat.net/",
+  "github_url": "",
+  "description": "Open-access platform of electron and ion scattering cross sections and swarm data for low-temperature plasma modeling.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Other",
+  "license": "",
+  "topics": [
+   "cross-sections",
+   "low-temperature-plasma",
+   "swarm-data"
+  ],
+  "homepage": "https://lxcat.net/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Query online at https://lxcat.net/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "plasma-fusion"
+  ],
+  "subcategories": [
+   "plasma-diagnostics"
+  ]
+ },
+ {
+  "id": "academic:basilisk",
+  "full_name": "academic:Basilisk",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "http://basilisk.fr/",
+  "github_url": "",
+  "description": "Free-software program for adaptive Cartesian-mesh solutions of PDEs, notably interfacial and multiphase flows (successor to Gerris).",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "GPL-3.0",
+  "topics": [
+   "adaptive-mesh",
+   "quadtree",
+   "volume-of-fluid",
+   "navier-stokes"
+  ],
+  "homepage": "http://basilisk.fr/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "darcs get http://basilisk.fr/basilisk",
+  "is_peer_reviewed": true,
+  "domains": [
+   "fluids-cfd"
+  ],
+  "subcategories": [
+   "cfd-solvers",
+   "multiphase-combustion"
+  ]
+ },
+ {
+  "id": "academic:xfoil",
+  "full_name": "academic:XFOIL",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://web.mit.edu/drela/Public/web/xfoil/",
+  "github_url": "",
+  "description": "Interactive program for the design and analysis of subsonic isolated airfoils with viscous boundary-layer coupling.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "GPL-2.0",
+  "topics": [
+   "airfoil",
+   "panel-method",
+   "boundary-layer",
+   "aerodynamics"
+  ],
+  "homepage": "https://web.mit.edu/drela/Public/web/xfoil/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from the MIT XFOIL page",
+  "is_peer_reviewed": true,
+  "domains": [
+   "fluids-cfd"
+  ],
+  "subcategories": [
+   "aero-gas-dynamics"
+  ]
+ },
+ {
+  "id": "academic:avl",
+  "full_name": "academic:AVL",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://web.mit.edu/drela/Public/web/avl/",
+  "github_url": "",
+  "description": "Athena Vortex Lattice: aerodynamic and flight-dynamic analysis of rigid aircraft.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "GPL-2.0",
+  "topics": [
+   "vortex-lattice",
+   "flight-dynamics",
+   "aerodynamics"
+  ],
+  "homepage": "https://web.mit.edu/drela/Public/web/avl/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from the MIT AVL page",
+  "is_peer_reviewed": true,
+  "domains": [
+   "fluids-cfd"
+  ],
+  "subcategories": [
+   "aero-gas-dynamics"
+  ]
+ },
+ {
+  "id": "academic:roms",
+  "full_name": "academic:ROMS",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.myroms.org/",
+  "github_url": "",
+  "description": "Regional Ocean Modeling System: free-surface, terrain-following primitive-equation ocean model.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "",
+  "topics": [
+   "ocean-model",
+   "primitive-equations",
+   "data-assimilation"
+  ],
+  "homepage": "https://www.myroms.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Register and checkout from https://www.myroms.org/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "geo-space",
+   "fluids-cfd"
+  ],
+  "subcategories": [
+   "atmos-ocean-climate"
+  ]
+ },
+ {
+  "id": "academic:calculix",
+  "full_name": "academic:CalculiX",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "http://www.calculix.de/",
+  "github_url": "",
+  "description": "Three-dimensional structural finite-element program with an Abaqus-like input format.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "GPL-2.0",
+  "topics": [
+   "finite-element",
+   "structural-analysis",
+   "thermal"
+  ],
+  "homepage": "http://www.calculix.de/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from http://www.calculix.de/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "continuum-multiphysics"
+  ],
+  "subcategories": [
+   "solid-structural",
+   "fem-pde-frameworks"
+  ]
+ },
+ {
+  "id": "academic:seismic-unix",
+  "full_name": "academic:Seismic Unix",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://wiki.seismic-unix.org/",
+  "github_url": "",
+  "description": "Colorado School of Mines seismic processing and research environment.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "",
+  "topics": [
+   "seismic-processing",
+   "reflection-seismology"
+  ],
+  "homepage": "https://wiki.seismic-unix.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://wiki.seismic-unix.org/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "geo-space"
+  ],
+  "subcategories": [
+   "seismology-geodynamics",
+   "geophysical-inversion"
+  ]
+ },
+ {
+  "id": "academic:field-ii",
+  "full_name": "academic:Field II",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://field-ii.dk/",
+  "github_url": "",
+  "description": "Program for simulating ultrasound transducer fields and imaging based on linear acoustics.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "MATLAB",
+  "license": "",
+  "topics": [
+   "ultrasound",
+   "acoustic-field",
+   "transducer"
+  ],
+  "homepage": "https://field-ii.dk/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://field-ii.dk/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "continuum-multiphysics"
+  ],
+  "subcategories": [
+   "acoustics-vibration"
+  ]
+ },
+ {
+  "id": "academic:phet-interactive-simulations",
+  "full_name": "academic:PhET Interactive Simulations",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://phet.colorado.edu/",
+  "github_url": "",
+  "description": "University of Colorado Boulder's free interactive physics and science simulations for teaching and learning.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "JavaScript",
+  "license": "GPL-3.0",
+  "topics": [
+   "physics-education",
+   "interactive-simulation",
+   "html5"
+  ],
+  "homepage": "https://phet.colorado.edu/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Use online at https://phet.colorado.edu/ (source: github.com/phetsims)",
+  "is_peer_reviewed": true,
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "edu-simulations"
+  ]
+ },
+ {
+  "id": "academic:open-source-physics",
+  "full_name": "academic:Open Source Physics",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.compadre.org/osp/",
+  "github_url": "",
+  "description": "Open Source Physics library and curricular simulations for computational physics education.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Java",
+  "license": "GPL-3.0",
+  "topics": [
+   "physics-education",
+   "java",
+   "ejs",
+   "simulations"
+  ],
+  "homepage": "https://www.compadre.org/osp/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://www.compadre.org/osp/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "general-education"
+  ],
+  "subcategories": [
+   "edu-simulations"
+  ]
+ },
+ {
+  "id": "academic:dave",
+  "full_name": "academic:DAVE",
+  "platform": "academic-web",
+  "source": "academic",
+  "url": "https://www.ncnr.nist.gov/dave/",
+  "github_url": "",
+  "description": "NIST Data Analysis and Visualization Environment for neutron scattering data.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "IDL",
+  "license": "",
+  "topics": [
+   "neutron-scattering",
+   "data-reduction",
+   "inelastic"
+  ],
+  "homepage": "https://www.ncnr.nist.gov/dave/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://www.ncnr.nist.gov/dave/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "instrumentation-data"
+  ],
+  "subcategories": [
+   "scattering-imaging"
+  ]
+ },
+ {
+  "id": "gitlab:qef/q-e",
+  "full_name": "gitlab:QEF/q-e",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.com/QEF/q-e",
+  "github_url": "",
+  "description": "Quantum ESPRESSO: integrated suite for plane-wave DFT electronic-structure calculations and materials modeling.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "GPL-2.0",
+  "topics": [
+   "dft",
+   "plane-wave",
+   "pseudopotentials",
+   "phonons"
+  ],
+  "homepage": "https://gitlab.com/QEF/q-e",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "git clone https://gitlab.com/QEF/q-e.git",
+  "is_peer_reviewed": true,
+  "domains": [
+   "condensed-matter"
+  ],
+  "subcategories": [
+   "band-structure-solids"
+  ]
+ },
+ {
+  "id": "gitlab:octopus-code/octopus",
+  "full_name": "gitlab:octopus-code/octopus",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.com/octopus-code/octopus",
+  "github_url": "",
+  "description": "Real-space, real-time TDDFT code for electron-ion dynamics and light-matter interaction.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "GPL-2.0",
+  "topics": [
+   "tddft",
+   "real-space",
+   "light-matter",
+   "electron-dynamics"
+  ],
+  "homepage": "https://gitlab.com/octopus-code/octopus",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "git clone https://gitlab.com/octopus-code/octopus.git",
+  "is_peer_reviewed": true,
+  "domains": [
+   "condensed-matter",
+   "optics-amo"
+  ],
+  "subcategories": [
+   "band-structure-solids",
+   "em-solvers"
+  ]
+ },
+ {
+  "id": "gitlab:hepcedar/lhapdf",
+  "full_name": "gitlab:hepcedar/lhapdf",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.com/hepcedar/lhapdf",
+  "github_url": "",
+  "description": "Standard library for parton distribution function interpolation and access used by HEP event generators.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-3.0",
+  "topics": [
+   "parton-distribution-functions",
+   "interpolation",
+   "lhc"
+  ],
+  "homepage": "https://gitlab.com/hepcedar/lhapdf",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "pip install lhapdf (or build from source)",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "pheno-bsm"
+  ]
+ },
+ {
+  "id": "gitlab:hepcedar/rivet",
+  "full_name": "gitlab:hepcedar/rivet",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.com/hepcedar/rivet",
+  "github_url": "",
+  "description": "Robust Independent Validation of Experiment and Theory: preserved analyses for validating MC event generators.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-3.0",
+  "topics": [
+   "mc-validation",
+   "analysis-preservation",
+   "lhc"
+  ],
+  "homepage": "https://gitlab.com/hepcedar/rivet",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "See https://rivet.hepforge.org/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "event-generators",
+   "hep-analysis"
+  ]
+ },
+ {
+  "id": "gitlab:hepcedar/yoda",
+  "full_name": "gitlab:hepcedar/yoda",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.com/hepcedar/yoda",
+  "github_url": "",
+  "description": "Lightweight histogramming and data-analysis library used by Rivet and Professor.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-3.0",
+  "topics": [
+   "histograms",
+   "data-analysis",
+   "rivet"
+  ],
+  "homepage": "https://gitlab.com/hepcedar/yoda",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "pip install yoda",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "hep-analysis"
+  ]
+ },
+ {
+  "id": "gitlab:sherpa-team/sherpa",
+  "full_name": "gitlab:sherpa-team/sherpa",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.com/sherpa-team/sherpa",
+  "github_url": "",
+  "description": "Sherpa multi-purpose Monte Carlo event generator for high-energy particle collisions.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-3.0",
+  "topics": [
+   "event-generator",
+   "parton-shower",
+   "nlo",
+   "lhc"
+  ],
+  "homepage": "https://gitlab.com/sherpa-team/sherpa",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "See https://sherpa-team.gitlab.io/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "event-generators"
+  ]
+ },
+ {
+  "id": "gitlab:pythia8/releases",
+  "full_name": "gitlab:Pythia8/releases",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.com/Pythia8/releases",
+  "github_url": "",
+  "description": "PYTHIA 8: general-purpose event generator for high-energy collisions with Lund string hadronization.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-2.0",
+  "topics": [
+   "event-generator",
+   "parton-shower",
+   "hadronization"
+  ],
+  "homepage": "https://gitlab.com/Pythia8/releases",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "See https://pythia.org/ (pip install pythia8mc)",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "event-generators"
+  ]
+ },
+ {
+  "id": "gitlab.cern.ch:hepmc/hepmc3",
+  "full_name": "gitlab.cern.ch:hepmc/HepMC3",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.cern.ch/hepmc/HepMC3",
+  "github_url": "",
+  "description": "HepMC3 event record library for Monte Carlo event generators.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-3.0",
+  "topics": [
+   "event-record",
+   "hepmc",
+   "generators"
+  ],
+  "homepage": "https://gitlab.cern.ch/hepmc/HepMC3",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "pip install pyhepmc (Python) or build from source",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "event-generators"
+  ]
+ },
+ {
+  "id": "gitlab.cern.ch:garfield/garfieldpp",
+  "full_name": "gitlab.cern.ch:garfield/garfieldpp",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.cern.ch/garfield/garfieldpp",
+  "github_url": "",
+  "description": "Garfield++: toolkit for detailed simulation of gaseous and semiconductor particle detectors.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "",
+  "topics": [
+   "gaseous-detectors",
+   "drift",
+   "avalanche",
+   "semiconductor-detectors"
+  ],
+  "homepage": "https://gitlab.cern.ch/garfield/garfieldpp",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "git clone https://gitlab.cern.ch/garfield/garfieldpp.git",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle",
+   "instrumentation-data"
+  ],
+  "subcategories": [
+   "detector-simulation",
+   "detector-daq"
+  ]
+ },
+ {
+  "id": "gitlab.cern.ch:gaudi/gaudi",
+  "full_name": "gitlab.cern.ch:gaudi/Gaudi",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.cern.ch/gaudi/Gaudi",
+  "github_url": "",
+  "description": "Gaudi: event-processing software framework used by LHCb, ATLAS and FCC experiments.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "Apache-2.0",
+  "topics": [
+   "event-processing",
+   "framework",
+   "lhcb",
+   "atlas"
+  ],
+  "homepage": "https://gitlab.cern.ch/gaudi/Gaudi",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "git clone https://gitlab.cern.ch/gaudi/Gaudi.git",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "detector-simulation",
+   "hep-analysis"
+  ]
+ },
+ {
+  "id": "gitlab.cern.ch:allpix-squared/allpix-squared",
+  "full_name": "gitlab.cern.ch:allpix-squared/allpix-squared",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.cern.ch/allpix-squared/allpix-squared",
+  "github_url": "",
+  "description": "Allpix Squared: generic simulation framework for silicon tracker and vertex detectors.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "MIT",
+  "topics": [
+   "silicon-detectors",
+   "geant4",
+   "charge-transport",
+   "test-beam"
+  ],
+  "homepage": "https://gitlab.cern.ch/allpix-squared/allpix-squared",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "git clone https://gitlab.cern.ch/allpix-squared/allpix-squared.git",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle",
+   "instrumentation-data"
+  ],
+  "subcategories": [
+   "detector-simulation",
+   "detector-daq"
+  ]
+ },
+ {
+  "id": "gitlab.cern.ch:fitters/xfitter",
+  "full_name": "gitlab.cern.ch:fitters/xfitter",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.cern.ch/fitters/xfitter",
+  "github_url": "",
+  "description": "xFitter: open-source QCD fit framework for extracting parton distribution functions.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-3.0",
+  "topics": [
+   "pdf-fitting",
+   "qcd",
+   "parton-distributions"
+  ],
+  "homepage": "https://gitlab.cern.ch/fitters/xfitter",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "git clone https://gitlab.cern.ch/fitters/xfitter.git",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "pheno-bsm"
+  ]
+ },
+ {
+  "id": "gitlab.psi.ch:opal/src",
+  "full_name": "gitlab.psi.ch:OPAL/src",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.psi.ch/OPAL/src",
+  "github_url": "",
+  "description": "Object Oriented Parallel Accelerator Library: 3D space-charge tracking for cyclotrons and linacs.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-3.0",
+  "topics": [
+   "space-charge",
+   "cyclotron",
+   "particle-tracking"
+  ],
+  "homepage": "https://gitlab.psi.ch/OPAL/src",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "See https://gitlab.psi.ch/OPAL/src/-/wikis/home",
+  "is_peer_reviewed": true,
+  "domains": [
+   "accelerator-beam"
+  ],
+  "subcategories": [
+   "collective-effects",
+   "beam-dynamics"
+  ]
+ },
+ {
+  "id": "gitlab.mpcdf:vrs/gadget4",
+  "full_name": "gitlab.mpcdf:vrs/gadget4",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.mpcdf.mpg.de/vrs/gadget4",
+  "github_url": "",
+  "description": "GADGET-4: massively parallel cosmological TreePM N-body and SPH simulation code.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-3.0",
+  "topics": [
+   "n-body",
+   "sph",
+   "cosmological-simulation"
+  ],
+  "homepage": "https://gitlab.mpcdf.mpg.de/vrs/gadget4",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "git clone https://gitlab.mpcdf.mpg.de/vrs/gadget4.git",
+  "is_peer_reviewed": true,
+  "domains": [
+   "astro-cosmo"
+  ],
+  "subcategories": [
+   "astro-simulation",
+   "cosmology"
+  ]
+ },
+ {
+  "id": "gitlab.mpcdf:vrs/arepo",
+  "full_name": "gitlab.mpcdf:vrs/arepo",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.mpcdf.mpg.de/vrs/arepo",
+  "github_url": "",
+  "description": "AREPO: moving-mesh cosmological magnetohydrodynamics code for galaxy formation.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "GPL-3.0",
+  "topics": [
+   "moving-mesh",
+   "hydrodynamics",
+   "galaxy-formation",
+   "mhd"
+  ],
+  "homepage": "https://gitlab.mpcdf.mpg.de/vrs/arepo",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "git clone https://gitlab.mpcdf.mpg.de/vrs/arepo.git",
+  "is_peer_reviewed": true,
+  "domains": [
+   "astro-cosmo"
+  ],
+  "subcategories": [
+   "astro-simulation"
+  ]
+ },
+ {
+  "id": "gitlab.nublado:cloudy/cloudy",
+  "full_name": "gitlab.nublado:cloudy/cloudy",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.nublado.org/cloudy/cloudy",
+  "github_url": "",
+  "description": "Cloudy: spectral synthesis code simulating conditions in interstellar matter under a broad range of conditions.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "",
+  "topics": [
+   "photoionization",
+   "spectral-synthesis",
+   "interstellar-medium"
+  ],
+  "homepage": "https://gitlab.nublado.org/cloudy/cloudy",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "See https://gitlab.nublado.org/cloudy/cloudy/-/wikis/home",
+  "is_peer_reviewed": true,
+  "domains": [
+   "astro-cosmo",
+   "optics-amo"
+  ],
+  "subcategories": [
+   "astro-simulation",
+   "atomic-spectra"
+  ]
+ },
+ {
+  "id": "git.ligo.org:lscsoft/lalsuite",
+  "full_name": "git.ligo.org:lscsoft/lalsuite",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://git.ligo.org/lscsoft/lalsuite",
+  "github_url": "",
+  "description": "LVK Algorithm Library Suite: core gravitational-wave data analysis routines and waveform models.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "GPL-2.0",
+  "topics": [
+   "gravitational-waves",
+   "ligo",
+   "waveforms",
+   "inference"
+  ],
+  "homepage": "https://git.ligo.org/lscsoft/lalsuite",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "pip install lalsuite",
+  "is_peer_reviewed": true,
+  "domains": [
+   "gravitation-gw"
+  ],
+  "subcategories": [
+   "gw-data-analysis",
+   "waveforms-pn"
+  ]
+ },
+ {
+  "id": "git.ligo.org:lscsoft/gstlal",
+  "full_name": "git.ligo.org:lscsoft/gstlal",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://git.ligo.org/lscsoft/gstlal",
+  "github_url": "",
+  "description": "GstLAL: GStreamer-based low-latency compact binary search pipeline.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Python",
+  "license": "GPL-2.0",
+  "topics": [
+   "gravitational-waves",
+   "low-latency",
+   "matched-filtering"
+  ],
+  "homepage": "https://git.ligo.org/lscsoft/gstlal",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "See https://lscsoft.docs.ligo.org/gstlal/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "gravitation-gw"
+  ],
+  "subcategories": [
+   "gw-data-analysis"
+  ]
+ },
+ {
+  "id": "git.ligo.org:lscsoft/bilby_pipe",
+  "full_name": "git.ligo.org:lscsoft/bilby_pipe",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://git.ligo.org/lscsoft/bilby_pipe",
+  "github_url": "",
+  "description": "bilby_pipe: tool for automating Bilby gravitational-wave parameter-estimation runs on clusters.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Python",
+  "license": "MIT",
+  "topics": [
+   "bilby",
+   "parameter-estimation",
+   "gravitational-waves"
+  ],
+  "homepage": "https://git.ligo.org/lscsoft/bilby_pipe",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "pip install bilby_pipe",
+  "is_peer_reviewed": true,
+  "domains": [
+   "gravitation-gw"
+  ],
+  "subcategories": [
+   "gw-data-analysis"
+  ]
+ },
+ {
+  "id": "git.ligo.org:waveforms/software/pyseobnr",
+  "full_name": "git.ligo.org:waveforms/software/pyseobnr",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://git.ligo.org/waveforms/software/pyseobnr",
+  "github_url": "",
+  "description": "pySEOBNR: Python implementation of effective-one-body SEOBNRv5 waveform models.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Python",
+  "license": "",
+  "topics": [
+   "effective-one-body",
+   "waveforms",
+   "binary-black-holes"
+  ],
+  "homepage": "https://git.ligo.org/waveforms/software/pyseobnr",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "pip install pyseobnr",
+  "is_peer_reviewed": true,
+  "domains": [
+   "gravitation-gw"
+  ],
+  "subcategories": [
+   "waveforms-pn"
+  ]
+ },
+ {
+  "id": "gitlab.iap.kit.edu:airshowerphysics/corsika",
+  "full_name": "gitlab.iap.kit.edu:AirShowerPhysics/corsika",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.iap.kit.edu/AirShowerPhysics/corsika",
+  "github_url": "",
+  "description": "CORSIKA 8: modern C++ framework for simulating particle cascades in air and dense media.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "BSD-3-Clause",
+  "topics": [
+   "air-showers",
+   "cosmic-rays",
+   "monte-carlo"
+  ],
+  "homepage": "https://gitlab.iap.kit.edu/AirShowerPhysics/corsika",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "git clone https://gitlab.iap.kit.edu/AirShowerPhysics/corsika.git",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "neutrino-astroparticle"
+  ]
+ },
+ {
+  "id": "gitlab:kira-pyred/kira",
+  "full_name": "gitlab:kira-pyred/kira",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.com/kira-pyred/kira",
+  "github_url": "",
+  "description": "Kira: Feynman integral reduction program based on the Laporta algorithm and finite-field methods.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "",
+  "topics": [
+   "ibp-reduction",
+   "feynman-integrals",
+   "laporta"
+  ],
+  "homepage": "https://gitlab.com/kira-pyred/kira",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "See https://gitlab.com/kira-pyred/kira",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "amplitudes-loops"
+  ]
+ },
+ {
+  "id": "gitlab:higgsbounds/higgstools",
+  "full_name": "gitlab:higgsbounds/higgstools",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.com/higgsbounds/higgstools",
+  "github_url": "",
+  "description": "HiggsTools: confronting extended Higgs sectors with LHC and LEP experimental results (HiggsBounds/HiggsSignals).",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-3.0",
+  "topics": [
+   "higgs",
+   "exclusion-limits",
+   "bsm",
+   "lhc"
+  ],
+  "homepage": "https://gitlab.com/higgsbounds/higgstools",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "pip install higgstools",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "pheno-bsm"
+  ]
+ },
+ {
+  "id": "gitlab:unigespc/palabos",
+  "full_name": "gitlab:unigespc/palabos",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.com/unigespc/palabos",
+  "github_url": "",
+  "description": "Palabos: parallel lattice Boltzmann solver for complex flows.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "AGPL-3.0",
+  "topics": [
+   "lattice-boltzmann",
+   "cfd",
+   "multiphase"
+  ],
+  "homepage": "https://gitlab.com/unigespc/palabos",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "git clone https://gitlab.com/unigespc/palabos.git",
+  "is_peer_reviewed": true,
+  "domains": [
+   "fluids-cfd"
+  ],
+  "subcategories": [
+   "lbm-particle-methods"
+  ]
+ },
+ {
+  "id": "gitlab:openlb/release",
+  "full_name": "gitlab:openlb/release",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.com/openlb/release",
+  "github_url": "",
+  "description": "OpenLB: C++ lattice Boltzmann library for transport phenomena, from turbulence to particulate flows.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-2.0",
+  "topics": [
+   "lattice-boltzmann",
+   "cfd",
+   "thermal-flows"
+  ],
+  "homepage": "https://gitlab.com/openlb/release",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "git clone https://gitlab.com/openlb/release.git",
+  "is_peer_reviewed": true,
+  "domains": [
+   "fluids-cfd"
+  ],
+  "subcategories": [
+   "lbm-particle-methods"
+  ]
+ },
+ {
+  "id": "i10git:walberla/walberla",
+  "full_name": "i10git:walberla/walberla",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://i10git.cs.fau.de/walberla/walberla",
+  "github_url": "",
+  "description": "waLBerla: massively parallel lattice Boltzmann multiphysics framework.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-3.0",
+  "topics": [
+   "lattice-boltzmann",
+   "hpc",
+   "multiphysics"
+  ],
+  "homepage": "https://i10git.cs.fau.de/walberla/walberla",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "git clone https://i10git.cs.fau.de/walberla/walberla.git",
+  "is_peer_reviewed": true,
+  "domains": [
+   "fluids-cfd"
+  ],
+  "subcategories": [
+   "lbm-particle-methods"
+  ]
+ },
+ {
+  "id": "develop.openfoam:development/openfoam",
+  "full_name": "develop.openfoam:Development/openfoam",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://develop.openfoam.com/Development/openfoam",
+  "github_url": "",
+  "description": "OpenFOAM (openfoam.com edition): finite-volume CFD toolbox from OpenCFD/ESI.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-3.0",
+  "topics": [
+   "cfd",
+   "finite-volume",
+   "openfoam"
+  ],
+  "homepage": "https://develop.openfoam.com/Development/openfoam",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "See https://www.openfoam.com/download",
+  "is_peer_reviewed": true,
+  "domains": [
+   "fluids-cfd"
+  ],
+  "subcategories": [
+   "cfd-solvers"
+  ]
+ },
+ {
+  "id": "gitlab:codeaster/src",
+  "full_name": "gitlab:codeaster/src",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.com/codeaster/src",
+  "github_url": "",
+  "description": "code_aster: EDF finite-element solver for structural and thermomechanical analysis.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "GPL-3.0",
+  "topics": [
+   "finite-element",
+   "structural-mechanics",
+   "thermomechanics"
+  ],
+  "homepage": "https://gitlab.com/codeaster/src",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "See https://code-aster.org/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "continuum-multiphysics"
+  ],
+  "subcategories": [
+   "solid-structural",
+   "fem-pde-frameworks"
+  ]
+ },
+ {
+  "id": "gitlab.onelab:gmsh/gmsh",
+  "full_name": "gitlab.onelab:gmsh/gmsh",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.onelab.info/gmsh/gmsh",
+  "github_url": "",
+  "description": "Gmsh: 3D finite-element mesh generator with built-in CAD engine and post-processor.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-2.0",
+  "topics": [
+   "mesh-generation",
+   "cad",
+   "finite-element"
+  ],
+  "homepage": "https://gitlab.onelab.info/gmsh/gmsh",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "pip install gmsh",
+  "is_peer_reviewed": true,
+  "domains": [
+   "continuum-multiphysics"
+  ],
+  "subcategories": [
+   "meshing-numerics"
+  ]
+ },
+ {
+  "id": "gitlab:petsc/petsc",
+  "full_name": "gitlab:petsc/petsc",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.com/petsc/petsc",
+  "github_url": "",
+  "description": "PETSc: scalable solvers for PDE-based applications (linear, nonlinear, ODE and optimization).",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "BSD-2-Clause",
+  "topics": [
+   "linear-solvers",
+   "nonlinear-solvers",
+   "mpi"
+  ],
+  "homepage": "https://gitlab.com/petsc/petsc",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "pip install petsc petsc4py",
+  "is_peer_reviewed": true,
+  "domains": [
+   "continuum-multiphysics"
+  ],
+  "subcategories": [
+   "meshing-numerics"
+  ]
+ },
+ {
+  "id": "gitlab.dune:core/dune-common",
+  "full_name": "gitlab.dune:core/dune-common",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.dune-project.org/core/dune-common",
+  "github_url": "",
+  "description": "DUNE: Distributed and Unified Numerics Environment for grid-based PDE methods.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-2.0",
+  "topics": [
+   "grid",
+   "finite-element",
+   "finite-volume"
+  ],
+  "homepage": "https://gitlab.dune-project.org/core/dune-common",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "See https://www.dune-project.org/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "continuum-multiphysics"
+  ],
+  "subcategories": [
+   "fem-pde-frameworks"
+  ]
+ },
+ {
+  "id": "gitlab.dkrz:icon/icon-model",
+  "full_name": "gitlab.dkrz:icon/icon-model",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.dkrz.de/icon/icon-model",
+  "github_url": "",
+  "description": "ICON: icosahedral non-hydrostatic weather and climate model from DWD and MPI-M.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "BSD-3-Clause",
+  "topics": [
+   "climate-model",
+   "numerical-weather-prediction",
+   "earth-system"
+  ],
+  "homepage": "https://gitlab.dkrz.de/icon/icon-model",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "git clone https://gitlab.dkrz.de/icon/icon-model.git",
+  "is_peer_reviewed": true,
+  "domains": [
+   "geo-space"
+  ],
+  "subcategories": [
+   "atmos-ocean-climate"
+  ]
+ },
+ {
+  "id": "forge.nemo:nemo/nemo",
+  "full_name": "forge.nemo:nemo/nemo",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://forge.nemo-ocean.eu/nemo/nemo",
+  "github_url": "",
+  "description": "NEMO: Nucleus for European Modelling of the Ocean, ocean and sea-ice engine.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "CECILL-2.0",
+  "topics": [
+   "ocean-model",
+   "sea-ice",
+   "climate-model"
+  ],
+  "homepage": "https://forge.nemo-ocean.eu/nemo/nemo",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "git clone https://forge.nemo-ocean.eu/nemo/nemo.git",
+  "is_peer_reviewed": true,
+  "domains": [
+   "geo-space"
+  ],
+  "subcategories": [
+   "atmos-ocean-climate"
+  ]
+ },
+ {
+  "id": "gitlab.pam-retd:otm/telemac-mascaret",
+  "full_name": "gitlab.pam-retd:otm/telemac-mascaret",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.pam-retd.fr/otm/telemac-mascaret",
+  "github_url": "",
+  "description": "TELEMAC-MASCARET: integrated suite for free-surface flow, waves and sediment transport.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "GPL-3.0",
+  "topics": [
+   "shallow-water",
+   "hydrodynamics",
+   "sediment-transport"
+  ],
+  "homepage": "https://gitlab.pam-retd.fr/otm/telemac-mascaret",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "git clone https://gitlab.pam-retd.fr/otm/telemac-mascaret.git",
+  "is_peer_reviewed": true,
+  "domains": [
+   "fluids-cfd",
+   "geo-space"
+  ],
+  "subcategories": [
+   "cfd-solvers",
+   "atmos-ocean-climate"
+  ]
+ },
+ {
+  "id": "gitlab:aroffringa/wsclean",
+  "full_name": "gitlab:aroffringa/wsclean",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.com/aroffringa/wsclean",
+  "github_url": "",
+  "description": "WSClean: fast widefield interferometric imager for radio telescopes (LOFAR, MWA, MeerKAT).",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-3.0",
+  "topics": [
+   "radio-astronomy",
+   "interferometry",
+   "lofar"
+  ],
+  "homepage": "https://gitlab.com/aroffringa/wsclean",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "See https://wsclean.readthedocs.io/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "astro-cosmo"
+  ],
+  "subcategories": [
+   "radio-highenergy-instr"
+  ]
+ },
+ {
+  "id": "gitlab:aroffringa/aoflagger",
+  "full_name": "gitlab:aroffringa/aoflagger",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.com/aroffringa/aoflagger",
+  "github_url": "",
+  "description": "AOFlagger: radio-frequency interference detection and flagging for radio telescopes.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-3.0",
+  "topics": [
+   "rfi",
+   "radio-astronomy",
+   "flagging"
+  ],
+  "homepage": "https://gitlab.com/aroffringa/aoflagger",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "See https://aoflagger.readthedocs.io/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "astro-cosmo"
+  ],
+  "subcategories": [
+   "radio-highenergy-instr"
+  ]
+ },
+ {
+  "id": "gitlab.esrf:bliss/bliss",
+  "full_name": "gitlab.esrf:bliss/bliss",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.esrf.fr/bliss/bliss",
+  "github_url": "",
+  "description": "BLISS: ESRF beamline control and data-acquisition system.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Python",
+  "license": "LGPL-3.0",
+  "topics": [
+   "beamline-control",
+   "synchrotron",
+   "esrf"
+  ],
+  "homepage": "https://gitlab.esrf.fr/bliss/bliss",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "See https://bliss.gitlab-pages.esrf.fr/bliss/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "instrumentation-data"
+  ],
+  "subcategories": [
+   "facility-control",
+   "lab-control"
+  ]
+ },
+ {
+  "id": "gitlab:tango-controls/cpptango",
+  "full_name": "gitlab:tango-controls/cppTango",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.com/tango-controls/cppTango",
+  "github_url": "",
+  "description": "cppTango: C++ core of the Tango Controls toolkit used at synchrotrons, lasers and telescopes.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "LGPL-3.0",
+  "topics": [
+   "tango-controls",
+   "scada",
+   "distributed-control"
+  ],
+  "homepage": "https://gitlab.com/tango-controls/cppTango",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "See https://www.tango-controls.org/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "instrumentation-data"
+  ],
+  "subcategories": [
+   "facility-control"
+  ]
+ },
+ {
+  "id": "bitbucket:tmidas/midas",
+  "full_name": "bitbucket:tmidas/midas",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://bitbucket.org/tmidas/midas",
+  "github_url": "",
+  "description": "MIDAS: Maximum Integrated Data Acquisition System from PSI and TRIUMF.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-3.0",
+  "topics": [
+   "daq",
+   "slow-control",
+   "triumf"
+  ],
+  "homepage": "https://bitbucket.org/tmidas/midas",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "git clone https://bitbucket.org/tmidas/midas.git --recursive",
+  "is_peer_reviewed": true,
+  "domains": [
+   "instrumentation-data"
+  ],
+  "subcategories": [
+   "detector-daq"
+  ]
+ },
+ {
+  "id": "invent.kde:education/kstars",
+  "full_name": "invent.kde:education/kstars",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://invent.kde.org/education/kstars",
+  "github_url": "",
+  "description": "KStars: desktop planetarium with Ekos astrophotography and observatory control suite.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-2.0",
+  "topics": [
+   "planetarium",
+   "astronomy",
+   "telescope-control"
+  ],
+  "homepage": "https://invent.kde.org/education/kstars",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Install from your distribution or https://kstars.kde.org/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "astro-cosmo",
+   "general-education"
+  ],
+  "subcategories": [
+   "stars-planets-celestial",
+   "edu-simulations"
+  ]
+ },
+ {
+  "id": "invent.kde:education/step",
+  "full_name": "invent.kde:education/step",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://invent.kde.org/education/step",
+  "github_url": "",
+  "description": "Step: interactive physics simulator for classical mechanics, gases and electrostatics.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-2.0",
+  "topics": [
+   "physics-education",
+   "classical-mechanics",
+   "simulation"
+  ],
+  "homepage": "https://invent.kde.org/education/step",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Install from your distribution",
+  "is_peer_reviewed": true,
+  "domains": [
+   "general-education",
+   "continuum-multiphysics"
+  ],
+  "subcategories": [
+   "edu-simulations",
+   "multibody-classical"
+  ]
+ },
+ {
+  "id": "gitlab:libxc/libxc",
+  "full_name": "gitlab:libxc/libxc",
+  "platform": "gitlab",
+  "source": "gitlab",
+  "url": "https://gitlab.com/libxc/libxc",
+  "github_url": "",
+  "description": "Libxc: library of exchange-correlation functionals for density-functional theory.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "MPL-2.0",
+  "topics": [
+   "exchange-correlation",
+   "dft",
+   "functionals"
+  ],
+  "homepage": "https://gitlab.com/libxc/libxc",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "See https://libxc.gitlab.io/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "condensed-matter"
+  ],
+  "subcategories": [
+   "band-structure-solids"
+  ]
+ },
+ {
+  "id": "hepforge:herwig",
+  "full_name": "hepforge:Herwig",
+  "platform": "hepforge",
+  "source": "hepforge",
+  "url": "https://herwig.hepforge.org/",
+  "github_url": "",
+  "description": "Herwig 7: multi-purpose event generator with angular-ordered and dipole showers and cluster hadronization.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-3.0",
+  "topics": [
+   "event-generator",
+   "parton-shower",
+   "cluster-hadronization"
+  ],
+  "homepage": "https://herwig.hepforge.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "See https://herwig.hepforge.org/tutorials/installation/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "event-generators"
+  ]
+ },
+ {
+  "id": "hepforge:whizard",
+  "full_name": "hepforge:Whizard",
+  "platform": "hepforge",
+  "source": "hepforge",
+  "url": "https://whizard.hepforge.org/",
+  "github_url": "",
+  "description": "WHIZARD: universal event generator for lepton and hadron colliders, strong in multi-particle final states.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "GPL-2.0",
+  "topics": [
+   "event-generator",
+   "lepton-collider",
+   "matrix-elements"
+  ],
+  "homepage": "https://whizard.hepforge.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "See https://whizard.hepforge.org/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "event-generators"
+  ]
+ },
+ {
+  "id": "hepforge:sarah",
+  "full_name": "hepforge:SARAH",
+  "platform": "hepforge",
+  "source": "hepforge",
+  "url": "https://sarah.hepforge.org/",
+  "github_url": "",
+  "description": "SARAH: Mathematica package for building and analysing SUSY and non-SUSY models.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Mathematica",
+  "license": "GPL-3.0",
+  "topics": [
+   "bsm",
+   "model-building",
+   "spectrum-generator"
+  ],
+  "homepage": "https://sarah.hepforge.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://sarah.hepforge.org/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "pheno-bsm"
+  ]
+ },
+ {
+  "id": "hepforge:spheno",
+  "full_name": "hepforge:SPheno",
+  "platform": "hepforge",
+  "source": "hepforge",
+  "url": "https://spheno.hepforge.org/",
+  "github_url": "",
+  "description": "SPheno: supersymmetric particle spectrum, decay and production calculator.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "",
+  "topics": [
+   "supersymmetry",
+   "spectrum-generator",
+   "decays"
+  ],
+  "homepage": "https://spheno.hepforge.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://spheno.hepforge.org/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "pheno-bsm"
+  ]
+ },
+ {
+  "id": "hepforge:softsusy",
+  "full_name": "hepforge:SoftSUSY",
+  "platform": "hepforge",
+  "source": "hepforge",
+  "url": "https://softsusy.hepforge.org/",
+  "github_url": "",
+  "description": "SOFTSUSY: calculates supersymmetric particle spectra via renormalisation group evolution.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-3.0",
+  "topics": [
+   "supersymmetry",
+   "spectrum-generator",
+   "rge"
+  ],
+  "homepage": "https://softsusy.hepforge.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://softsusy.hepforge.org/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "pheno-bsm"
+  ]
+ },
+ {
+  "id": "hepforge:collier",
+  "full_name": "hepforge:COLLIER",
+  "platform": "hepforge",
+  "source": "hepforge",
+  "url": "https://collier.hepforge.org/",
+  "github_url": "",
+  "description": "COLLIER: complex one-loop library for scalar and tensor integrals with extended regularizations.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "GPL-3.0",
+  "topics": [
+   "one-loop-integrals",
+   "tensor-integrals"
+  ],
+  "homepage": "https://collier.hepforge.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://collier.hepforge.org/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "amplitudes-loops"
+  ]
+ },
+ {
+  "id": "hepforge:openloops",
+  "full_name": "hepforge:OpenLoops",
+  "platform": "hepforge",
+  "source": "hepforge",
+  "url": "https://openloops.hepforge.org/",
+  "github_url": "",
+  "description": "OpenLoops: fully automated tree and one-loop amplitude generator for the Standard Model.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "GPL-3.0",
+  "topics": [
+   "one-loop-amplitudes",
+   "nlo",
+   "automation"
+  ],
+  "homepage": "https://openloops.hepforge.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "See https://openloops.hepforge.org/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "amplitudes-loops",
+   "event-generators"
+  ]
+ },
+ {
+  "id": "hepforge:professor",
+  "full_name": "hepforge:Professor",
+  "platform": "hepforge",
+  "source": "hepforge",
+  "url": "https://professor.hepforge.org/",
+  "github_url": "",
+  "description": "Professor: parameterisation-based tuning tool for Monte Carlo event generators.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Python",
+  "license": "GPL-3.0",
+  "topics": [
+   "generator-tuning",
+   "interpolation"
+  ],
+  "homepage": "https://professor.hepforge.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "pip install professor2",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle",
+   "ai4physics"
+  ],
+  "subcategories": [
+   "event-generators",
+   "sbi-bayesian"
+  ]
+ },
+ {
+  "id": "hepforge:contur",
+  "full_name": "hepforge:Contur",
+  "platform": "hepforge",
+  "source": "hepforge",
+  "url": "https://hepcedar.gitlab.io/contur-webpage/",
+  "github_url": "",
+  "description": "Contur: constraints on new theories using Rivet and LHC measurements.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Python",
+  "license": "GPL-3.0",
+  "topics": [
+   "bsm",
+   "rivet",
+   "exclusion-limits",
+   "lhc"
+  ],
+  "homepage": "https://hepcedar.gitlab.io/contur-webpage/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "pip install contur",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "pheno-bsm"
+  ]
+ },
+ {
+  "id": "hepforge:evtgen",
+  "full_name": "hepforge:EvtGen",
+  "platform": "hepforge",
+  "source": "hepforge",
+  "url": "https://evtgen.hepforge.org/",
+  "github_url": "",
+  "description": "EvtGen: Monte Carlo event generator for heavy-flavour hadron decays.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-3.0",
+  "topics": [
+   "b-physics",
+   "heavy-flavour",
+   "decays"
+  ],
+  "homepage": "https://evtgen.hepforge.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://evtgen.hepforge.org/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle"
+  ],
+  "subcategories": [
+   "event-generators"
+  ]
+ },
+ {
+  "id": "hepforge:gibuu",
+  "full_name": "hepforge:GiBUU",
+  "platform": "hepforge",
+  "source": "hepforge",
+  "url": "https://gibuu.hepforge.org/",
+  "github_url": "",
+  "description": "GiBUU: Giessen Boltzmann-Uehling-Uhlenbeck transport model for nuclear and neutrino-nucleus reactions.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "GPL-2.0",
+  "topics": [
+   "transport-model",
+   "nuclear-reactions",
+   "neutrino-nucleus"
+  ],
+  "homepage": "https://gibuu.hepforge.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://gibuu.hepforge.org/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "nuclear-radiation",
+   "hep-particle"
+  ],
+  "subcategories": [
+   "nuclear-structure",
+   "neutrino-astroparticle"
+  ]
+ },
+ {
+  "id": "hepforge:darksusy",
+  "full_name": "hepforge:DarkSUSY",
+  "platform": "hepforge",
+  "source": "hepforge",
+  "url": "https://darksusy.hepforge.org/",
+  "github_url": "",
+  "description": "DarkSUSY: numerical calculations of dark matter relic densities and detection rates.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "",
+  "topics": [
+   "dark-matter",
+   "relic-density",
+   "indirect-detection"
+  ],
+  "homepage": "https://darksusy.hepforge.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://darksusy.hepforge.org/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle",
+   "astro-cosmo"
+  ],
+  "subcategories": [
+   "pheno-bsm",
+   "neutrino-astroparticle"
+  ]
+ },
+ {
+  "id": "sf:elk",
+  "full_name": "sf:elk",
+  "platform": "sourceforge",
+  "source": "sourceforge",
+  "url": "https://elk.sourceforge.io/",
+  "github_url": "",
+  "description": "Elk: all-electron full-potential LAPW code for solids, with non-collinear magnetism and TDDFT.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Fortran",
+  "license": "GPL-3.0",
+  "topics": [
+   "fp-lapw",
+   "all-electron",
+   "dft",
+   "non-collinear-magnetism"
+  ],
+  "homepage": "https://elk.sourceforge.io/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://elk.sourceforge.io/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "condensed-matter"
+  ],
+  "subcategories": [
+   "band-structure-solids",
+   "magnetism-superconductivity"
+  ]
+ },
+ {
+  "id": "sf:xmds",
+  "full_name": "sf:xmds",
+  "platform": "sourceforge",
+  "source": "sourceforge",
+  "url": "https://www.xmds.org/",
+  "github_url": "",
+  "description": "XMDS2: generates C++ code to integrate (stochastic) differential equations from XML, popular in quantum optics.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C++",
+  "license": "GPL-2.0",
+  "topics": [
+   "stochastic-differential-equations",
+   "bose-einstein-condensate",
+   "quantum-optics"
+  ],
+  "homepage": "https://www.xmds.org/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "See https://www.xmds.org/installation.html",
+  "is_peer_reviewed": true,
+  "domains": [
+   "optics-amo"
+  ],
+  "subcategories": [
+   "cold-atoms-quantum-optics"
+  ]
+ },
+ {
+  "id": "sf:gfs",
+  "full_name": "sf:gfs",
+  "platform": "sourceforge",
+  "source": "sourceforge",
+  "url": "http://gfs.sourceforge.net/",
+  "github_url": "",
+  "description": "Gerris Flow Solver: octree adaptive solver for time-dependent incompressible variable-density flows.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "C",
+  "license": "GPL-2.0",
+  "topics": [
+   "adaptive-mesh",
+   "octree",
+   "navier-stokes",
+   "multiphase"
+  ],
+  "homepage": "http://gfs.sourceforge.net/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from http://gfs.sourceforge.net/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "fluids-cfd"
+  ],
+  "subcategories": [
+   "cfd-solvers",
+   "multiphase-combustion"
+  ]
+ },
+ {
+  "id": "sf:jaxodraw",
+  "full_name": "sf:jaxodraw",
+  "platform": "sourceforge",
+  "source": "sourceforge",
+  "url": "https://jaxodraw.sourceforge.io/",
+  "github_url": "",
+  "description": "JaxoDraw: Java program for drawing Feynman diagrams with LaTeX/axodraw export.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Java",
+  "license": "GPL-2.0",
+  "topics": [
+   "feynman-diagrams",
+   "latex",
+   "axodraw"
+  ],
+  "homepage": "https://jaxodraw.sourceforge.io/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://jaxodraw.sourceforge.io/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "hep-particle",
+   "general-education"
+  ],
+  "subcategories": [
+   "amplitudes-loops",
+   "physics-viz"
+  ]
+ },
+ {
+  "id": "sf:reduce-algebra",
+  "full_name": "sf:reduce-algebra",
+  "platform": "sourceforge",
+  "source": "sourceforge",
+  "url": "https://sourceforge.net/projects/reduce-algebra/",
+  "github_url": "",
+  "description": "REDUCE: portable computer algebra system, originally developed for high-energy physics calculations.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Other",
+  "license": "BSD-2-Clause",
+  "topics": [
+   "computer-algebra",
+   "symbolic-computation"
+  ],
+  "homepage": "https://sourceforge.net/projects/reduce-algebra/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://sourceforge.net/projects/reduce-algebra/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "stat-nonlinear",
+   "hep-particle"
+  ],
+  "subcategories": [
+   "symbolic-math-physics",
+   "amplitudes-loops"
+  ]
+ },
+ {
+  "id": "sf:skychart",
+  "full_name": "sf:skychart",
+  "platform": "sourceforge",
+  "source": "sourceforge",
+  "url": "https://www.ap-i.net/skychart/",
+  "github_url": "",
+  "description": "Cartes du Ciel (SkyChart): free planetarium program for star charts and telescope control.",
+  "stars": 0,
+  "forks": 0,
+  "downloads": 0,
+  "language": "Pascal",
+  "license": "GPL-2.0",
+  "topics": [
+   "planetarium",
+   "star-charts",
+   "telescope-control"
+  ],
+  "homepage": "https://www.ap-i.net/skychart/",
+  "release_tag": "",
+  "created_at": "",
+  "pushed_at": "",
+  "install_cmd": "Download from https://www.ap-i.net/skychart/",
+  "is_peer_reviewed": true,
+  "domains": [
+   "astro-cosmo",
+   "general-education"
+  ],
+  "subcategories": [
+   "stars-planets-celestial",
+   "edu-simulations"
+  ]
+ }
+]

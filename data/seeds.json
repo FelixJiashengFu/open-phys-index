@@ -1,0 +1,4081 @@
+[
+  {
+    "repo": "root-project/root",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "hep-analysis"
+    ],
+    "note": "The official repository for ROOT: analyzing, storing and visualizing big data, scientifically"
+  },
+  {
+    "repo": "scikit-hep/uproot",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "hep-analysis"
+    ],
+    "note": "ROOT I/O in pure Python and NumPy."
+  },
+  {
+    "repo": "scikit-hep/awkward",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "hep-analysis"
+    ],
+    "note": "Manipulate JSON-like data with NumPy-like idioms."
+  },
+  {
+    "repo": "scikit-hep/hist",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "hep-analysis"
+    ],
+    "note": "Histogramming for analysis powered by boost-histogram"
+  },
+  {
+    "repo": "scikit-hep/boost-histogram",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "hep-analysis"
+    ],
+    "note": "Python bindings for the C++14 Boost::Histogram library"
+  },
+  {
+    "repo": "scikit-hep/mplhep",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "hep-analysis"
+    ],
+    "note": "Extended histogram plotting on top of matplotlib and HEP collaboration compatible styling"
+  },
+  {
+    "repo": "scikit-hep/vector",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "hep-analysis"
+    ],
+    "note": "Vector classes and utilities"
+  },
+  {
+    "repo": "scikit-hep/particle",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "hep-analysis"
+    ],
+    "note": "Package to deal with particles, the PDG particle data table, PDGIDs, etc."
+  },
+  {
+    "repo": "scikit-hep/pylhe",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "hep-analysis"
+    ],
+    "note": "Lightweight Python interface to read and write Les Houches Event (LHE) files"
+  },
+  {
+    "repo": "scikit-hep/pyhepmc",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "hep-analysis"
+    ],
+    "note": "Easy-to-use Python bindings for HepMC3"
+  },
+  {
+    "repo": "scikit-hep/coffea",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "hep-analysis"
+    ],
+    "note": "Basic tools and wrappers for enabling not-too-alien syntax when running columnar Collider HEP analysis."
+  },
+  {
+    "repo": "HEPData/hepdata",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "hep-analysis"
+    ],
+    "note": "Repository for main HEPData web application"
+  },
+  {
+    "repo": "cernopendata/opendata.cern.ch",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "hep-analysis"
+    ],
+    "note": "Source code for the CERN Open Data portal"
+  },
+  {
+    "repo": "scikit-hep/scikit-hep",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "hep-analysis"
+    ],
+    "note": "Metapackage of Scikit-HEP project data analysis packages for Particle Physics."
+  },
+  {
+    "repo": "scikit-hep/decaylanguage",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "hep-analysis"
+    ],
+    "note": "Package to parse decay files, describe and convert particle decays between digital representations."
+  },
+  {
+    "repo": "scikit-hep/hepunits",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "hep-analysis"
+    ],
+    "note": "Units and constants in the HEP system of units"
+  },
+  {
+    "repo": "scikit-hep/pyhf",
+    "domains": [
+      "hep-particle",
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "hep-analysis",
+      "fitting-uncertainty"
+    ],
+    "note": "pure-Python HistFactory implementation with tensors and autodiff"
+  },
+  {
+    "repo": "scikit-hep/iminuit",
+    "domains": [
+      "hep-particle",
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "hep-analysis",
+      "fitting-uncertainty"
+    ],
+    "note": "Jupyter-friendly Python interface for C++ MINUIT2"
+  },
+  {
+    "repo": "scikit-hep/cabinetry",
+    "domains": [
+      "hep-particle",
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "hep-analysis",
+      "fitting-uncertainty"
+    ],
+    "note": "design and steer profile likelihood fits"
+  },
+  {
+    "repo": "zfit/zfit",
+    "domains": [
+      "hep-particle",
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "hep-analysis",
+      "fitting-uncertainty"
+    ],
+    "note": "Model manipulation and fitting library based on TensorFlow and optimised for simple and direct manipulation of probability density functions. Its main focus is "
+  },
+  {
+    "repo": "mg5amcnlo/mg5amcnlo",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "event-generators"
+    ],
+    "note": "MadGraph5_aMC@NLO matrix-element event generator at LO and NLO"
+  },
+  {
+    "repo": "scikit-hep/fastjet",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "event-generators"
+    ],
+    "note": "Jet-finding in the Scikit-HEP ecosystem."
+  },
+  {
+    "repo": "GENIE-MC/Generator",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "event-generators"
+    ],
+    "note": "The GENIE Generator is a leading simulation tool for neutrino experiments, featuring a modular framework with advanced physics, BSM channels, and tuned models f"
+  },
+  {
+    "repo": "svenreiche/Genesis-1.3-Version4",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "event-generators"
+    ],
+    "note": "Time-dependent, 3D Code to simulate the amplification process of a Free-electron Laser."
+  },
+  {
+    "repo": "Geant4/geant4",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "detector-simulation"
+    ],
+    "note": "Geant4 toolkit for the simulation of the passage of particles through matter - NIM A 506 (2003) 250-303"
+  },
+  {
+    "repo": "acts-project/acts",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "detector-simulation"
+    ],
+    "note": "Experiment-independent toolkit for (charged) particle track reconstruction in (high energy) physics experiments implemented in modern C++"
+  },
+  {
+    "repo": "delphes/delphes",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "detector-simulation"
+    ],
+    "note": "A framework for fast simulation of a generic collider experiment"
+  },
+  {
+    "repo": "AIDASoft/DD4hep",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "detector-simulation"
+    ],
+    "note": "Detector Description Toolkit for High Energy Physics"
+  },
+  {
+    "repo": "AIDASoft/podio",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "detector-simulation"
+    ],
+    "note": "PODIO plain-old-data I/O event data model generator for HEP"
+  },
+  {
+    "repo": "key4hep/EDM4hep",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "detector-simulation"
+    ],
+    "note": "Generic event data model for HEP collider experiments"
+  },
+  {
+    "repo": "cms-sw/cmssw",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "detector-simulation"
+    ],
+    "note": "CMS Offline Software"
+  },
+  {
+    "repo": "HEP-FCC/FCCAnalyses",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "detector-simulation"
+    ],
+    "note": "Common analysis framework for the Future Circular Collider"
+  },
+  {
+    "repo": "AliceO2Group/AliceO2",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "detector-simulation"
+    ],
+    "note": "O2 software project for the ALICE experiment at CERN"
+  },
+  {
+    "repo": "celeritas-project/celeritas",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "detector-simulation"
+    ],
+    "note": "Celeritas is a new Monte Carlo transport code designed to accelerate scientific discovery in high energy physics by improving detector simulation throughput and"
+  },
+  {
+    "repo": "flav-io/flavio",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "pheno-bsm"
+    ],
+    "note": "A Python package for flavour physics phenomenology in the Standard model and beyond"
+  },
+  {
+    "repo": "smelli/smelli",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "pheno-bsm"
+    ],
+    "note": "SMEFT likelihood for global fits of flavour and electroweak data"
+  },
+  {
+    "repo": "SModelS/smodels",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "pheno-bsm"
+    ],
+    "note": "SModelS"
+  },
+  {
+    "repo": "MadAnalysis/madanalysis5",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "pheno-bsm"
+    ],
+    "note": "A package for event file analysis and recasting of LHC results"
+  },
+  {
+    "repo": "FlexibleSUSY/FlexibleSUSY",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "pheno-bsm"
+    ],
+    "note": "Creates spectrum generators for supersymmetric and non-supersymmetric models"
+  },
+  {
+    "repo": "arguelles/nuSQuIDS",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "neutrino-astroparticle"
+    ],
+    "note": "Neutrino oscillation software using SQuIDS."
+  },
+  {
+    "repo": "CRPropa/CRPropa3",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "neutrino-astroparticle"
+    ],
+    "note": "CRPropa is a public astrophysical simulation framework for propagating extraterrestrial ultra-high energy particles.   https://crpropa.github.io/CRPropa3/"
+  },
+  {
+    "repo": "gammapy/gammapy",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "neutrino-astroparticle"
+    ],
+    "note": "A Python package for gamma-ray astronomy"
+  },
+  {
+    "repo": "cta-observatory/ctapipe",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "neutrino-astroparticle"
+    ],
+    "note": "Low-level data processing pipeline software for CTAO or similar arrays of Imaging Atmospheric Cherenkov Telescopes"
+  },
+  {
+    "repo": "paboyle/Grid",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "lattice-qcd"
+    ],
+    "note": "Data parallel C++ mathematical object library"
+  },
+  {
+    "repo": "JeffersonLab/chroma",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "lattice-qcd"
+    ],
+    "note": "The Chroma Software System for Lattice QCD"
+  },
+  {
+    "repo": "lattice/quda",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "lattice-qcd"
+    ],
+    "note": "QUDA is a library for performing calculations in lattice QCD on GPUs."
+  },
+  {
+    "repo": "milc-qcd/milc_qcd",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "lattice-qcd"
+    ],
+    "note": "MILC collaboration code for lattice QCD calculations"
+  },
+  {
+    "repo": "FeynCalc/feyncalc",
+    "domains": [
+      "hep-particle",
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "amplitudes-loops",
+      "symbolic-math-physics"
+    ],
+    "note": "Mathematica package for algebraic calculations in elementary particle physics."
+  },
+  {
+    "repo": "form-dev/form",
+    "domains": [
+      "hep-particle",
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "amplitudes-loops",
+      "symbolic-math-physics"
+    ],
+    "note": "The FORM project for symbolic manipulation of very big expressions"
+  },
+  {
+    "repo": "secdec-research/secdec",
+    "domains": [
+      "hep-particle",
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "amplitudes-loops",
+      "symbolic-math-physics"
+    ],
+    "note": "a program to evaluate dimensionally regulated parameter integrals numerically"
+  },
+  {
+    "repo": "jet-universe/particle_transformer",
+    "domains": [
+      "ai4physics",
+      "hep-particle"
+    ],
+    "subcategories": [
+      "ml-hep-astro"
+    ],
+    "note": "Official implementation of \"Particle Transformer for Jet Tagging\"."
+  },
+  {
+    "repo": "hqucms/weaver-core",
+    "domains": [
+      "ai4physics",
+      "hep-particle"
+    ],
+    "subcategories": [
+      "ml-hep-astro"
+    ],
+    "note": "Streamlined neural network training."
+  },
+  {
+    "repo": "fastmachinelearning/hls4ml",
+    "domains": [
+      "ai4physics",
+      "hep-particle"
+    ],
+    "subcategories": [
+      "ml-hep-astro"
+    ],
+    "note": "Machine learning on FPGAs using HLS"
+  },
+  {
+    "repo": "iml-wg/HEPML-LivingReview",
+    "domains": [
+      "general-education",
+      "ai4physics"
+    ],
+    "subcategories": [
+      "awesome-directories",
+      "ml-hep-astro"
+    ],
+    "note": "Living Review of Machine Learning for Particle Physics"
+  },
+  {
+    "repo": "openmc-dev/openmc",
+    "domains": [
+      "nuclear-radiation"
+    ],
+    "subcategories": [
+      "reactor-neutronics"
+    ],
+    "note": "OpenMC Monte Carlo Code"
+  },
+  {
+    "repo": "pyne/pyne",
+    "domains": [
+      "nuclear-radiation"
+    ],
+    "subcategories": [
+      "reactor-neutronics"
+    ],
+    "note": "PyNE: The Nuclear Engineering Toolkit"
+  },
+  {
+    "repo": "cyclus/cyclus",
+    "domains": [
+      "nuclear-radiation"
+    ],
+    "subcategories": [
+      "reactor-neutronics"
+    ],
+    "note": "The Cyclus Nuclear Fuel Cycle Simulator"
+  },
+  {
+    "repo": "mit-crpg/OpenMOC",
+    "domains": [
+      "nuclear-radiation"
+    ],
+    "subcategories": [
+      "reactor-neutronics"
+    ],
+    "note": "A method of characteristics code for nuclear reactor physics calculations."
+  },
+  {
+    "repo": "radioactivedecay/radioactivedecay",
+    "domains": [
+      "nuclear-radiation"
+    ],
+    "subcategories": [
+      "nuclear-data"
+    ],
+    "note": "A Python package for radioactive decay modelling that supports 1252 radionuclides, decay chains, branching, and metastable states."
+  },
+  {
+    "repo": "njoy/NJOY2016",
+    "domains": [
+      "nuclear-radiation"
+    ],
+    "subcategories": [
+      "nuclear-data"
+    ],
+    "note": "Nuclear data processing with legacy NJOY"
+  },
+  {
+    "repo": "OpenGATE/opengate",
+    "domains": [
+      "nuclear-radiation"
+    ],
+    "subcategories": [
+      "radiation-medical"
+    ],
+    "note": "Gate 10"
+  },
+  {
+    "repo": "OpenGATE/Gate",
+    "domains": [
+      "nuclear-radiation"
+    ],
+    "subcategories": [
+      "radiation-medical"
+    ],
+    "note": "Official public repository of Gate"
+  },
+  {
+    "repo": "nrc-cnrc/EGSnrc",
+    "domains": [
+      "nuclear-radiation"
+    ],
+    "subcategories": [
+      "radiation-medical"
+    ],
+    "note": "Toolkit for Monte Carlo simulation of ionizing radiation — Trousse d'outils logiciels pour la simulation Monte Carlo du rayonnement ionisant"
+  },
+  {
+    "repo": "OpenTOPAS/OpenTOPAS",
+    "domains": [
+      "nuclear-radiation"
+    ],
+    "subcategories": [
+      "radiation-medical"
+    ],
+    "note": "Monte Carlo tool for particle simulation"
+  },
+  {
+    "repo": "e0404/matRad",
+    "domains": [
+      "nuclear-radiation"
+    ],
+    "subcategories": [
+      "radiation-medical"
+    ],
+    "note": "An open source multi-modality radiation treatment planning sytem developed by e0404 @ DKFZ"
+  },
+  {
+    "repo": "pynucastro/pynucastro",
+    "domains": [
+      "nuclear-radiation",
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "nuclear-structure"
+    ],
+    "note": "a python library for nuclear astrophysics"
+  },
+  {
+    "repo": "idaholab/moose",
+    "domains": [
+      "continuum-multiphysics",
+      "nuclear-radiation"
+    ],
+    "subcategories": [
+      "fem-pde-frameworks",
+      "reactor-neutronics"
+    ],
+    "note": "Multiphysics Object Oriented Simulation Environment: A robust, modern, extendable, finite element/finite volume framework that excels at creating complex multip"
+  },
+  {
+    "repo": "xsuite/xsuite",
+    "domains": [
+      "accelerator-beam"
+    ],
+    "subcategories": [
+      "beam-dynamics"
+    ],
+    "note": "Suite of python packages for multiparticle simulations of particle accelerators."
+  },
+  {
+    "repo": "xsuite/xtrack",
+    "domains": [
+      "accelerator-beam"
+    ],
+    "subcategories": [
+      "beam-dynamics"
+    ],
+    "note": "Python package for tracking simulations in particle accelerators on CPU and GPU."
+  },
+  {
+    "repo": "MethodicalAcceleratorDesign/MAD-X",
+    "domains": [
+      "accelerator-beam"
+    ],
+    "subcategories": [
+      "beam-dynamics"
+    ],
+    "note": "MAD-X repository"
+  },
+  {
+    "repo": "hibtc/cpymad",
+    "domains": [
+      "accelerator-beam"
+    ],
+    "subcategories": [
+      "beam-dynamics"
+    ],
+    "note": "Cython binding to MAD-X"
+  },
+  {
+    "repo": "ocelot-collab/ocelot",
+    "domains": [
+      "accelerator-beam"
+    ],
+    "subcategories": [
+      "beam-dynamics"
+    ],
+    "note": "OCELOT is a multiphysics simulation toolkit designed for studying FEL and storage ring-based light sources."
+  },
+  {
+    "repo": "bmad-sim/bmad-ecosystem",
+    "domains": [
+      "accelerator-beam"
+    ],
+    "subcategories": [
+      "beam-dynamics"
+    ],
+    "note": "Bmad simulation ecosystem for simulating high energy storage rings."
+  },
+  {
+    "repo": "atcollab/at",
+    "domains": [
+      "accelerator-beam"
+    ],
+    "subcategories": [
+      "beam-dynamics"
+    ],
+    "note": "Accelerator Toolbox"
+  },
+  {
+    "repo": "SixTrack/SixTrack",
+    "domains": [
+      "accelerator-beam"
+    ],
+    "subcategories": [
+      "beam-dynamics"
+    ],
+    "note": "SixTrack – 6D Tracking Code"
+  },
+  {
+    "repo": "PyORBIT-Collaboration/PyORBIT3",
+    "domains": [
+      "accelerator-beam"
+    ],
+    "subcategories": [
+      "beam-dynamics"
+    ],
+    "note": "Python3 compatible version of PyORBIT"
+  },
+  {
+    "repo": "PyCOMPLETE/PyHEADTAIL",
+    "domains": [
+      "accelerator-beam"
+    ],
+    "subcategories": [
+      "collective-effects"
+    ],
+    "note": "Macroparticle code for collective effects in particle accelerators"
+  },
+  {
+    "repo": "BLAST-ImpactX/impactx",
+    "domains": [
+      "accelerator-beam"
+    ],
+    "subcategories": [
+      "collective-effects"
+    ],
+    "note": "high-performance modeling of beam dynamics in particle accelerators with collective effects"
+  },
+  {
+    "repo": "impact-lbl/IMPACT-T",
+    "domains": [
+      "accelerator-beam"
+    ],
+    "subcategories": [
+      "collective-effects"
+    ],
+    "note": "For IMPACT-T beam dynamics code users and developers"
+  },
+  {
+    "repo": "ochubar/SRW",
+    "domains": [
+      "accelerator-beam"
+    ],
+    "subcategories": [
+      "light-sources-fel"
+    ],
+    "note": "Synchrotron Radiation Workshop"
+  },
+  {
+    "repo": "kklmn/xrt",
+    "domains": [
+      "accelerator-beam"
+    ],
+    "subcategories": [
+      "light-sources-fel"
+    ],
+    "note": "Package xrt (XRayTracer) is a python software library for ray tracing and wave propagation in x-ray regime. It is primarily meant for modeling synchrotron sourc"
+  },
+  {
+    "repo": "fbpic/fbpic",
+    "domains": [
+      "accelerator-beam",
+      "plasma-fusion"
+    ],
+    "subcategories": [
+      "laser-plasma-accel",
+      "pic-kinetic"
+    ],
+    "note": "Spectral, quasi-3D Particle-In-Cell code, for CPU and GPU"
+  },
+  {
+    "repo": "Hi-PACE/hipace",
+    "domains": [
+      "accelerator-beam",
+      "plasma-fusion"
+    ],
+    "subcategories": [
+      "laser-plasma-accel",
+      "pic-kinetic"
+    ],
+    "note": "Highly efficient Plasma Accelerator Emulation, quasistatic particle-in-cell code"
+  },
+  {
+    "repo": "Wake-T/Wake-T",
+    "domains": [
+      "accelerator-beam",
+      "plasma-fusion"
+    ],
+    "subcategories": [
+      "laser-plasma-accel",
+      "pic-kinetic"
+    ],
+    "note": "A fast tracking code for plasma accelerators"
+  },
+  {
+    "repo": "BLAST-WarpX/warpx",
+    "domains": [
+      "accelerator-beam",
+      "plasma-fusion"
+    ],
+    "subcategories": [
+      "laser-plasma-accel",
+      "pic-kinetic"
+    ],
+    "note": "WarpX is an advanced Particle-In-Cell code."
+  },
+  {
+    "repo": "astropy/astropy",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "astro-core"
+    ],
+    "note": "Astronomy and astrophysics core library"
+  },
+  {
+    "repo": "astropy/astroquery",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "astro-core"
+    ],
+    "note": "Functions and classes to access online data resources. Maintainers: @keflavich and @bsipocz"
+  },
+  {
+    "repo": "astropy/photutils",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "astro-core"
+    ],
+    "note": "Astropy package for source detection and photometry. Maintainer: @larrybradley"
+  },
+  {
+    "repo": "astropy/specutils",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "astro-core"
+    ],
+    "note": "An Astropy coordinated package for astronomical spectroscopy.  Maintainers: @rosteen @keflavich @eteq"
+  },
+  {
+    "repo": "astropy/ccdproc",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "astro-core"
+    ],
+    "note": "Astropy affiliated package for reducing optical/IR CCD data"
+  },
+  {
+    "repo": "astropy/regions",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "astro-core"
+    ],
+    "note": "Astropy package for region handling Maintainers: @larrybradley @keflavich"
+  },
+  {
+    "repo": "astropy/reproject",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "astro-core"
+    ],
+    "note": "Python-based Astronomical image reprojection :milky_way: - maintainers @astrofrog @Cadair @svank"
+  },
+  {
+    "repo": "spacetelescope/jwst",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "astro-core"
+    ],
+    "note": "processing pipeline for James Webb Space Telescope imagery and spectroscopy"
+  },
+  {
+    "repo": "healpy/healpy",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "astro-core"
+    ],
+    "note": "Python healpix maps tools"
+  },
+  {
+    "repo": "SAOImageDS9/SAOImageDS9",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "astro-core"
+    ],
+    "note": "SAOImage DS9 is an astronomical imaging and data visualization application."
+  },
+  {
+    "repo": "iraf-community/iraf",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "astro-core"
+    ],
+    "note": "IRAF - Image Reduction and Analysis Facility"
+  },
+  {
+    "repo": "lesgourg/class_public",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "cosmology"
+    ],
+    "note": "Public repository of the Cosmic Linear Anisotropy Solving System (master for the most recent version of the standard code; GW_CLASS to include Cosmic Gravitatio"
+  },
+  {
+    "repo": "cmbant/CAMB",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "cosmology"
+    ],
+    "note": "Code for Anisotropies in the Microwave Background"
+  },
+  {
+    "repo": "CobayaSampler/cobaya",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "cosmology"
+    ],
+    "note": "Code for Bayesian Analysis"
+  },
+  {
+    "repo": "LSSTDESC/CCL",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "cosmology"
+    ],
+    "note": "DESC Core Cosmology Library: cosmology routines with validated numerical accuracy"
+  },
+  {
+    "repo": "bccp/nbodykit",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "cosmology"
+    ],
+    "note": "Analysis kit for large-scale structure datasets, the massively parallel way"
+  },
+  {
+    "repo": "yt-project/yt",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "astro-simulation"
+    ],
+    "note": "Main yt repository"
+  },
+  {
+    "repo": "amusecode/amuse",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "astro-simulation"
+    ],
+    "note": "Astrophysical Multipurpose Software Environment. This is the main repository  for AMUSE"
+  },
+  {
+    "repo": "hannorein/rebound",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "astro-simulation"
+    ],
+    "note": "💫 An open-source multi-purpose N-body code."
+  },
+  {
+    "repo": "PrincetonUniversity/athena",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "astro-simulation"
+    ],
+    "note": "Athena++ radiation GRMHD code and adaptive mesh refinement (AMR) framework"
+  },
+  {
+    "repo": "enzo-project/enzo-dev",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "astro-simulation"
+    ],
+    "note": "The Enzo adaptive mesh-refinement simulation code."
+  },
+  {
+    "repo": "ramses-organisation/ramses",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "astro-simulation"
+    ],
+    "note": "Main repository for the Adaptive Mesh Refinement code RAMSES. The code is written in F90 and uses the MPI library."
+  },
+  {
+    "repo": "SWIFTSIM/SWIFT",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "astro-simulation"
+    ],
+    "note": "Modern astrophysics and cosmology particle-based code. Mirror of gitlab developments at https://gitlab.cosma.dur.ac.uk/swift/swiftsim"
+  },
+  {
+    "repo": "dullemond/radmc3d-2.0",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "astro-simulation"
+    ],
+    "note": "RADMC-3D Monte Carlo radiative transfer for astrophysical dust and gas"
+  },
+  {
+    "repo": "SKIRT/SKIRT9",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "astro-simulation"
+    ],
+    "note": "SKIRT version 9 -- advanced radiative transfer in dusty systems"
+  },
+  {
+    "repo": "pmocz/nbody-python",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "astro-simulation"
+    ],
+    "note": "Vectorized N-body code (Python)"
+  },
+  {
+    "repo": "MESAHub/mesa",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "stars-planets-celestial"
+    ],
+    "note": "Modules for Experiments in Stellar Astrophysics"
+  },
+  {
+    "repo": "lightkurve/lightkurve",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "stars-planets-celestial"
+    ],
+    "note": "A friendly package for Kepler & TESS time series analysis in Python."
+  },
+  {
+    "repo": "exoplanet-dev/exoplanet",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "stars-planets-celestial"
+    ],
+    "note": "Fast & scalable MCMC for all your exoplanet needs!"
+  },
+  {
+    "repo": "lkreidberg/batman",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "stars-planets-celestial"
+    ],
+    "note": "Fast transit light curves models in Python."
+  },
+  {
+    "repo": "California-Planet-Search/radvel",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "stars-planets-celestial"
+    ],
+    "note": "General Toolkit for Modeling Radial Velocity Data"
+  },
+  {
+    "repo": "skyfielders/python-skyfield",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "stars-planets-celestial"
+    ],
+    "note": "Elegant astronomy for Python"
+  },
+  {
+    "repo": "poliastro/poliastro",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "stars-planets-celestial"
+    ],
+    "note": "poliastro - :rocket: Astrodynamics in Python"
+  },
+  {
+    "repo": "AndrewAnnex/SpiceyPy",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "stars-planets-celestial"
+    ],
+    "note": "SpiceyPy: a Pythonic Wrapper for the SPICE Toolkit."
+  },
+  {
+    "repo": "RadioAstronomySoftwareGroup/pyuvdata",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "radio-highenergy-instr"
+    ],
+    "note": "A pythonic interface for radio astronomy interferometry data (uvfits, measurement sets, uvh5, others)"
+  },
+  {
+    "repo": "nanograv/PINT",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "radio-highenergy-instr"
+    ],
+    "note": "PINT is not TEMPO3 -- Software for high-precision pulsar timing"
+  },
+  {
+    "repo": "spacetelescope/poppy",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "radio-highenergy-instr"
+    ],
+    "note": "Physical Optics Propagation in Python"
+  },
+  {
+    "repo": "dfm/emcee",
+    "domains": [
+      "ai4physics",
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "sbi-bayesian"
+    ],
+    "note": "The Python ensemble sampling toolkit for affine-invariant MCMC"
+  },
+  {
+    "repo": "joshspeagle/dynesty",
+    "domains": [
+      "ai4physics",
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "sbi-bayesian"
+    ],
+    "note": "Dynamic Nested Sampling package for computing Bayesian posteriors and evidences"
+  },
+  {
+    "repo": "JohannesBuchner/UltraNest",
+    "domains": [
+      "ai4physics",
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "sbi-bayesian"
+    ],
+    "note": "Fit and compare complex models reliably and rapidly. Advanced nested sampling."
+  },
+  {
+    "repo": "astroML/astroML",
+    "domains": [
+      "ai4physics",
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "ml-hep-astro"
+    ],
+    "note": "Machine learning, statistics, and data mining for astronomy and astrophysics"
+  },
+  {
+    "repo": "PolymathicAI/AstroCLIP",
+    "domains": [
+      "ai4physics",
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "ml-hep-astro"
+    ],
+    "note": "Multimodal contrastive pretraining for astronomical data"
+  },
+  {
+    "repo": "gwastro/pycbc",
+    "domains": [
+      "gravitation-gw"
+    ],
+    "subcategories": [
+      "gw-data-analysis"
+    ],
+    "note": "Core package to analyze gravitational-wave data, find signals, and study their parameters. This package was used in the first direct detection of gravitational "
+  },
+  {
+    "repo": "bilby-dev/bilby",
+    "domains": [
+      "gravitation-gw"
+    ],
+    "subcategories": [
+      "gw-data-analysis"
+    ],
+    "note": "A unified framework for stochastic sampling packages and gravitational-wave inference in Python."
+  },
+  {
+    "repo": "gwpy/gwpy",
+    "domains": [
+      "gravitation-gw"
+    ],
+    "subcategories": [
+      "gw-data-analysis"
+    ],
+    "note": "Mirror of official GWpy project on GitLab"
+  },
+  {
+    "repo": "nanograv/enterprise",
+    "domains": [
+      "gravitation-gw"
+    ],
+    "subcategories": [
+      "gw-data-analysis"
+    ],
+    "note": "ENTERPRISE (Enhanced Numerical Toolbox Enabling a Robust PulsaR Inference SuitE) is a pulsar timing analysis code, aimed at noise analysis, gravitational-wave s"
+  },
+  {
+    "repo": "GRTLCollaboration/GRChombo",
+    "domains": [
+      "gravitation-gw"
+    ],
+    "subcategories": [
+      "numerical-relativity"
+    ],
+    "note": "An AMR based open-source code for numerical relativity simulations (predecessor to GRTeclyn)"
+  },
+  {
+    "repo": "sxs-collaboration/spectre",
+    "domains": [
+      "gravitation-gw"
+    ],
+    "subcategories": [
+      "numerical-relativity"
+    ],
+    "note": "SpECTRE is a code for multi-scale, multi-physics problems in astrophysics and gravitational physics."
+  },
+  {
+    "repo": "nrpy/nrpy",
+    "domains": [
+      "gravitation-gw"
+    ],
+    "subcategories": [
+      "numerical-relativity"
+    ],
+    "note": "NRPy: Python-Based Code Generation for Numerical Relativity... and Beyond!"
+  },
+  {
+    "repo": "zachetienne/nrpytutorial",
+    "domains": [
+      "gravitation-gw"
+    ],
+    "subcategories": [
+      "numerical-relativity"
+    ],
+    "note": "NRPy+, BlackHoles@Home, SENRv2, and the NRPy+ Jupyter Tutorial: Python-Based Code Generation for Numerical Relativity... and Beyond!"
+  },
+  {
+    "repo": "sxs-collaboration/gwsurrogate",
+    "domains": [
+      "gravitation-gw"
+    ],
+    "subcategories": [
+      "waveforms-pn"
+    ],
+    "note": "An easy to use interface to gravitational wave surrogate models"
+  },
+  {
+    "repo": "einsteinpy/einsteinpy",
+    "domains": [
+      "gravitation-gw"
+    ],
+    "subcategories": [
+      "gr-tools-blackholes"
+    ],
+    "note": "Repository for the EinsteinPy core package :rocket:"
+  },
+  {
+    "repo": "achael/eht-imaging",
+    "domains": [
+      "gravitation-gw"
+    ],
+    "subcategories": [
+      "gr-tools-blackholes"
+    ],
+    "note": "Imaging, analysis, and simulation software for radio interferometry"
+  },
+  {
+    "repo": "ITensor/ITensors.jl",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "tensor-networks"
+    ],
+    "note": "A Julia library for efficient tensor computations and tensor network calculations. ITensors.jl is supported by the Simons Foundation's Flatiron Institute."
+  },
+  {
+    "repo": "ITensor/ITensor",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "tensor-networks"
+    ],
+    "note": "A C++ library for efficient tensor network calculations"
+  },
+  {
+    "repo": "tenpy/tenpy",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "tensor-networks"
+    ],
+    "note": "Tensor Network Python (TeNPy)"
+  },
+  {
+    "repo": "jcmgray/quimb",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "tensor-networks"
+    ],
+    "note": "A python library for quantum information and many-body calculations including tensor networks."
+  },
+  {
+    "repo": "block-hczhai/block2-preview",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "tensor-networks"
+    ],
+    "note": "Efficient parallel quantum chemistry DMRG in MPO formalism"
+  },
+  {
+    "repo": "QuantumKitHub/TensorKit.jl",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "tensor-networks"
+    ],
+    "note": "A Julia package for large-scale tensor computations, with a hint of category theory"
+  },
+  {
+    "repo": "TRIQS/triqs",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "qmc-manybody"
+    ],
+    "note": "A Toolbox for Research on Interacting Quantum Systems. Supported by the Flatiron Institute."
+  },
+  {
+    "repo": "netket/netket",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "qmc-manybody"
+    ],
+    "note": "Machine learning algorithms for many-body quantum systems"
+  },
+  {
+    "repo": "weinbe58/QuSpin",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "qmc-manybody"
+    ],
+    "note": "A python wrapper for doing ED calculations on many-body systems"
+  },
+  {
+    "repo": "w2dynamics/w2dynamics",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "qmc-manybody"
+    ],
+    "note": "A continuous-time hybridization-expansion Monte Carlo code for calculating n-particle Green's functions of the Anderson impurity model and within dynamical mean"
+  },
+  {
+    "repo": "CompFUSE/DCA",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "qmc-manybody"
+    ],
+    "note": "DCA++ dynamical cluster approximation for strongly correlated electrons"
+  },
+  {
+    "repo": "ALPSCore/ALPSCore",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "qmc-manybody"
+    ],
+    "note": "Core ALPS libraries"
+  },
+  {
+    "repo": "QMCPACK/qmcpack",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "qmc-manybody"
+    ],
+    "note": "Main repository for QMCPACK, an open-source production level many-body ab initio Quantum Monte Carlo code for computing the electronic structure of atoms, molec"
+  },
+  {
+    "repo": "kwant-project/kwant",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "topology-transport"
+    ],
+    "note": "Mirror of the Kwant project https://gitlab.kwant-project.org/kwant/kwant"
+  },
+  {
+    "repo": "quanshengwu/wannier_tools",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "topology-transport"
+    ],
+    "note": "WannierTools: An open-source software package for novel topological materials. Full documentation:"
+  },
+  {
+    "repo": "wannier-berri/wannier-berri",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "topology-transport"
+    ],
+    "note": "Advanced tool for Wannier interpolation and integration of k-space integrals"
+  },
+  {
+    "repo": "Z2PackDev/Z2Pack",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "topology-transport"
+    ],
+    "note": "A tool for calculating topological invariants."
+  },
+  {
+    "repo": "dean0x7d/pybinding",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "topology-transport"
+    ],
+    "note": "Scientific Python package for tight-binding calculations in solid state physics"
+  },
+  {
+    "repo": "wannier-developers/wannier90",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "band-structure-solids"
+    ],
+    "note": "Wannier90: Maximally-localised Wannier functions for electronic-structure calculations (standalone code and Fortran/C/Python library)"
+  },
+  {
+    "repo": "QEF/q-e",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "band-structure-solids"
+    ],
+    "note": "Mirror of the Quantum ESPRESSO repository. Please do not post Issues or pull requests here. Use gitlab.com/QEF/q-e instead."
+  },
+  {
+    "repo": "yambo-code/yambo",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "band-structure-solids"
+    ],
+    "note": "This is the official GPL repository of the yambo code"
+  },
+  {
+    "repo": "abinit/abinit",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "band-structure-solids"
+    ],
+    "note": "The official github mirror of the Abinit repository. We welcome bug fixes and improvements. Note that most of the active developments are hosted on our https://"
+  },
+  {
+    "repo": "phonopy/phonopy",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "band-structure-solids"
+    ],
+    "note": "Phonon code"
+  },
+  {
+    "repo": "phonopy/phono3py",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "band-structure-solids"
+    ],
+    "note": "A simulation package of phonon-phonon interaction related properties"
+  },
+  {
+    "repo": "mumax/3",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "magnetism-superconductivity"
+    ],
+    "note": "GPU-accelerated micromagnetic simulator"
+  },
+  {
+    "repo": "ubermag/ubermag",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "magnetism-superconductivity"
+    ],
+    "note": "Meta package for the Ubermag project."
+  },
+  {
+    "repo": "spirit-code/spirit",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "magnetism-superconductivity"
+    ],
+    "note": "Atomistic Spin Simulation Framework"
+  },
+  {
+    "repo": "SunnySuite/Sunny.jl",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "magnetism-superconductivity"
+    ],
+    "note": "Quantum spin dynamics for modeling magnetic materials"
+  },
+  {
+    "repo": "SpinW/spinw",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "magnetism-superconductivity"
+    ],
+    "note": "SpinW Matlab library for spin wave calculation"
+  },
+  {
+    "repo": "richard-evans/vampire",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "magnetism-superconductivity"
+    ],
+    "note": "Atomistic simulator for magnetic materials"
+  },
+  {
+    "repo": "Qiskit/qiskit",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "qc-frameworks"
+    ],
+    "note": "Qiskit is an open-source SDK for working with quantum computers at the level of extended quantum circuits, operators, and primitives."
+  },
+  {
+    "repo": "quantumlib/Cirq",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "qc-frameworks"
+    ],
+    "note": "Python framework for creating, editing, and running Noisy Intermediate-Scale Quantum (NISQ) circuits."
+  },
+  {
+    "repo": "PennyLaneAI/pennylane",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "qc-frameworks"
+    ],
+    "note": "PennyLane is an open-source quantum software platform for quantum computing, quantum machine learning, and quantum chemistry. Create meaningful quantum algorith"
+  },
+  {
+    "repo": "amazon-braket/amazon-braket-sdk-python",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "qc-frameworks"
+    ],
+    "note": "A Python SDK for interacting with quantum devices on Amazon Braket"
+  },
+  {
+    "repo": "Quantinuum/tket",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "qc-frameworks"
+    ],
+    "note": "Source code for the TKET quantum compiler, Python bindings and utilities"
+  },
+  {
+    "repo": "rigetti/pyquil",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "qc-frameworks"
+    ],
+    "note": "A Python library for quantum programming using Quil."
+  },
+  {
+    "repo": "ProjectQ-Framework/ProjectQ",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "qc-frameworks"
+    ],
+    "note": "ProjectQ: An open source software framework for quantum computing"
+  },
+  {
+    "repo": "qiboteam/qibo",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "qc-frameworks"
+    ],
+    "note": "A full-stack framework for quantum computing."
+  },
+  {
+    "repo": "microsoft/qdk",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "qc-frameworks"
+    ],
+    "note": "Microsoft Quantum Development Kit, including the Q# programming language, resource estimator, and Quantum Katas"
+  },
+  {
+    "repo": "pasqal-io/Pulser",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "qc-frameworks"
+    ],
+    "note": "Library for pulse-level/analog control of neutral atom devices. Emulator with QuTiP."
+  },
+  {
+    "repo": "Quandela/Perceval",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "qc-frameworks"
+    ],
+    "note": "An open source framework for programming photonic quantum computers"
+  },
+  {
+    "repo": "NVIDIA/cuda-quantum",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "qc-frameworks"
+    ],
+    "note": "C++ and Python support for the CUDA Quantum programming model for heterogeneous quantum-classical workflows"
+  },
+  {
+    "repo": "XanaduAI/strawberryfields",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "qc-frameworks"
+    ],
+    "note": "Strawberry Fields is a full-stack Python library for designing, simulating, and optimizing continuous variable (CV) quantum optical circuits."
+  },
+  {
+    "repo": "quantumlib/OpenFermion",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "qc-frameworks"
+    ],
+    "note": "Python package for compiling and analyzing quantum algorithms to simulate electronic structures."
+  },
+  {
+    "repo": "Qiskit/qiskit-aer",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "quantum-simulators"
+    ],
+    "note": "Aer is a high performance simulator for quantum circuits that includes noise models"
+  },
+  {
+    "repo": "quantumlib/qsim",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "quantum-simulators"
+    ],
+    "note": "Fast C++ and Python library for state-vector simulation of quantum circuits."
+  },
+  {
+    "repo": "qulacs/qulacs",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "quantum-simulators"
+    ],
+    "note": "Variational Quantum Circuit Simulator for Quantum Computation Research"
+  },
+  {
+    "repo": "QuEST-Kit/QuEST",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "quantum-simulators"
+    ],
+    "note": "A multithreaded, distributed, GPU-accelerated simulator of quantum computers"
+  },
+  {
+    "repo": "QuantumBFS/Yao.jl",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "quantum-simulators"
+    ],
+    "note": "Extensible, Efficient Quantum Algorithm Design for Humans."
+  },
+  {
+    "repo": "NVIDIA/cuQuantum",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "quantum-simulators"
+    ],
+    "note": "Home for cuQuantum Python & NVIDIA cuQuantum SDK C++ samples"
+  },
+  {
+    "repo": "qutip/qutip",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "open-quantum-systems"
+    ],
+    "note": "QuTiP: Quantum Toolbox in Python"
+  },
+  {
+    "repo": "dynamiqs/dynamiqs",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "open-quantum-systems"
+    ],
+    "note": "High-performance quantum systems simulation with JAX (GPU-accelerated & differentiable solvers)."
+  },
+  {
+    "repo": "qojulia/QuantumOptics.jl",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "open-quantum-systems"
+    ],
+    "note": "Library for the numerical simulation of closed as well as open quantum systems."
+  },
+  {
+    "repo": "quantumlib/Stim",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "qec-control"
+    ],
+    "note": "A fast stabilizer circuit library."
+  },
+  {
+    "repo": "oscarhiggott/PyMatching",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "qec-control"
+    ],
+    "note": "PyMatching: A Python/C++ library for decoding quantum error correcting codes with minimum-weight perfect matching."
+  },
+  {
+    "repo": "unitaryfoundation/mitiq",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "qec-control"
+    ],
+    "note": "A toolkit for applying error mitigation techniques on most quantum computers."
+  },
+  {
+    "repo": "sandialabs/pyGSTi",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "qec-control"
+    ],
+    "note": "A python implementation of Gate Set Tomography"
+  },
+  {
+    "repo": "scqubits/scqubits",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "hardware-networks"
+    ],
+    "note": "Superconducting Qubits in Python"
+  },
+  {
+    "repo": "qiskit-community/qiskit-metal",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "hardware-networks"
+    ],
+    "note": "Python framework for designing & analyzing superconducting quantum chips. Lite-by-default, headless-friendly, EDA-grade."
+  },
+  {
+    "repo": "iqm-finland/KQCircuits",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "hardware-networks"
+    ],
+    "note": "KLayout Python library for integrated quantum circuit design."
+  },
+  {
+    "repo": "sequence-toolbox/SeQUeNCe",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "hardware-networks"
+    ],
+    "note": "Simulator of QUantum Network Communication (SeQUeNCe) is an open-source tool that allows the modeling of quantum networks including photonic network components,"
+  },
+  {
+    "repo": "SoftwareQuTech/SimulaQron",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "hardware-networks"
+    ],
+    "note": "Quantum Network Simulator for Application Programming"
+  },
+  {
+    "repo": "desireevl/awesome-quantum-computing",
+    "domains": [
+      "general-education",
+      "quantum-information"
+    ],
+    "subcategories": [
+      "awesome-directories",
+      "qc-frameworks"
+    ],
+    "note": "A curated list of awesome quantum computing learning and developing resources."
+  },
+  {
+    "repo": "qosf/awesome-quantum-software",
+    "domains": [
+      "general-education",
+      "quantum-information"
+    ],
+    "subcategories": [
+      "awesome-directories",
+      "qc-frameworks"
+    ],
+    "note": "Curated list of open-source quantum software projects."
+  },
+  {
+    "repo": "NanoComp/meep",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "em-solvers"
+    ],
+    "note": "free finite-difference time-domain (FDTD) software for electromagnetic simulations"
+  },
+  {
+    "repo": "NanoComp/mpb",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "em-solvers"
+    ],
+    "note": "MIT Photonic-Bands: computation of photonic band structures in periodic media"
+  },
+  {
+    "repo": "thliebig/openEMS",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "em-solvers"
+    ],
+    "note": "openEMS is a free and open-source electromagnetic field solver using the EC-FDTD method."
+  },
+  {
+    "repo": "gprMax/gprMax",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "em-solvers"
+    ],
+    "note": "gprMax is open source software that simulates electromagnetic wave propagation using the Finite-Difference Time-Domain Finite-Difference (FDTD) code for numeric"
+  },
+  {
+    "repo": "flexcompute/tidy3d",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "em-solvers"
+    ],
+    "note": "fast, large scale photonic simulation platform"
+  },
+  {
+    "repo": "victorliu/S4",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "em-solvers"
+    ],
+    "note": "Stanford Stratified Structure Solver - Electromagnetic simulator for layered periodic structures"
+  },
+  {
+    "repo": "scikit-rf/scikit-rf",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "em-solvers"
+    ],
+    "note": "RF and Microwave Engineering Scikit"
+  },
+  {
+    "repo": "bsumlin/PyMieScatt",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "em-solvers"
+    ],
+    "note": "A collection of forward and inverse Mie solving routines for Python 3, based on Bohren and Huffman's Mie Theory derivations"
+  },
+  {
+    "repo": "scottprahl/miepython",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "em-solvers"
+    ],
+    "note": "Mie scattering of light by perfect spheres"
+  },
+  {
+    "repo": "gdsfactory/gdsfactory",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "integrated-photonics"
+    ],
+    "note": "A Python library for designing chips (Photonics, Analog, Quantum, MEMS), PCBs, and 3D-printable objects. We aim to make hardware design accessible, intuitive, a"
+  },
+  {
+    "repo": "flaport/photontorch",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "integrated-photonics"
+    ],
+    "note": "Highly parallel simulation and optimization of photonic circuits in time and frequency domain based on the deep-learning framework PyTorch"
+  },
+  {
+    "repo": "gdsfactory/sax",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "integrated-photonics"
+    ],
+    "note": "S + Autograd + XLA :: S-parameter based frequency domain circuit simulations and optimizations using JAX."
+  },
+  {
+    "repo": "BYUCamachoLab/simphony",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "integrated-photonics"
+    ],
+    "note": "A simulator for photonic integrated circuits."
+  },
+  {
+    "repo": "SiEPIC/SiEPIC-Tools",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "integrated-photonics"
+    ],
+    "note": "Package for KLayout to add integrated optics / silicon photonics functionality (waveguides, netlist extraction, circuit simulations, etc)"
+  },
+  {
+    "repo": "optiland/optiland",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "optical-design"
+    ],
+    "note": "Comprehensive optical design, optimization, and analysis in Python, including GPU-accelerated and differentiable ray tracing via PyTorch."
+  },
+  {
+    "repo": "mjhoptics/ray-optics",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "optical-design"
+    ],
+    "note": "geometric ray tracing for optical systems"
+  },
+  {
+    "repo": "Garchupiter/Kraken-Optical-Simulator",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "optical-design"
+    ],
+    "note": "Python - Exact ray tracing library"
+  },
+  {
+    "repo": "brandondube/prysm",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "optical-design"
+    ],
+    "note": "physical optics: integrated modeling, phase retrieval, segmented systems, polynomials and fitting, sequential raytracing..."
+  },
+  {
+    "repo": "ehpor/hcipy",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "optical-design"
+    ],
+    "note": "A framework for performing optical propagation simulations, meant for high contrast imaging, in Python."
+  },
+  {
+    "repo": "opticspy/lightpipes",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "optical-design"
+    ],
+    "note": "LightPipes for Python, \"Pure Python version\""
+  },
+  {
+    "repo": "rafael-fuente/diffractsim",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "optical-design"
+    ],
+    "note": "✨🔬 A flexible differentiable diffraction simulator for designing, exploring and visualizing physical optics."
+  },
+  {
+    "repo": "sbyrnes321/tmm",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "optical-design"
+    ],
+    "note": "Transfer-matrix method for multilayer thin-film optics"
+  },
+  {
+    "repo": "pyNLO/PyNLO",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "lasers-nonlinear-ultrafast"
+    ],
+    "note": "Python package for nonlinear optics"
+  },
+  {
+    "repo": "LupoLab/Luna.jl",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "lasers-nonlinear-ultrafast"
+    ],
+    "note": "Nonlinear optical pulse propagator"
+  },
+  {
+    "repo": "pairinteraction/pairinteraction",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "atomic-spectra"
+    ],
+    "note": "A Rydberg Interaction Calculator"
+  },
+  {
+    "repo": "nikolasibalic/ARC-Alkali-Rydberg-Calculator",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "atomic-spectra"
+    ],
+    "note": "Object-oriented Python library for computation of properties of highly-excited Rydbeg states of alkali and divalent atoms."
+  },
+  {
+    "repo": "radis/radis",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "atomic-spectra"
+    ],
+    "note": "🌱 A fast line-by-line code for high-resolution infrared molecular spectra"
+  },
+  {
+    "repo": "hitranonline/hapi",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "atomic-spectra"
+    ],
+    "note": "HITRAN Application Programming Interface (HAPI)"
+  },
+  {
+    "repo": "compas/grasp",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "atomic-spectra"
+    ],
+    "note": "General Relativistic Atomic Structure Package"
+  },
+  {
+    "repo": "m-labs/artiq",
+    "domains": [
+      "optics-amo",
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "cold-atoms-quantum-optics",
+      "realtime-fpga"
+    ],
+    "note": "A leading-edge control system for quantum information experiments"
+  },
+  {
+    "repo": "labscript-suite/labscript",
+    "domains": [
+      "optics-amo",
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "cold-atoms-quantum-optics",
+      "realtime-fpga"
+    ],
+    "note": "The 𝗹𝗮𝗯𝘀𝗰𝗿𝗶𝗽𝘁 library provides a translation from expressive Python code to low-level hardware instructions."
+  },
+  {
+    "repo": "pyrpl-fpga/pyrpl",
+    "domains": [
+      "optics-amo",
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "cold-atoms-quantum-optics",
+      "realtime-fpga"
+    ],
+    "note": "pyrpl turns your RedPitaya into a powerful DSP device, especially suitable as a lockbox in quantum optics experiments."
+  },
+  {
+    "repo": "PlasmaPy/PlasmaPy",
+    "domains": [
+      "plasma-fusion"
+    ],
+    "subcategories": [
+      "plasma-diagnostics"
+    ],
+    "note": "An open source Python package for plasma research and education"
+  },
+  {
+    "repo": "gafusion/omas",
+    "domains": [
+      "plasma-fusion"
+    ],
+    "subcategories": [
+      "plasma-diagnostics"
+    ],
+    "note": "Ordered Multidimensional Array Structure"
+  },
+  {
+    "repo": "cherab/core",
+    "domains": [
+      "plasma-fusion"
+    ],
+    "subcategories": [
+      "plasma-diagnostics"
+    ],
+    "note": "The core source repository for the Cherab project."
+  },
+  {
+    "repo": "SmileiPIC/Smilei",
+    "domains": [
+      "plasma-fusion"
+    ],
+    "subcategories": [
+      "pic-kinetic"
+    ],
+    "note": "Particle-in-cell code for plasma simulation"
+  },
+  {
+    "repo": "ComputationalRadiationPhysics/picongpu",
+    "domains": [
+      "plasma-fusion"
+    ],
+    "subcategories": [
+      "pic-kinetic"
+    ],
+    "note": "Performance-Portable Particle-in-Cell Simulations for the Exascale Era :sparkles:"
+  },
+  {
+    "repo": "epochpic/epoch",
+    "domains": [
+      "plasma-fusion"
+    ],
+    "subcategories": [
+      "pic-kinetic"
+    ],
+    "note": "Particle-in-cell code for plasma physics simulations"
+  },
+  {
+    "repo": "lanl/vpic",
+    "domains": [
+      "plasma-fusion"
+    ],
+    "subcategories": [
+      "pic-kinetic"
+    ],
+    "note": "Vector Particle-In-Cell (VPIC) Project"
+  },
+  {
+    "repo": "gkeyllorg/gkeyll",
+    "domains": [
+      "plasma-fusion"
+    ],
+    "subcategories": [
+      "gyrokinetic-transport"
+    ],
+    "note": "The Gkeyll Computational Plasma Physics Package"
+  },
+  {
+    "repo": "boutproject/BOUT-dev",
+    "domains": [
+      "plasma-fusion"
+    ],
+    "subcategories": [
+      "gyrokinetic-transport"
+    ],
+    "note": "BOUT++: Plasma fluid finite-difference simulation code in curvilinear coordinate systems"
+  },
+  {
+    "repo": "hiddenSymmetries/simsopt",
+    "domains": [
+      "plasma-fusion"
+    ],
+    "subcategories": [
+      "mhd-equilibrium"
+    ],
+    "note": "Simons Stellarator Optimizer Code"
+  },
+  {
+    "repo": "PlasmaControl/DESC",
+    "domains": [
+      "plasma-fusion"
+    ],
+    "subcategories": [
+      "mhd-equilibrium"
+    ],
+    "note": "Stellarator Equilibrium and Optimization Suite"
+  },
+  {
+    "repo": "freegs-plasma/freegs",
+    "domains": [
+      "plasma-fusion"
+    ],
+    "subcategories": [
+      "mhd-equilibrium"
+    ],
+    "note": "Free boundary Grad-Shafranov solver"
+  },
+  {
+    "repo": "landreman/pyQSC",
+    "domains": [
+      "plasma-fusion"
+    ],
+    "subcategories": [
+      "mhd-equilibrium"
+    ],
+    "note": "Python implementation of the Quasisymmetric Stellarator Construction method"
+  },
+  {
+    "repo": "PrincetonUniversity/STELLOPT",
+    "domains": [
+      "plasma-fusion"
+    ],
+    "subcategories": [
+      "mhd-equilibrium"
+    ],
+    "note": "This is the GitHub repository for STELLOPT, the state-of-the-art stellarator optimization code."
+  },
+  {
+    "repo": "hiddenSymmetries/VMEC2000",
+    "domains": [
+      "plasma-fusion"
+    ],
+    "subcategories": [
+      "mhd-equilibrium"
+    ],
+    "note": "VMEC 3D MHD equilibrium code for stellarators"
+  },
+  {
+    "repo": "PrincetonUniversity/M3DC1",
+    "domains": [
+      "plasma-fusion"
+    ],
+    "subcategories": [
+      "mhd-equilibrium"
+    ],
+    "note": "M3D-C1 is a code for simulating magnetized plasmas using an extended-MHD model."
+  },
+  {
+    "repo": "OpenFOAM/OpenFOAM-dev",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "cfd-solvers"
+    ],
+    "note": "OpenFOAM Foundation development repository"
+  },
+  {
+    "repo": "su2code/SU2",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "cfd-solvers"
+    ],
+    "note": "SU2: An Open-Source Suite for Multiphysics Simulation and Design"
+  },
+  {
+    "repo": "Nek5000/Nek5000",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "cfd-solvers"
+    ],
+    "note": "our classic"
+  },
+  {
+    "repo": "Nek5000/nekRS",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "cfd-solvers"
+    ],
+    "note": "next generation fast and scalable CFD code"
+  },
+  {
+    "repo": "code-saturne/code_saturne",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "cfd-solvers"
+    ],
+    "note": "code_saturne public mirror"
+  },
+  {
+    "repo": "PyFR/PyFR",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "cfd-solvers"
+    ],
+    "note": "High-order flux reconstruction CFD solver on GPUs"
+  },
+  {
+    "repo": "xcompact3d/Incompact3d",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "cfd-solvers"
+    ],
+    "note": "Current CPU version of our solver for the Navier-Stokes equations"
+  },
+  {
+    "repo": "AMReX-Codes/amrex",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "cfd-solvers"
+    ],
+    "note": "AMReX: Software Framework for Block Structured AMR"
+  },
+  {
+    "repo": "clawpack/clawpack",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "cfd-solvers"
+    ],
+    "note": "Package for solving hyperbolic systems of partial differential equations"
+  },
+  {
+    "repo": "FluidityProject/fluidity",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "cfd-solvers"
+    ],
+    "note": "Fluidity"
+  },
+  {
+    "repo": "trixi-framework/Trixi.jl",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "cfd-solvers"
+    ],
+    "note": "Trixi.jl: Adaptive high-order numerical simulations of conservation laws in Julia"
+  },
+  {
+    "repo": "DedalusProject/dedalus",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "spectral-turbulence"
+    ],
+    "note": "A flexible framework for solving PDEs with modern spectral methods."
+  },
+  {
+    "repo": "spectralDNS/shenfun",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "spectral-turbulence"
+    ],
+    "note": "High performance computational platform in Python for the spectral Galerkin method"
+  },
+  {
+    "repo": "pypr/pysph",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "lbm-particle-methods"
+    ],
+    "note": "A framework for Smoothed Particle Hydrodynamics in Python"
+  },
+  {
+    "repo": "DualSPHysics/DualSPHysics",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "lbm-particle-methods"
+    ],
+    "note": "C++/CUDA/OpenMP based Smoothed Particle Hydrodynamics (SPH) Solver"
+  },
+  {
+    "repo": "Xiangyu-Hu/SPHinXsys",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "lbm-particle-methods"
+    ],
+    "note": "SPHinXsys provides C++ APIs for engineering simulation and optimization. It aims at complex systems driven by fluid, structure, multi-body dynamics and beyond. "
+  },
+  {
+    "repo": "pmocz/latticeboltzmann-python",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "lbm-particle-methods"
+    ],
+    "note": "Lattice Boltzmann fluid simulation"
+  },
+  {
+    "repo": "Pele-Suite/PeleC",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "multiphase-combustion"
+    ],
+    "note": "An AMR code for compressible reacting flow simulations"
+  },
+  {
+    "repo": "Pele-Suite/PeleLMeX",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "multiphase-combustion"
+    ],
+    "note": "An adaptive mesh hydrodynamics simulation code for low Mach number reacting flows without level sub-cycling."
+  },
+  {
+    "repo": "peterdsharpe/AeroSandbox",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "aero-gas-dynamics"
+    ],
+    "note": "Aircraft design optimization made fast through computational graph transformations (e.g., automatic differentiation). Composable analysis tools for aerodynamics"
+  },
+  {
+    "repo": "barbagroup/CFDPython",
+    "domains": [
+      "general-education",
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "edu-simulations",
+      "cfd-solvers"
+    ],
+    "note": "A sequence of Jupyter notebooks featuring the \"12 Steps to Navier-Stokes\" http://lorenabarba.com/"
+  },
+  {
+    "repo": "FEniCS/dolfinx",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "fem-pde-frameworks"
+    ],
+    "note": "Next generation FEniCS problem solving environment for solving finite element problems"
+  },
+  {
+    "repo": "firedrakeproject/firedrake",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "fem-pde-frameworks"
+    ],
+    "note": "Firedrake is an automated system for the portable solution of partial differential equations using the finite element method (FEM)"
+  },
+  {
+    "repo": "dealii/dealii",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "fem-pde-frameworks"
+    ],
+    "note": "The development repository for the deal.II finite element library"
+  },
+  {
+    "repo": "mfem/mfem",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "fem-pde-frameworks"
+    ],
+    "note": "Lightweight, general, scalable C++ library for finite element methods"
+  },
+  {
+    "repo": "NGSolve/ngsolve",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "fem-pde-frameworks"
+    ],
+    "note": "Netgen/NGSolve is a high performance multiphysics finite element software. It is widely used to analyze models from solid mechanics, fluid dynamics and electrom"
+  },
+  {
+    "repo": "gridap/Gridap.jl",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "fem-pde-frameworks"
+    ],
+    "note": "Grid-based approximation of partial differential equations in Julia"
+  },
+  {
+    "repo": "kinnala/scikit-fem",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "fem-pde-frameworks"
+    ],
+    "note": "Simple finite element assemblers"
+  },
+  {
+    "repo": "sfepy/sfepy",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "fem-pde-frameworks"
+    ],
+    "note": "Main SfePy repository"
+  },
+  {
+    "repo": "ElmerCSC/elmerfem",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "fem-pde-frameworks"
+    ],
+    "note": "Official git repository of Elmer FEM software"
+  },
+  {
+    "repo": "FreeFem/FreeFem-sources",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "fem-pde-frameworks"
+    ],
+    "note": "FreeFEM source code"
+  },
+  {
+    "repo": "bempp/bempp-cl",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "fem-pde-frameworks"
+    ],
+    "note": "A fast Python based just-in-time compiling boundary element library"
+  },
+  {
+    "repo": "KratosMultiphysics/Kratos",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "solid-structural"
+    ],
+    "note": "Kratos Multiphysics (A.K.A Kratos) is a framework for building parallel multi-disciplinary simulation software. Modularity, extensibility and HPC are the main o"
+  },
+  {
+    "repo": "OpenSees/OpenSees",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "solid-structural"
+    ],
+    "note": "OpenSees Source Code Repository"
+  },
+  {
+    "repo": "febiosoftware/FEBio",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "solid-structural"
+    ],
+    "note": "FEBio Suite Solver"
+  },
+  {
+    "repo": "nschloe/meshio",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "meshing-numerics"
+    ],
+    "note": ":spider_web: input/output for many mesh formats"
+  },
+  {
+    "repo": "trilinos/Trilinos",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "meshing-numerics"
+    ],
+    "note": "Primary repository for the Trilinos Project"
+  },
+  {
+    "repo": "llnl/sundials",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "meshing-numerics"
+    ],
+    "note": "Official development repository for SUNDIALS - a SUite of Nonlinear and DIfferential/ALgebraic equation Solvers. Pull requests are welcome for bug fixes and min"
+  },
+  {
+    "repo": "hypre-space/hypre",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "meshing-numerics"
+    ],
+    "note": "Parallel solvers for sparse linear systems featuring multigrid methods."
+  },
+  {
+    "repo": "SciML/DifferentialEquations.jl",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "meshing-numerics"
+    ],
+    "note": "Multi-language suite for high-performance solvers of differential equations and scientific machine learning (SciML) components. Ordinary differential equations "
+  },
+  {
+    "repo": "LCAV/pyroomacoustics",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "acoustics-vibration"
+    ],
+    "note": "Pyroomacoustics is a package for audio signal processing for indoor applications. It was developed as a fast prototyping platform for beamforming algorithms in "
+  },
+  {
+    "repo": "ucl-bug/jwave",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "acoustics-vibration"
+    ],
+    "note": "A JAX-based research framework for differentiable and parallelizable acoustic simulations, on CPU, GPUs and TPUs"
+  },
+  {
+    "repo": "ucl-bug/k-wave",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "acoustics-vibration"
+    ],
+    "note": "A MATLAB toolbox for the time-domain simulation of acoustic wave fields"
+  },
+  {
+    "repo": "google-deepmind/mujoco",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "multibody-classical"
+    ],
+    "note": "Multi-Joint dynamics with Contact. A general purpose physics simulator."
+  },
+  {
+    "repo": "projectchrono/chrono",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "multibody-classical"
+    ],
+    "note": "High-performance C++ library for multiphysics and multibody dynamics simulations"
+  },
+  {
+    "repo": "RobotLocomotion/drake",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "multibody-classical"
+    ],
+    "note": "Model-based design and verification for robotics."
+  },
+  {
+    "repo": "google/brax",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "multibody-classical"
+    ],
+    "note": "Massively parallel rigidbody physics simulation on accelerator hardware."
+  },
+  {
+    "repo": "bulletphysics/bullet3",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "multibody-classical"
+    ],
+    "note": "Bullet Physics SDK: real-time collision detection and multi-physics simulation for VR, games, visual effects, robotics, machine learning etc."
+  },
+  {
+    "repo": "pydy/pydy",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "multibody-classical"
+    ],
+    "note": "Multibody dynamics tool kit."
+  },
+  {
+    "repo": "Genesis-Embodied-AI/genesis-world",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "multibody-classical"
+    ],
+    "note": "Simulation platform for general-purpose robotics & embodied AI learning."
+  },
+  {
+    "repo": "obspy/obspy",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "seismology-geodynamics"
+    ],
+    "note": "ObsPy: A Python Toolbox for seismology/seismological observatories."
+  },
+  {
+    "repo": "SPECFEM/specfem3d",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "seismology-geodynamics"
+    ],
+    "note": "SPECFEM3D Cartesian simulates acoustic (fluid), elastic (solid), coupled acoustic/elastic, or poroelastic seismic wave propagation in any type of conforming mes"
+  },
+  {
+    "repo": "SPECFEM/specfem3d_globe",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "seismology-geodynamics"
+    ],
+    "note": "SPECFEM3D Globe simulates global and regional (continental-scale) seismic wave propagation for Earth, Mars & Moon."
+  },
+  {
+    "repo": "geodynamics/aspect",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "seismology-geodynamics"
+    ],
+    "note": "ASPECT: The Advanced Solver for Planetary Evolution, Convection, and Tectonics. A parallel, extensible finite element code."
+  },
+  {
+    "repo": "geodynamics/pylith",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "seismology-geodynamics"
+    ],
+    "note": "PyLith is a finite element code for the solution of dynamic and quasi-static tectonic deformation problems."
+  },
+  {
+    "repo": "adjtomo/seisflows",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "seismology-geodynamics"
+    ],
+    "note": "An automated workflow tool for full waveform inversion and adjoint tomography"
+  },
+  {
+    "repo": "devitocodes/devito",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "seismology-geodynamics"
+    ],
+    "note": "DSL and compiler framework for automated finite-differences and stencil computation"
+  },
+  {
+    "repo": "simpeg/simpeg",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "geophysical-inversion"
+    ],
+    "note": "Simulation and Parameter Estimation in Geophysics  -  A python package for simulation and gradient based parameter estimation in the context of geophysical appl"
+  },
+  {
+    "repo": "gimli-org/pyGIMLi",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "geophysical-inversion"
+    ],
+    "note": "Geophysical Inversion and Modeling Library :earth_africa:"
+  },
+  {
+    "repo": "fatiando/harmonica",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "geophysical-inversion"
+    ],
+    "note": "Forward modeling, inversion, and processing gravity and magnetic data"
+  },
+  {
+    "repo": "fatiando/verde",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "geophysical-inversion"
+    ],
+    "note": "Processing and gridding spatial data, machine-learning style"
+  },
+  {
+    "repo": "gempy-project/gempy",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "geophysical-inversion"
+    ],
+    "note": "GemPy is an open-source, Python-based 3-D structural geological modeling software, which allows the implicit (i.e. automatic) creation of complex geological mod"
+  },
+  {
+    "repo": "Unidata/MetPy",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "MetPy is a collection of tools in Python for reading, visualizing and performing calculations with weather data."
+  },
+  {
+    "repo": "climlab/climlab",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "Python package for process-oriented climate modeling"
+  },
+  {
+    "repo": "MITgcm/MITgcm",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "M.I.T General Circulation Model master code and documentation repository"
+  },
+  {
+    "repo": "E3SM-Project/E3SM",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "Energy Exascale Earth System Model source code.  NOTE:  use \"maint\" branches for your work.  Head of master is not validated."
+  },
+  {
+    "repo": "ESCOMP/CESM",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "The Community Earth System Model"
+  },
+  {
+    "repo": "wrf-model/WRF",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "The official repository for the Weather Research and Forecasting (WRF) model"
+  },
+  {
+    "repo": "CliMA/Oceananigans.jl",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "🌊  Julia software for fast, friendly, flexible, ocean-flavored fluid dynamics on CPUs and GPUs"
+  },
+  {
+    "repo": "xgcm/xgcm",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "python package for analyzing general circulation model output data"
+  },
+  {
+    "repo": "google-deepmind/weathernext",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "Machine-learned global weather forecasting models"
+  },
+  {
+    "repo": "spacepy/spacepy",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "space-magnetosphere"
+    ],
+    "note": "Space Science library for Python - contains superposed epoch classes, drift shell tracing, access to magnetic field models, streamline tracing, bootstrap confid"
+  },
+  {
+    "repo": "pysat/pysat",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "space-magnetosphere"
+    ],
+    "note": "Generalized data analysis workflow via a consistent easy to use interface."
+  },
+  {
+    "repo": "spedas/pyspedas",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "space-magnetosphere"
+    ],
+    "note": "Python-based Space Physics Environment Data Analysis Software"
+  },
+  {
+    "repo": "fmihpc/vlasiator",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "space-magnetosphere"
+    ],
+    "note": "Vlasiator - ten letters you can count on"
+  },
+  {
+    "repo": "SWMFsoftware/SWMF",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "space-magnetosphere"
+    ],
+    "note": "Space Weather Modeling Framework coupling Sun-to-Earth physics models"
+  },
+  {
+    "repo": "sunpy/sunpy",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "solar-heliophysics"
+    ],
+    "note": "SunPy - Python for Solar Physics"
+  },
+  {
+    "repo": "dstansby/pfsspy",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "solar-heliophysics"
+    ],
+    "note": "Potential Field Source Surface model package for Python"
+  },
+  {
+    "repo": "JuliaDynamics/DynamicalSystems.jl",
+    "domains": [
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "nonlinear-chaos"
+    ],
+    "note": "Award winning software library for nonlinear dynamics and nonlinear timeseries analysis"
+  },
+  {
+    "repo": "JuliaDynamics/Agents.jl",
+    "domains": [
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "nonlinear-chaos"
+    ],
+    "note": "Agent-based modeling framework in Julia"
+  },
+  {
+    "repo": "CSchoel/nolds",
+    "domains": [
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "nonlinear-chaos"
+    ],
+    "note": "Nonlinear measures for dynamical systems (based on one-dimensional time series)"
+  },
+  {
+    "repo": "gboeing/pynamical",
+    "domains": [
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "nonlinear-chaos"
+    ],
+    "note": "Model, simulate, and visualize discrete nonlinear dynamical systems, chaos, and fractals"
+  },
+  {
+    "repo": "kpeeters/cadabra2",
+    "domains": [
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "symbolic-math-physics"
+    ],
+    "note": "A field-theory motivated approach to computer algebra."
+  },
+  {
+    "repo": "espressomd/espresso",
+    "domains": [
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "soft-active-bio"
+    ],
+    "note": "The ESPResSo package"
+  },
+  {
+    "repo": "glotzerlab/hoomd-blue",
+    "domains": [
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "soft-active-bio"
+    ],
+    "note": "Molecular dynamics and Monte Carlo soft matter simulation on GPUs."
+  },
+  {
+    "repo": "CFDEMproject/LIGGGHTS-PUBLIC",
+    "domains": [
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "soft-active-bio"
+    ],
+    "note": "official release of the LIGGGHTS® DEM software by DCS Computing. For further info, forums, and bug reports, please visit http://www.cfdem.com. For the DEM softw"
+  },
+  {
+    "repo": "MathCancer/PhysiCell",
+    "domains": [
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "soft-active-bio"
+    ],
+    "note": "PhysiCell: Scientist end users should use latest release! Developers please fork the development branch and submit PRs to the dev branch. Thanks!"
+  },
+  {
+    "repo": "JuliaHealth/KomaMRI.jl",
+    "domains": [
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "soft-active-bio"
+    ],
+    "note": "Koma is a GPU-accelerated, Pulseq-compatible framework for simulating Magnetic Resonance Imaging (MRI) acquisitions. The primary focus of this package is to sim"
+  },
+  {
+    "repo": "lululxvi/deepxde",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "pinn-neural-operators"
+    ],
+    "note": "A library for scientific machine learning and physics-informed learning"
+  },
+  {
+    "repo": "NVIDIA/physicsnemo",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "pinn-neural-operators"
+    ],
+    "note": "PhysicsNeMo is an open-source framework for researching, implementing, training, and deploying state-of-the-art Physics-AI models"
+  },
+  {
+    "repo": "neuraloperator/neuraloperator",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "pinn-neural-operators"
+    ],
+    "note": "Learning in infinite dimension with neural operators."
+  },
+  {
+    "repo": "NeuroDiffGym/neurodiffeq",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "pinn-neural-operators"
+    ],
+    "note": "A library for solving differential equations using neural networks based on PyTorch, used by multiple research groups around the world, including at Harvard IAC"
+  },
+  {
+    "repo": "sciann/sciann",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "pinn-neural-operators"
+    ],
+    "note": "Moved to `ehsanhaghighat/sciann`"
+  },
+  {
+    "repo": "mathLab/PINA",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "pinn-neural-operators"
+    ],
+    "note": "Physics-Informed Neural networks for Advanced modeling"
+  },
+  {
+    "repo": "SciML/NeuralPDE.jl",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "pinn-neural-operators"
+    ],
+    "note": "Physics-Informed Neural Networks (PINN) Solvers of (Partial) Differential Equations for Scientific Machine Learning (SciML) accelerated simulation"
+  },
+  {
+    "repo": "sbi-dev/sbi",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "sbi-bayesian"
+    ],
+    "note": "sbi is a Python package for simulation-based inference, designed to meet the needs of both researchers and practitioners. Whether you need fine-grained control "
+  },
+  {
+    "repo": "undark-lab/swyft",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "sbi-bayesian"
+    ],
+    "note": "A system for scientific simulation-based inference at scale."
+  },
+  {
+    "repo": "bayesflow-org/bayesflow",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "sbi-bayesian"
+    ],
+    "note": "A Python library for simulation-based inference with deep learning"
+  },
+  {
+    "repo": "astroautomata/PySR",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "symbolic-regression"
+    ],
+    "note": "Symbolic Learning in Python and Julia"
+  },
+  {
+    "repo": "astroautomata/SymbolicRegression.jl",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "symbolic-regression"
+    ],
+    "note": "Distributed High-Performance Symbolic Regression in Julia"
+  },
+  {
+    "repo": "SJ001/AI-Feynman",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "symbolic-regression"
+    ],
+    "note": "Physics-inspired symbolic regression that rediscovers physical laws"
+  },
+  {
+    "repo": "dynamicslab/pysindy",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "symbolic-regression"
+    ],
+    "note": "A package for the sparse identification of nonlinear dynamical systems from data"
+  },
+  {
+    "repo": "PyDMD/PyDMD",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "symbolic-regression"
+    ],
+    "note": "Python Dynamic Mode Decomposition"
+  },
+  {
+    "repo": "PolymathicAI/the_well",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "physics-datasets-fm"
+    ],
+    "note": "A 15TB Collection of Physics Simulation Datasets"
+  },
+  {
+    "repo": "PolymathicAI/multiple_physics_pretraining",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "physics-datasets-fm"
+    ],
+    "note": "Code for paper \"Multiple Physics Pretraining for Physical Surrogate Models"
+  },
+  {
+    "repo": "pdebench/PDEBench",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "physics-datasets-fm"
+    ],
+    "note": "PDEBench: An Extensive Benchmark for Scientific Machine Learning"
+  },
+  {
+    "repo": "pdearena/pdearena",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "physics-datasets-fm"
+    ],
+    "note": "PDE surrogate-learning benchmark for neural PDE solvers"
+  },
+  {
+    "repo": "tum-pbs/PhiFlow",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "differentiable-simulation"
+    ],
+    "note": "A differentiable PDE solving framework for machine learning"
+  },
+  {
+    "repo": "google/jax-cfd",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "differentiable-simulation"
+    ],
+    "note": "Computational Fluid Dynamics in JAX"
+  },
+  {
+    "repo": "patrick-kidger/diffrax",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "differentiable-simulation"
+    ],
+    "note": "Numerical differential equation solvers in JAX. Autodifferentiable and GPU-capable. https://docs.kidger.site/diffrax/"
+  },
+  {
+    "repo": "jax-md/jax-md",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "differentiable-simulation"
+    ],
+    "note": "Differentiable, Hardware Accelerated, Molecular Dynamics"
+  },
+  {
+    "repo": "taichi-dev/taichi",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "differentiable-simulation"
+    ],
+    "note": "Productive, portable, and performant GPU programming in Python."
+  },
+  {
+    "repo": "NVIDIA/warp",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "differentiable-simulation"
+    ],
+    "note": "A Python framework for GPU-accelerated simulation, robotics, and machine learning."
+  },
+  {
+    "repo": "microsoft/Qcodes",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "lab-control"
+    ],
+    "note": "Modular data acquisition framework"
+  },
+  {
+    "repo": "pymeasure/pymeasure",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "lab-control"
+    ],
+    "note": "Scientific measurement library for instruments, experiments, and live-plotting"
+  },
+  {
+    "repo": "pyvisa/pyvisa",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "lab-control"
+    ],
+    "note": "A Python package with bindings to the \"Virtual Instrument Software Architecture\" VISA library, in order to control measurement devices and test equipment via GP"
+  },
+  {
+    "repo": "Ulm-IQO/qudi-core",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "lab-control"
+    ],
+    "note": "A framework for modular measurement applications."
+  },
+  {
+    "repo": "instrumentkit/InstrumentKit",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "lab-control"
+    ],
+    "note": "Python package for interacting with laboratory equipment over various buses."
+  },
+  {
+    "repo": "nspyre-org/nspyre",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "lab-control"
+    ],
+    "note": "(n)etworked (s)cientific (p)ython (r)esearch (e)nvironment"
+  },
+  {
+    "repo": "openquantumhardware/qick",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "realtime-fpga"
+    ],
+    "note": "QICK: Quantum Instrumentation Control Kit"
+  },
+  {
+    "repo": "bluesky/bluesky",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "facility-control"
+    ],
+    "note": "experiment orchestration and data acquisition"
+  },
+  {
+    "repo": "bluesky/ophyd",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "facility-control"
+    ],
+    "note": "hardware abstraction in Python with an emphasis on EPICS"
+  },
+  {
+    "repo": "caproto/caproto",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "facility-control"
+    ],
+    "note": "a bring-your-own-IO implementation of the EPICS Channel Access protocol"
+  },
+  {
+    "repo": "pyepics/pyepics",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "facility-control"
+    ],
+    "note": "Python interface to Epics Channel Access"
+  },
+  {
+    "repo": "epics-base/epics-base",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "facility-control"
+    ],
+    "note": "The C/C++ core of the EPICS Base control system toolkit"
+  },
+  {
+    "repo": "mantidproject/mantid",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "Main repository for Mantid code"
+  },
+  {
+    "repo": "scipp/scipp",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "Multi-dimensional data arrays with labeled dimensions"
+  },
+  {
+    "repo": "SasView/sasview",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "Code for the SasView application."
+  },
+  {
+    "repo": "mccode-dev/McCode",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "The home of the McStas (neutrons) and McXtrace (x-rays) Monte-Carlo ray-tracing instrument simulation codes."
+  },
+  {
+    "repo": "silx-kit/pyFAI",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "Fast Azimuthal Integration in Python"
+  },
+  {
+    "repo": "tomopy/tomopy",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "Tomographic Reconstruction in Python"
+  },
+  {
+    "repo": "astra-toolbox/astra-toolbox",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "ASTRA Tomography Toolbox"
+  },
+  {
+    "repo": "refnx/refnx",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "Neutron and X-ray reflectometry analysis in Python"
+  },
+  {
+    "repo": "lmfit/lmfit-py",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "fitting-uncertainty"
+    ],
+    "note": "Non-Linear Least Squares Minimization, with flexible Parameter settings, based on scipy.optimize, and with many additional classes and methods for curve fitting"
+  },
+  {
+    "repo": "lmfit/uncertainties",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "fitting-uncertainty"
+    ],
+    "note": "Transparent calculations with uncertainties on the quantities involved (aka \"error propagation\"); calculation of derivatives."
+  },
+  {
+    "repo": "hgrecco/pint",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "units-constants"
+    ],
+    "note": "Operate and manipulate physical quantities in Python"
+  },
+  {
+    "repo": "yt-project/unyt",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "units-constants"
+    ],
+    "note": "Handle, manipulate, and convert data with units in Python"
+  },
+  {
+    "repo": "vpython/vpython-jupyter",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "edu-simulations"
+    ],
+    "note": "3D visualization made easy"
+  },
+  {
+    "repo": "vpython/glowscript",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "edu-simulations"
+    ],
+    "note": "GlowScript VPython 3D physics animations in the browser"
+  },
+  {
+    "repo": "pfalstad/circuitjs1",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "edu-simulations"
+    ],
+    "note": "Electronic Circuit Simulator in the Browser"
+  },
+  {
+    "repo": "phetsims/gravity-and-orbits",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "edu-simulations"
+    ],
+    "note": "\"Gravity And Orbits\" is an educational simulation in HTML5, by PhET Interactive Simulations."
+  },
+  {
+    "repo": "phetsims/wave-interference",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "edu-simulations"
+    ],
+    "note": "\"Wave Interference\" is an educational simulation in HTML5, by PhET Interactive Simulations."
+  },
+  {
+    "repo": "Stellarium/stellarium",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "edu-simulations"
+    ],
+    "note": "Stellarium is a free GPL software which renders realistic skies in real time with OpenGL. It is available for Linux/Unix, Windows, macOS and Haiku. With Stellar"
+  },
+  {
+    "repo": "CelestiaProject/Celestia",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "edu-simulations"
+    ],
+    "note": "Real-time 3D visualization of space."
+  },
+  {
+    "repo": "Kitware/ParaView",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "physics-viz"
+    ],
+    "note": "VTK-based Data Analysis and Visualization Application"
+  },
+  {
+    "repo": "visit-dav/visit",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "physics-viz"
+    ],
+    "note": "VisIt - Visualization and Data Analysis for Mesh-based Scientific Data"
+  },
+  {
+    "repo": "enthought/mayavi",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "physics-viz"
+    ],
+    "note": "3D visualization of scientific data in Python"
+  },
+  {
+    "repo": "pyvista/pyvista",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "physics-viz"
+    ],
+    "note": "3D visualization and mesh analysis for science and engineering"
+  },
+  {
+    "repo": "CederGroupHub/smol",
+    "domains": [
+      "stat-nonlinear",
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "stat-mech-mc"
+    ],
+    "note": "Statistical mechanics on lattices: cluster expansions and Monte Carlo sampling"
+  },
+  {
+    "repo": "bdhammel/ising-model",
+    "domains": [
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "stat-mech-mc"
+    ],
+    "note": "Python Metropolis Monte Carlo implementation of the 2D Ising model"
+  },
+  {
+    "repo": "li012589/NeuralRG",
+    "domains": [
+      "stat-nonlinear",
+      "ai4physics"
+    ],
+    "subcategories": [
+      "stat-mech-mc"
+    ],
+    "note": "Neural-network renormalization group for statistical field theories"
+  },
+  {
+    "repo": "rajeshrinet/compPhy",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "general-computational"
+    ],
+    "note": "Assortment of computational-physics model-system codes and notebooks"
+  },
+  {
+    "repo": "jrjohansson/scientific-python-lectures",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "general-computational"
+    ],
+    "note": "Lectures on scientific computing with Python for physicists"
+  }
+]
