@@ -96,7 +96,117 @@ const SYNONYM_GROUPS: string[][] = [
   ['thermodynamics', '热力学'],
   ['root', 'cern root'],
   ['hdf5', 'nexus'],
+  ['molecular dynamics', '分子动力学'],
+  ['quantum field theory', '量子场论'],
+  ['string theory', '弦论', '弦理论'],
+  ['relativity', '相对论'],
+  ['gravity', 'gravitation', '引力'],
+  ['cosmic ray', 'cosmic rays', '宇宙线', '宇宙射线'],
+  ['gamma-ray', 'gamma ray', '伽马射线', 'γ射线'],
+  ['pulsar', '脉冲星'],
+  ['neutron star', '中子星'],
+  ['supernova', 'supernovae', '超新星'],
+  ['gravitational lensing', 'weak lensing', 'strong lensing', '引力透镜'],
+  ['dark energy', '暗能量'],
+  ['stellar evolution', '恒星演化'],
+  ['radiative transfer', '辐射转移'],
+  ['spectral method', 'spectral methods', '谱方法'],
+  ['navier-stokes', 'navier stokes', '纳维-斯托克斯', 'ns方程'],
+  ['sph', 'smoothed particle hydrodynamics', '光滑粒子流体动力学'],
+  ['soft matter', '软物质'],
+  ['active matter', '活性物质'],
+  ['granular', '颗粒物质'],
+  ['dmft', 'dynamical mean-field', 'dynamical mean field', '动力学平均场'],
+  ['quantum monte carlo', 'qmc', '量子蒙特卡洛'],
+  ['quantum optics', '量子光学'],
+  ['nonlinear optics', '非线性光学'],
+  ['ultrafast', '超快'],
+  ['metamaterial', 'metamaterials', '超材料'],
+  ['metasurface', 'metasurfaces', '超表面'],
+  ['plasmonics', 'plasmonic', '等离激元'],
+  ['nanophotonics', '纳米光子学'],
+  ['waveguide', '波导'],
+  ['holography', '全息'],
+  ['semiconductor', '半导体'],
+  ['graphene', '石墨烯'],
+  ['quantum dot', 'quantum dots', '量子点'],
+  ['electronic structure', '电子结构'],
+  ['crystallography', '晶体学'],
+  ['quantum chemistry', '量子化学'],
+  ['trapped ion', 'trapped ions', 'ion trap', '离子阱'],
+  ['quantum annealing', '量子退火'],
+  ['quantum key distribution', 'qkd', '量子密钥分发'],
+  ['quantum simulation', '量子模拟'],
+  ['quantum information', '量子信息'],
+  ['quantum sensing', '量子传感'],
+  ['atomic physics', '原子物理'],
+  ['biophysics', '生物物理'],
+  ['medical physics', '医学物理'],
+  ['nmr', 'nuclear magnetic resonance', '核磁共振'],
+  ['wakefield', '尾场'],
+  ['free electron laser', 'xfel', '自由电子激光'],
+  ['magnetosphere', '磁层'],
+  ['ionosphere', '电离层'],
+  ['earthquake', '地震'],
+  ['weather', 'numerical weather prediction', '天气', '数值天气预报'],
+  ['higgs', '希格斯'],
+  ['muon', 'muons', '缪子', 'μ子'],
+  ['symbolic computation', 'computer algebra', '符号计算'],
 ];
+
+/**
+ * Short acronyms that sit inside unrelated words ("ising" in denoising, "pic" in spectroscopic,
+ * "ligo" in oligomer) only count where they stand at a word edge. start: no letter or digit before
+ * the hit; end: none after it; either: one of the two (dd4hep, juliahep); both: a whole word.
+ */
+type Boundary = 'start' | 'end' | 'either' | 'both';
+const TERM_BOUNDARY = new Map<string, Boundary>([
+  ['ising', 'start'],
+  ['pinn', 'start'],
+  ['ligo', 'both'],
+  ['daq', 'start'],
+  ['pic', 'both'],
+  ['sph', 'both'],
+  ['fem', 'end'],
+  ['hep', 'either'],
+  ['nmr', 'either'],
+  ['qmc', 'either'],
+]);
+
+function isWordCode(c: number): boolean {
+  return (c >= 97 && c <= 122) || (c >= 48 && c <= 57) || (c >= 65 && c <= 90);
+}
+
+/** Whether a hit of length len at pos in text sits at the word edges the boundary asks for */
+function edgeOk(text: string, pos: number, len: number, boundary: Boundary): boolean {
+  const startOk = pos === 0 || !isWordCode(text.charCodeAt(pos - 1));
+  const end = pos + len;
+  const endOk = end >= text.length || !isWordCode(text.charCodeAt(end));
+  if (boundary === 'start') return startOk;
+  if (boundary === 'end') return endOk;
+  if (boundary === 'either') return startOk || endOk;
+  return startOk && endOk;
+}
+
+/** First index of needle in text within [from, to) that passes its boundary, or -1 */
+function findTerm(text: string, needle: string, from: number, to: number, boundary: Boundary | undefined): number {
+  let pos = text.indexOf(needle, from);
+  while (pos !== -1 && pos + needle.length <= to) {
+    if (boundary === undefined || edgeOk(text, pos, needle.length, boundary)) return pos;
+    pos = text.indexOf(needle, pos + 1);
+  }
+  return -1;
+}
+
+/** Substring test that honours a term's boundary rule */
+function containsTerm(text: string, needle: string): boolean {
+  return findTerm(text, needle, 0, text.length, TERM_BOUNDARY.get(needle)) !== -1;
+}
+
+/** Language names match a query word only as whole words: "fusion" is not ColdFusion */
+function wholeWordIn(label: string, needle: string): boolean {
+  return findTerm(label, needle, 0, label.length, 'both') !== -1;
+}
 
 const SYNONYM_MAP = new Map<string, string[]>();
 for (const group of SYNONYM_GROUPS) {
@@ -243,12 +353,17 @@ interface CompiledTermGroup {
 /** Sets out[id] = 1 for every record whose own text contains needle: one native scan per chunk. */
 function markTextHits(chunks: SearchTextChunk[], needle: string, out: Uint8Array): void {
   const wideNeedle = /[^\u0000-\u00ff]/.test(needle);
+  const boundary = TERM_BOUNDARY.get(needle);
   for (let c = 0; c < chunks.length; c++) {
     const { text, starts, ids, wide } = chunks[c];
     if (wideNeedle && !wide) continue;
     const last = starts.length - 1;
     let pos = text.indexOf(needle);
     while (pos !== -1) {
+      if (boundary !== undefined && !edgeOk(text, pos, needle.length, boundary)) {
+        pos = text.indexOf(needle, pos + 1);
+        continue;
+      }
       let lo = 0;
       let hi = last;
       while (lo < hi) {
@@ -263,9 +378,21 @@ function markTextHits(chunks: SearchTextChunk[], needle: string, out: Uint8Array
   }
 }
 
+/** Whether record id's own text contains needle: a bounded scan of its slice of one chunk */
+function recordHasText(catalog: LoadedCatalog, id: number, needle: string): boolean {
+  const loc = catalog.searchTextLoc;
+  const chunk = catalog.searchText[loc.chunk[id]];
+  const k = loc.slot[id];
+  const from = chunk.starts[k];
+  const to = k + 1 < chunk.starts.length ? chunk.starts[k + 1] - 1 : chunk.text.length;
+  // A slice keeps indexOf from running past this record into the rest of the chunk
+  const own = chunk.text.slice(from, to);
+  return findTerm(own, needle, 0, own.length, TERM_BOUNDARY.get(needle)) !== -1;
+}
+
 function anyVariantIn(label: string, variants: string[]): boolean {
   for (let v = 0; v < variants.length; v++) {
-    if (label.includes(variants[v])) return true;
+    if (containsTerm(label, variants[v])) return true;
   }
   return false;
 }
@@ -277,7 +404,10 @@ function compileTermGroup(
   size: number,
 ): CompiledTermGroup {
   // A variant that contains another variant only matches records the shorter one already matches
-  const minimal = variants.filter((v, i) => !variants.some((u, j) => j !== i && u !== v && v.includes(u)));
+  // (only when the shorter one has no boundary rule, since its hit inside v may not count)
+  const minimal = variants.filter(
+    (v, i) => !variants.some((u, j) => j !== i && u !== v && !TERM_BOUNDARY.has(u) && v.includes(u)),
+  );
   const textHit = new Uint8Array(size);
   for (const v of minimal) markTextHits(chunks, v, textHit);
   let domBits = 0;
@@ -302,7 +432,12 @@ function compileTermGroup(
   }
   const langHit = new Uint8Array(labels.langs.length);
   labels.langs.forEach((l, i) => {
-    if (anyVariantIn(l, variants)) langHit[i] = 1;
+    for (const v of variants) {
+      if (wholeWordIn(l, v)) {
+        langHit[i] = 1;
+        break;
+      }
+    }
   });
   return { minimal, textHit, domBits, subHit, anySub, platHit, srcBits, langHit };
 }
@@ -346,11 +481,6 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
   const compiled = pq.termGroups.map((variants) =>
     compileTermGroup(variants, catalog.searchLabels, catalog.searchText, list.length),
   );
-  let negHit: Uint8Array | null = null;
-  if (negCount > 0) {
-    negHit = new Uint8Array(list.length);
-    for (const neg of pq.negTerms) markTextHits(catalog.searchText, neg, negHit);
-  }
 
   for (let i = 0; i < list.length; i++) {
     const r = list[i];
@@ -414,8 +544,6 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
     if (filters.freshness === '180d' && r.pushedDays > 180) continue;
     if (filters.freshness === '365d' && r.pushedDays > 365) continue;
 
-    if (negHit !== null && negHit[r.id] === 1) continue;
-
     // Multi-term keyword + bilingual synonym match: label hits (domain, subfield, platform, registry,
     // language) are bitmask tests compiled once per query; only the record's own text is scanned
     if (termGroupCount > 0) {
@@ -443,6 +571,18 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
         }
       }
       if (!matchedAll) continue;
+    }
+
+    // Negative terms are checked last, on the few records that survive, against the record's own text
+    if (negCount > 0) {
+      let excluded = false;
+      for (let n = 0; n < negCount; n++) {
+        if (recordHasText(catalog, r.id, pq.negTerms[n])) {
+          excluded = true;
+          break;
+        }
+      }
+      if (excluded) continue;
     }
 
     out.push(r);
@@ -477,7 +617,7 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
         const cg = compiled[t];
         let inName = false;
         for (let v = 0; v < cg.minimal.length && !titleLike; v++) {
-          if (r.fullNameLower.includes(cg.minimal[v])) {
+          if (containsTerm(r.fullNameLower, cg.minimal[v])) {
             inName = true;
             break;
           }

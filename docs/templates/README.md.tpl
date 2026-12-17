@@ -50,7 +50,7 @@ Much of the core physics software is not on GitHub's `physics` topic, and some o
 
 Specialised low-star GitHub repositories stay invisible to lists sorted by stars.
 
-**`OpenPhysIndex`** puts all of them into one deduplicated atlas, synced every week. It adds bilingual (ZH + EN) descriptions, structured operators, about 95 ZH↔EN physics synonym groups with bitmask filtering, and a documented ranking formula.
+**`OpenPhysIndex`** puts all of them into one deduplicated atlas, synced every week. It adds bilingual (ZH + EN) descriptions, structured operators, about 150 ZH↔EN physics synonym groups with bitmask filtering, and a documented ranking formula.
 
 <table>
   <tr>

@@ -188,7 +188,7 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = {{gi
   - 清洗 URL（`safeHttpUrl`）
   - 缓存掩码展开结果
   - 合并 `public/data/desc_zh.json`（`{{desc_zh_n}}` 条人工中文简介）
-- 查询（[`filterAndSortRepos`](../src/data/searchEngine.ts)）解析 `lang:`、`license:`、`platform:`、`domain:`、`stars:>`、`-排除词`、`"精确短语"` 等结构化运算符，展开约 95 组中英物理同义词（引力波 ↔ gravitational waves、张量网络 ↔ tensor network、核聚变 ↔ fusion/tokamak……），再执行按位 `AND` 过滤（`domMask & domBit`、`srcMask & srcBit`）。每个检索词每次查询只编译一次：命中学科、子方向、平台、登记源与语言标签的部分转成位掩码；命中记录文本的部分对每个分组做一次原生 `indexOf` 扫描，而不是对每条记录各调用一次 `includes`。若某个同义词包含另一个更短的同义词，其命中必为子集，直接跳过。[`verify_frontend.mjs`](../scripts/verify_frontend.mjs) 为每条基准查询与学科过滤计时，任何单次查询达到 60 ms 即判构建失败。
+- 查询（[`filterAndSortRepos`](../src/data/searchEngine.ts)）解析 `lang:`、`license:`、`platform:`、`domain:`、`stars:>`、`-排除词`、`"精确短语"` 等结构化运算符，展开约 150 组中英物理同义词（引力波 ↔ gravitational waves、张量网络 ↔ tensor network、核聚变 ↔ fusion/tokamak……），再执行按位 `AND` 过滤（`domMask & domBit`、`srcMask & srcBit`）。每个检索词每次查询只编译一次：命中学科、子方向、平台、登记源与语言标签的部分转成位掩码；命中记录文本的部分对每个分组做一次原生 `indexOf` 扫描，而不是对每条记录各调用一次 `includes`。若某个同义词包含另一个更短的同义词，其命中必为子集，直接跳过。短词或歧义词（`ising`、`pinn`、`ligo`、`pic`、`sph`、`fem`、`hep`、`nmr`、`qmc`、`daq`）只在词边界处匹配，因此“伊辛模型”不会命中 denoising，“引力波”不会命中 oligomer；语言标签按整词匹配，“核聚变”不会命中 ColdFusion。`-排除词` 最后对每条候选记录自身的文本检查。[`verify_frontend.mjs`](../scripts/verify_frontend.mjs) 为每条基准查询与学科过滤计时，任何单次查询达到 60 ms 即判构建失败。
 
 ---
 
