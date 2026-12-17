@@ -272,6 +272,35 @@ for (const zhQ of ['引力波', '湍流', '张量网络', '核聚变']) {
   }
 }
 
+// 10b. Short synonyms match whole terms, not fragments of unrelated words or language names
+const boundaryChecks = [
+  ['伊辛模型', /(^|[^a-z0-9])ising/, (r) => /denois/.test(r.descLower + r.fullNameLower)],
+  ['核聚变', /(^|[^a-z0-9])(fusion|tokamak|stellarator)/, (r) => r.langLower === 'coldfusion'],
+  ['collider', /(^|[^a-z0-9])collider/, (r) => r.langLower === 'supercollider'],
+  ['jet', /(^|[^a-z0-9])jets?([^a-z0-9]|$)/, (r) => r.langLower === 'jetbrains mps'],
+  ['引力波', /(^|[^a-z0-9])(ligo|gravitational)/, (r) => /oligo/.test(r.descLower + r.fullNameLower)],
+];
+for (const [bq, termRe, suspect] of boundaryChecks) {
+  const { hits: bHits } = runQuery(`boundary="${bq}"`, { q: bq, hideArchived: false });
+  const leaked = bHits.filter(
+    (r) => suspect(r) && !termRe.test(`${r.descLower} ${r.fullNameLower} ${r.topicsLower}`) && !r.searchMetaLower.includes(bq)
+  );
+  if (leaked.length > 0) {
+    fail(`Query "${bq}" matched ${leaked.length} repos only through a word fragment, e.g. ${leaked[0].fullName}`);
+  }
+}
+
+// 10c. Commercial-software lures and smart-contract repos stay out of the catalog
+const offTopicLangs = catalog.repos.filter((r) => r.langLower === 'ligolang' || r.langLower === 'solidity');
+if (offTopicLangs.length > 0) {
+  fail(`${offTopicLangs.length} smart-contract repos (LigoLANG/Solidity) are in the catalog, e.g. ${offTopicLangs[0].fullName}`);
+}
+const lureTopic = /^(?:crack-20\d\d|cracked|keygen|activator|serial-keys?|license-keys?)$/;
+const lures = catalog.repos.filter((r) => (r.topics || []).some((t) => lureTopic.test(t)));
+if (lures.length > 0) {
+  fail(`${lures.length} repos carry crack/keygen topics, e.g. ${lures[0].fullName}`);
+}
+
 // 11. safeHttpUrl hardening edge cases
 const safeOk = safeHttpUrl('https://root.cern/doc/') === 'https://root.cern/doc/';
 const safeLocal = safeHttpUrl('http://localhost:3000/app') === 'http://localhost:3000/app';

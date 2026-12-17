@@ -2,14 +2,14 @@
   "generated_at": "2026-12-16T03:04:41Z",
   "mode": "full",
   "reclassified": true,
-  "total_repos": 92376,
-  "github_count": 79891,
+  "total_repos": 92318,
+  "github_count": 79833,
   "non_github_count": 12485,
   "github_before_reclassify": 82227,
-  "github_purged_count": 1205,
+  "github_purged_count": 1263,
   "carried_over_non_github": 0,
   "carried_over_purged": 0,
-  "filtered_out_count": 5444,
+  "filtered_out_count": 5502,
   "top_reject_reasons": {
     "non_github_no_phys_evidence": 2784,
     "owner_flood": 1131,
@@ -18,24 +18,24 @@
     "trap:game_physics": 129,
     "trap:fp_optics": 45,
     "trap:quantum_product": 45,
+    "lure:topic_farm": 27,
     "trap:text-to-speech": 21,
+    "trap:blockchain": 18,
     "awesome_non_phys": 13,
     "trap:graphql": 10,
     "trap:post-quantum": 9,
     "empty_record": 8,
     "trap:plasma_desktop": 8,
-    "trap:blockchain": 7,
     "trap:game-engine": 7,
     "trap:third-party profile of a public api": 6,
+    "lure:phrase": 5,
+    "lure:stuffing": 5,
     "trap:airflow": 5,
     "trap:chatbot": 5,
     "trap:particle_effects": 5,
     "trap:webpack": 5,
-    "trap:autodesk fusion": 4,
-    "trap:copilot": 4,
-    "trap:cryptocurrency": 4,
-    "trap:defi": 4,
-    "trap:game engine": 4
+    "lure:vendor_topic": 4,
+    "trap:autodesk fusion": 4
   },
   "top_dropped_github_samples": [
     {
@@ -190,17 +190,17 @@
     }
   ],
   "hygiene": {
-    "unspecified_license_count": 45334,
-    "unspecified_license_pct": 49.08,
-    "other_language_count": 13924,
-    "other_language_pct": 15.07,
+    "unspecified_license_count": 45286,
+    "unspecified_license_pct": 49.05,
+    "other_language_count": 13918,
+    "other_language_pct": 15.08,
     "malformed_homepage_count": 0,
     "case_duplicate_licenses": 0,
     "case_duplicate_languages": 0,
-    "unique_full_names": 92376
+    "unique_full_names": 92318
   },
   "platforms": {
-    "github": 79891,
+    "github": 79833,
     "gitlab": 1550,
     "hepforge": 240,
     "ascl": 1250,
@@ -215,22 +215,22 @@
     "academic-web": 58
   },
   "domains": {
-    "hep-particle": 6549,
-    "nuclear-radiation": 2362,
+    "hep-particle": 6548,
+    "nuclear-radiation": 2360,
     "accelerator-beam": 607,
     "astro-cosmo": 17405,
-    "gravitation-gw": 3722,
+    "gravitation-gw": 3715,
     "condensed-matter": 4828,
-    "quantum-information": 11850,
-    "optics-amo": 6209,
+    "quantum-information": 11845,
+    "optics-amo": 6204,
     "plasma-fusion": 2161,
-    "fluids-cfd": 9734,
-    "continuum-multiphysics": 8436,
+    "fluids-cfd": 9715,
+    "continuum-multiphysics": 8415,
     "geo-space": 7905,
-    "stat-nonlinear": 9862,
+    "stat-nonlinear": 9861,
     "ai4physics": 4789,
-    "instrumentation-data": 3117,
-    "general-education": 14178
+    "instrumentation-data": 3115,
+    "general-education": 14177
   },
   "thinnest_subcategories": [
     {
@@ -274,5 +274,5 @@
       "count": 277
     }
   ],
-  "repos_json_bytes": 27036994
+  "repos_json_bytes": 27010674
 }

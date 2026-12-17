@@ -633,7 +633,8 @@ TRAP_RE = re.compile(
 
 GAME_CONTEXT_RE = re.compile(
     r"\b((?!gamess)game\w*|unity|unreal|godot|phaser|sprite\w*|platformer|pygame|love2d|monogame|three\.js|threejs|"
-    r"babylon\.?js|webgl game|cocos|roblox|minecraft|bevy|raylib|sfml|libgdx|playground for games)\b",
+    r"babylon\.?js|webgl game|cocos|roblox|minecraft|bevy|raylib|sfml|libgdx|playground for games|"
+    r"co-op|horror)\b",
     re.IGNORECASE,
 )
 
@@ -643,6 +644,128 @@ SCIENTIFIC_CONTEXT_RE = re.compile(
     r"quantum chemistry|ab initio|gamess|firefly|spectroscop\w*|molecular|crystal\w*)\b",
     re.IGNORECASE,
 )
+
+
+# Commercial-software lures: freshly created, fork-less repos with bought stars that name a paid product
+# (Ansys, Altair, Autodesk, Dassault, plugin bundles) and stuff physics topics (cfd, fea) to rank in
+# searches. They link to cracked installers, so they are dropped however physical the wording sounds.
+LURE_PHRASE_RE = re.compile(
+    r"\b(keygen|serial keys?|activation (?:keys?|codes?|guide)|license activation|pre-?activated|"
+    r"unlock(?:s|ed)? all|crack(?:ed)? (?:download|version|full)|full version free|free download|"
+    r"no trial limits?|repack(?:ed)? 20\d\d|plugin repack|exploit framework|script hub)\b"
+)
+LURE_FREE_PRODUCT_RE = re.compile(
+    r"\b(?:get|download)\b.*\b20\d\d\b.*\bfor free\b|\b20\d\d\b.*\b(?:ultimate|professional|premium)\b.*\bfor free\b"
+)
+LURE_NAME_RE = re.compile(r"(?:^|[-_])(?:license|activation|activator|keygen|crack(?:ed)?)(?:[-_]|$)")
+LURE_NAME_PRODUCT_RE = re.compile(r"20\d\d|ultimate|professional|premium|full")
+LURE_TOPIC_RE = re.compile(
+    r"crack-20\d\d|cracked(?:-[a-z0-9]+)*|keygen(?:-[a-z0-9]+)*|activator|serial-keys?|license-keys?|"
+    r"[a-z0-9-]+-(?:keygen|activator)|[a-z0-9-]+-crack-(?:20\d\d|download|free)"
+)
+# Topics farmed from the repo's own name: slb-petrel-2026, slb-petrel-demo, slb-petrel-pc
+LURE_FARM_SUFFIX_RE = re.compile(
+    r"20\d\d|demo|desktop|pc|cad|cfd|fea|download|license|free|crack|full|portable|windows|win|mac|"
+    r"aax|au|vst|vst3|mastering|plugin|setup|installer"
+)
+LURE_VENDOR_TOPIC_RE = re.compile(
+    r"(?:ansys|autodesk|altair|dassault|simulia|solidworks|boris-fx|siemens-simcenter|mathworks|"
+    r"native-instruments|nextlimit|lumerical|abaqus)(?:-[a-z0-9]+)*"
+)
+LURE_TOOLING_RE = re.compile(
+    r"\b(api|mcp|scripts?|scripting|automat\w*|plugin for|skills?|wrapper|extract\w*|convert\w*|parser|parsing|"
+    r"cleaner|export\w*|sdk|cli|bindings?|interface to|python|julia|matlab|reader|toolbox|utilities|headless|"
+    r"post-?process\w*|pre-?process\w*|workflow\w*|macro\w*|batch)\b"
+)
+LURE_WINDOWS_PRODUCT_RE = re.compile(
+    r"\b(?:for|on|in) (?:the )?windows\b|\bis the windows\b|\bwindows (?:desktop|tool|program|pc|client|suite|"
+    r"post-production|app|application|build|plugin|version|edition|solver|software)\b"
+)
+LURE_STUFFED_PHYS_TOPICS = {
+    "cfd", "computational-fluid-dynamics", "heat-transfer", "turbulence", "fea", "finite-element-analysis",
+    "structural-analysis", "cae",
+}
+LURE_OFF_DOMAIN_TOPICS = {
+    "sampler", "samples", "virtual-instrument", "vst", "vst3", "audio-plugin", "video-editing", "nle", "compressor",
+    "mixing", "synthesizer", "video", "video-production", "video-tools", "productivity", "desktop-app",
+    "developer-productivity", "ide", "music-production", "daw",
+}
+LURE_MAX_AGE_DAYS = 120
+LURE_MIN_STARS = 40
+
+
+def commercial_lure_reason(repo: dict[str, Any], now: datetime | None = None) -> str | None:
+    """Name the fingerprint when a repo is a commercial-software lure, else None.
+
+    Phrase, name and topic fingerprints hold at any age. The rest only fire on a fork-less repo
+    under LURE_MAX_AGE_DAYS old with LURE_MIN_STARS or more stars, the shape of a bought-star launch.
+    """
+    full_name = str(repo.get("full_name") or "")
+    repo_name = full_name.split(":", 1)[-1].split("/")[-1].lower()
+    desc = str(repo.get("description") or "").lower()
+    topics = [str(t).lower() for t in (repo.get("topics") or [])]
+    text = f"{full_name.lower()} {desc} {' '.join(topics)}"
+
+    if LURE_PHRASE_RE.search(text) or LURE_FREE_PRODUCT_RE.search(desc):
+        return "phrase"
+    if LURE_NAME_RE.search(repo_name) and LURE_NAME_PRODUCT_RE.search(repo_name):
+        return "name"
+    if any(LURE_TOPIC_RE.fullmatch(t) for t in topics):
+        return "topic_phrase"
+    slug = re.sub(r"[^a-z0-9]+", "-", repo_name).strip("-")
+    if slug:
+        farmed = [
+            t for t in topics if t.startswith(slug + "-") and LURE_FARM_SUFFIX_RE.fullmatch(t[len(slug) + 1:])
+        ]
+        if len(farmed) >= 2:
+            return "topic_farm"
+
+    created = str(repo.get("created_at") or repo.get("created_date") or "")
+    fresh = (
+        int(repo.get("forks") or 0) == 0
+        and int(repo.get("stars") or 0) >= LURE_MIN_STARS
+        and days_since(created, now) <= LURE_MAX_AGE_DAYS
+    )
+    if not fresh:
+        return None
+    topic_set = set(topics)
+    windows = bool(re.search(r"\bwindows\b", desc))
+    if "portable" in topic_set and (windows or not LURE_TOOLING_RE.search(desc)):
+        return "portable_fresh"
+    if topic_set & LURE_STUFFED_PHYS_TOPICS and topic_set & LURE_OFF_DOMAIN_TOPICS:
+        return "stuffing"
+    if any(LURE_VENDOR_TOPIC_RE.fullmatch(t) for t in topics):
+        return "vendor_topic"
+    if windows and LURE_WINDOWS_PRODUCT_RE.search(desc) and not LURE_TOOLING_RE.search(desc):
+        return "windows_product"
+    return None
+
+
+# Smart-contract languages: Tezos LIGO and Solidity code is blockchain work, not physics
+BLOCKCHAIN_LANGUAGES = {"ligolang", "solidity", "vyper"}
+
+# Editor and terminal colour themes named after physics words ("quantum", "dark matter")
+EDITOR_THEME_RE = re.compile(r"\b(colou?r[- ]themes?|editor[- ]themes?|vs ?code themes?|syntax themes?)\b")
+
+
+def off_topic_reason(repo: dict[str, Any], now: datetime | None = None) -> str | None:
+    """Reject reasons that hold whatever the physics wording: lures, smart contracts, editor themes.
+
+    These need no crawl signals, so the merge also applies them to carried-over records every week.
+    """
+    lure = commercial_lure_reason(repo, now)
+    if lure:
+        return f"lure:{lure}"
+    if str(repo.get("language") or "").strip().lower() in BLOCKCHAIN_LANGUAGES:
+        return "trap:blockchain"
+    head_text = " ".join(
+        [str(repo.get("full_name") or ""), str(repo.get("description") or ""), " ".join(repo.get("topics") or [])]
+    ).lower()
+    if EDITOR_THEME_RE.search(head_text):
+        phys = {m.lower() for m in STRONG_PHYS_TERMS_RE.findall(_norm_text(repo))}
+        if len(phys) < 3:
+            return "trap:editor_theme"
+    return None
 
 
 # Code hosted on a physics institution's own forge is physics software by provenance
@@ -698,6 +821,10 @@ def score_physics_relevance(
 
     if repo.get("is_fork"):
         return False, -50, "fork"
+
+    off_topic = off_topic_reason(repo)
+    if off_topic:
+        return False, -60 if off_topic.startswith("lure:") else -45, off_topic
 
     desc = (repo.get("description") or "").strip()
     topics = {t.lower() for t in (repo.get("topics") or [])}

@@ -2,6 +2,19 @@
 
 All notable releases and catalog milestones of **OpenPhysIndex** are documented here.
 
+## [Unreleased]
+
+### Catalog
+- New off-topic guard (`taxonomy.off_topic_reason`): repos that advertise cracked or "free professional" copies of commercial software (keygen and license phrases, name-derived topic farms, vendor topics on fresh bought-star repos), smart-contract code (LigoLANG, Solidity, Vyper) and editor themes are rejected. The merge now applies it on every run, so weekly syncs no longer carry such repos forward.
+- `scripts/prune_off_topic.py` applies the same guard to the published catalog in place. It removed 58 records: 45 software-piracy lures, 11 smart-contract repos and 2 editor themes. 37 of the lures were in this week's "new repos" list.
+- Game-physics trap also catches `co-op` and `horror` game repos.
+
+### Web atlas
+- Short or ambiguous synonyms match at word boundaries: 伊辛模型 no longer returns denoising projects, 引力波 no longer returns oligomer or Tezos `ligolib` repos, and `pic` no longer matches "spectroscopic". Language labels match whole words, so 核聚变 and `collider` no longer match ColdFusion or SuperCollider.
+- `-negation` is checked per record after the term match, which brings `geant4 -awesome -archived` back under the 60 ms budget.
+- About 55 new ZH↔EN synonym groups (about 150 in all): 分子动力学, 量子场论, 弦论, 脉冲星, 中子星, 超新星, 引力透镜, 暗能量, 谱方法, 光滑粒子流体动力学, 软物质, 活性物质, 动力学平均场, 量子蒙特卡洛, 量子光学, 超材料, 超表面, 等离激元, 石墨烯, 量子点, 离子阱, 量子退火, 量子密钥分发, 生物物理, 医学物理, 核磁共振, 自由电子激光, 磁层, 电离层, 地震, 数值天气预报, 希格斯, 缪子, 符号计算 and more.
+- `verify_frontend.mjs` checks that these word-fragment matches and off-topic repos stay out.
+
 ## [v1.0.0] — 2026-12-15
 
 First release of OpenPhysIndex, the physics counterpart of [OpenChemIndex](https://github.com/FelixJiashengFu/open-chem-index).

@@ -24,6 +24,8 @@ export interface LoadedCatalog {
   searchLabels: SearchLabels;
   /** Each record's own text (name, description, topics, curated Chinese) packed for native indexOf scans */
   searchText: SearchTextChunk[];
+  /** Where each record's text sits: searchText[chunk[id]], entry slot[id] (for per-record checks) */
+  searchTextLoc: SearchTextLoc;
 }
 
 /** Records ids[k] joined by NUL; starts[k] is record k's offset in text. wide: holds chars above U+00FF. */
@@ -52,7 +54,12 @@ function asciiPunctuation(text: string): string {
   return text.replace(TYPOGRAPHIC_RE, (ch) => TYPOGRAPHIC_ASCII[ch] ?? '-');
 }
 
-function buildSearchChunks(recordText: string[]): SearchTextChunk[] {
+export interface SearchTextLoc {
+  chunk: Int32Array;
+  slot: Int32Array;
+}
+
+function buildSearchChunks(recordText: string[]): { chunks: SearchTextChunk[]; loc: SearchTextLoc } {
   const narrow: number[] = [];
   const wide: number[] = [];
   for (let i = 0; i < recordText.length; i++) {
@@ -60,6 +67,10 @@ function buildSearchChunks(recordText: string[]): SearchTextChunk[] {
     (WIDE_CHAR_RE.test(recordText[i]) ? wide : narrow).push(i);
   }
   const chunks: SearchTextChunk[] = [];
+  const loc: SearchTextLoc = {
+    chunk: new Int32Array(recordText.length),
+    slot: new Int32Array(recordText.length),
+  };
   for (const [group, isWide] of [
     [narrow, false],
     [wide, true],
@@ -72,12 +83,14 @@ function buildSearchChunks(recordText: string[]): SearchTextChunk[] {
       for (let k = 0; k < ids.length; k++) {
         parts[k] = recordText[ids[k]];
         starts[k] = offset;
+        loc.chunk[ids[k]] = chunks.length;
+        loc.slot[ids[k]] = k;
         offset += parts[k].length + 1;
       }
       chunks.push({ ids, starts, text: parts.join('\u0000'), wide: isWide });
     }
   }
-  return chunks;
+  return { chunks, loc };
 }
 
 export interface SearchLabels {
@@ -311,7 +324,7 @@ export function hydrateCatalog(
   for (const r of repos) repoByNameLower.set(r.fullNameLower, r);
 
   // Records with CJK or other wide characters get their own chunks so the rest stays one-byte in V8
-  const searchText = buildSearchChunks(recordText);
+  const { chunks: searchText, loc: searchTextLoc } = buildSearchChunks(recordText);
 
   return {
     meta,
@@ -333,6 +346,7 @@ export function hydrateCatalog(
       langs: langNamesLower,
     },
     searchText,
+    searchTextLoc,
   };
 }
 
