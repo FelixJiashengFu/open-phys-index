@@ -2,8 +2,8 @@
   "generated_at": "2026-12-16T03:04:41Z",
   "mode": "full",
   "reclassified": true,
-  "total_repos": 92318,
-  "github_count": 79833,
+  "total_repos": 92347,
+  "github_count": 79862,
   "non_github_count": 12485,
   "github_before_reclassify": 82227,
   "github_purged_count": 1263,
@@ -190,17 +190,17 @@
     }
   ],
   "hygiene": {
-    "unspecified_license_count": 45286,
+    "unspecified_license_count": 45296,
     "unspecified_license_pct": 49.05,
     "other_language_count": 13918,
-    "other_language_pct": 15.08,
+    "other_language_pct": 15.07,
     "malformed_homepage_count": 0,
     "case_duplicate_licenses": 0,
     "case_duplicate_languages": 0,
-    "unique_full_names": 92318
+    "unique_full_names": 92347
   },
   "platforms": {
-    "github": 79833,
+    "github": 79862,
     "gitlab": 1550,
     "hepforge": 240,
     "ascl": 1250,
@@ -215,27 +215,27 @@
     "academic-web": 58
   },
   "domains": {
-    "hep-particle": 6548,
-    "nuclear-radiation": 2360,
-    "accelerator-beam": 607,
+    "hep-particle": 6550,
+    "nuclear-radiation": 2362,
+    "accelerator-beam": 609,
     "astro-cosmo": 17405,
     "gravitation-gw": 3715,
-    "condensed-matter": 4828,
+    "condensed-matter": 4831,
     "quantum-information": 11845,
     "optics-amo": 6204,
-    "plasma-fusion": 2161,
-    "fluids-cfd": 9715,
-    "continuum-multiphysics": 8415,
-    "geo-space": 7905,
-    "stat-nonlinear": 9861,
+    "plasma-fusion": 2163,
+    "fluids-cfd": 9717,
+    "continuum-multiphysics": 8420,
+    "geo-space": 7913,
+    "stat-nonlinear": 9862,
     "ai4physics": 4789,
-    "instrumentation-data": 3115,
+    "instrumentation-data": 3125,
     "general-education": 14177
   },
   "thinnest_subcategories": [
     {
       "id": "laser-plasma-accel",
-      "count": 40
+      "count": 41
     },
     {
       "id": "collective-effects",
@@ -251,7 +251,7 @@
     },
     {
       "id": "gyrokinetic-transport",
-      "count": 158
+      "count": 159
     },
     {
       "id": "ml-hep-astro",
@@ -274,5 +274,5 @@
       "count": 277
     }
   ],
-  "repos_json_bytes": 27010674
+  "repos_json_bytes": 27017414
 }
