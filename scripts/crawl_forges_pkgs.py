@@ -31,6 +31,7 @@ from ext_common import (  # noqa: E402
     make_record,
     run_connectors,
 )
+from normalizers import sanitize_install_cmd  # noqa: E402
 
 DEFAULT_OUT = CACHE_DIR / "ext_forges_pkgs.json"
 
@@ -79,7 +80,7 @@ def _gitlab_record(p: dict[str, Any], host: str, label: str = "") -> dict[str, A
         topics=topics,
         created_at=str(p.get("created_at") or ""),
         pushed_at=str(p.get("last_activity_at") or ""),
-        install_cmd=f"git clone {p.get('http_url_to_repo') or web + '.git'}",
+        install_cmd=sanitize_install_cmd(f"git clone {p.get('http_url_to_repo') or web + '.git'}"),
     )
 
 
