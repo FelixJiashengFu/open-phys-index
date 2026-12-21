@@ -14,6 +14,7 @@ interface RepoDrawerProps {
   repo: RepoRecord | null;
   catalog: LoadedCatalog;
   lang: Lang;
+  isHydratingFull?: boolean;
   onClose: () => void;
   onInspect: (repo: RepoRecord) => void;
   onSelectDomain: (domId: string) => void;
@@ -24,6 +25,7 @@ export function RepoDrawer({
   repo,
   catalog,
   lang,
+  isHydratingFull = false,
   onClose,
   onInspect,
   onSelectDomain,
@@ -76,7 +78,10 @@ export function RepoDrawer({
     panelRef.current?.scrollTo({ top: 0 });
   }, [repo?.id]);
 
-  const similar = useMemo(() => (repo ? findSimilarRepos(catalog, repo, 6) : []), [catalog, repo]);
+  const similar = useMemo(
+    () => (repo && !isHydratingFull ? findSimilarRepos(catalog, repo, 6) : []),
+    [catalog, repo, isHydratingFull]
+  );
 
   if (!repo) return null;
 
@@ -382,11 +387,16 @@ export function RepoDrawer({
         )}
 
         {/* Similar Repos */}
-        {similar.length > 0 && (
+        {(isHydratingFull || similar.length > 0) && (
           <div>
             <h3 className="eyebrow mb-2.5">
               {t(lang, 'similarRepos')}
             </h3>
+            {isHydratingFull ? (
+              <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
+                {t(lang, 'hydratingSimilar')}
+              </p>
+            ) : (
             <div className="space-y-2">
               {similar.map((sim) => (
                 <button
@@ -412,6 +422,7 @@ export function RepoDrawer({
                 </button>
               ))}
             </div>
+            )}
           </div>
         )}
       </div>
