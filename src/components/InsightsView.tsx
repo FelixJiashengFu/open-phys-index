@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
-import { ArrowUpRight, Calendar, Sparkles, Star, Tag, TrendingUp } from 'lucide-react';
+import { Calendar, Sparkles, Star, Tag, TrendingUp } from 'lucide-react';
+import { ExternalIconLink } from './ExternalIconLink';
 import { getBilingualDescription } from '../data/bilingualDesc';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { safeHttpUrl } from '../data/safeUrl';
@@ -64,16 +65,10 @@ function DigestColumn({
                 >
                   {item.full_name}
                 </button>
-                <a
+                <ExternalIconLink
                   href={safeHttpUrl(item.url) || `https://github.com/${item.full_name}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Open ${item.full_name}`}
-                  className="shrink-0 p-0.5 rounded hover:opacity-75"
-                  style={{ color: 'var(--text-muted)' }}
-                >
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
+                  label={`Open ${item.full_name}`}
+                />
               </div>
               {(() => {
                 const matched = repoByName.get(item.full_name.toLowerCase());
