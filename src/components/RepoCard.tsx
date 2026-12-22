@@ -1,9 +1,10 @@
-import { ArrowUpRight, GitFork, Sparkles, Star } from 'lucide-react';
+import { ArrowUpRight, Sparkles } from 'lucide-react';
 import { getBilingualDescription } from '../data/bilingualDesc';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { safeHttpUrl } from '../data/safeUrl';
 import { t } from '../i18n/translations';
 import type { Lang, RepoRecord } from '../types/catalog';
+import { MetricCounter } from './MetricValue';
 import { PlatformBadge } from './PlatformBadge';
 import { highlightText, RepoName } from './RepoRow';
 
@@ -174,20 +175,25 @@ export function RepoCard({
           {(showStars || showForks) ? (
             <div className="flex items-center gap-2.5">
               {showStars && (
-                <span
-                  aria-label={`${repo.stars.toLocaleString()} stars`}
-                  className="inline-flex items-center gap-1 font-semibold"
+                <MetricCounter
+                  metric="stars"
+                  value={repo.stars}
+                  lang={lang}
+                  display="icon"
+                  iconClassName="w-3 h-3"
+                  showTitle
+                  className="font-semibold"
                   style={{ color: 'var(--text-primary)' }}
-                >
-                  <Star className="w-3 h-3" style={{ color: 'var(--accent-amber)' }} aria-hidden="true" />
-                  {repo.stars.toLocaleString()}
-                </span>
+                />
               )}
               {showForks && (
-                <span aria-label={`${repo.forks.toLocaleString()} forks`} className="inline-flex items-center gap-1">
-                  <GitFork className="w-3 h-3" aria-hidden="true" />
-                  {repo.forks.toLocaleString()}
-                </span>
+                <MetricCounter
+                  metric="forks"
+                  value={repo.forks}
+                  lang={lang}
+                  display="icon"
+                  iconClassName="w-3 h-3"
+                />
               )}
             </div>
           ) : (

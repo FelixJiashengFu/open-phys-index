@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { ArrowUpRight, Calendar, Sparkles, Star, Tag, TrendingUp } from 'lucide-react';
+import { MetricCounter, weeklyDeltaLabel } from './MetricValue';
 import { getBilingualDescription } from '../data/bilingualDesc';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { safeHttpUrl } from '../data/safeUrl';
@@ -118,11 +119,21 @@ function DigestColumn({
                     {item.platform}
                   </span>
                 )}
-                {(!item.platform || item.platform === 'github' || item.stars > 0) && (
-                  <span>★ {item.stars.toLocaleString()}</span>
-                )}
-                {item.stars_delta > 0 && (
-                  <span style={{ color: 'var(--accent-teal)' }}>+{item.stars_delta}</span>
+                {!item.platform || item.platform === 'github' || item.stars > 0 ? (
+                  <MetricCounter
+                    metric="stars"
+                    value={item.stars}
+                    delta={item.stars_delta}
+                    lang={lang}
+                    display="glyph"
+                  />
+                ) : (
+                  item.stars_delta > 0 && (
+                    <span style={{ color: 'var(--accent-teal)' }}>
+                      +{item.stars_delta.toLocaleString()}
+                      <span className="sr-only"> {weeklyDeltaLabel('stars', lang, item.stars_delta)}</span>
+                    </span>
+                  )
                 )}
                 {item.release_tag && (
                   <span className="px-1 rounded border" style={{ borderColor: 'var(--border-default)' }}>
