@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 752" role="img" lang="en" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" fill="currentColor">
 <title id="title">Physics fields and their overlap</title>
-<desc id="desc">Of 94,987 entries across 16 fields, 18,829 (19.8%) belong to more than one field.</desc>
+<desc id="desc">Of 95,016 entries across 16 fields, 18,837 (19.8%) belong to more than one field.</desc>
 <style>.paper{color:#fcfcfa}.ink{color:#182731}.muted{color:#536472}.axis{color:#70818c}.rule{color:#bcc7cb}.grid{color:#dee4e5}.bar{color:#405f73}.accent{color:#006d6b}.heat1{color:#e1edeb}.heat2{color:#bad9d4}.heat3{color:#80b9b1}.heat4{color:#3d9188}.heat5{color:#005c5b}@media (prefers-color-scheme:dark){.paper{color:#10151b}.ink{color:#eef2f4}.muted{color:#a7b5c1}.axis{color:#8899a8}.rule{color:#394651}.grid{color:#28333e}.bar{color:#91afc3}.accent{color:#6ed2bf}.heat1{color:#20333c}.heat2{color:#2c5057}.heat3{color:#3b797a}.heat4{color:#57a69d}.heat5{color:#90e1cd}}text{font-variant-numeric:tabular-nums}</style>
 <rect class="paper" x="0" y="0" width="1100.00" height="752"></rect>
 <text class="accent" x="32" y="53" font-size="24" text-anchor="start" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', SimSun, serif" font-weight="600">Fig. 1</text>
 <path class="rule" d="M116 28L116 57" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <text class="ink" x="139" y="55" font-size="34" text-anchor="start" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', SimSun, serif" font-weight="600">Physics fields and their overlap</text>
 <text class="muted" x="1068" y="51" font-size="16" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">2026-12-21</text>
-<text class="muted" x="32" y="94" font-size="18" text-anchor="start">Of 94,987 entries across 16 fields, 18,829 (19.8%) belong to more than one field.</text>
+<text class="muted" x="32" y="94" font-size="18" text-anchor="start">Of 95,016 entries across 16 fields, 18,837 (19.8%) belong to more than one field.</text>
 <path class="axis" d="M32 119L1068 119" fill="none" stroke="currentColor" stroke-width="1.3"/>
 <text class="accent" x="32" y="157" font-size="18" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-weight="600">A</text>
 <text class="ink" x="61" y="157" font-size="20" text-anchor="start" font-weight="600">Entries by field</text>
@@ -90,8 +90,8 @@
 <rect class="heat1" x="1097" y="266" width="26.00" height="26"><title>Quantum information × Accelerators &amp; beams · 5</title></rect>
 <text class="muted" x="32" y="312" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">04</text>
 <text class="ink" x="66" y="313" font-size="16.5" text-anchor="start">Stat. &amp; nonlinear</text>
-<rect class="bar" x="299" y="301" width="92.78" height="12"><title>Statistical, Nonlinear &amp; Mathematical Physics</title></rect>
-<text class="ink" x="555" y="313" font-size="17" text-anchor="end" font-weight="600">10,196</text>
+<rect class="bar" x="299" y="301" width="92.79" height="12"><title>Statistical, Nonlinear &amp; Mathematical Physics</title></rect>
+<text class="ink" x="555" y="313" font-size="17" text-anchor="end" font-weight="600">10,197</text>
 <text class="muted" x="644" y="313" font-size="16" text-anchor="end">10.7%</text>
 <text class="muted" x="774" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">04</text>
 <rect class="heat4" x="677" y="294" width="26.00" height="26"><title>Stat. &amp; nonlinear × Astro &amp; cosmology · 341</title></rect>
@@ -103,7 +103,7 @@
 <rect class="heat3" x="845" y="294" width="26.00" height="26"><title>Stat. &amp; nonlinear × Geo &amp; space physics · 181</title></rect>
 <rect class="heat4" x="873" y="294" width="26.00" height="26"><title>Stat. &amp; nonlinear × Particle &amp; HEP · 323</title></rect>
 <rect class="heat4" x="901" y="294" width="26.00" height="26"><title>Stat. &amp; nonlinear × Optics &amp; AMO · 325</title></rect>
-<rect class="heat4" x="929" y="294" width="26.00" height="26"><title>Stat. &amp; nonlinear × Condensed matter · 436</title></rect>
+<rect class="heat4" x="929" y="294" width="26.00" height="26"><title>Stat. &amp; nonlinear × Condensed matter · 437</title></rect>
 <rect class="heat4" x="957" y="294" width="26.00" height="26"><title>Stat. &amp; nonlinear × AI4Physics &amp; SciML · 287</title></rect>
 <rect class="heat4" x="985" y="294" width="26.00" height="26"><title>Stat. &amp; nonlinear × Gravitation &amp; GW · 286</title></rect>
 <rect class="heat3" x="1013" y="294" width="26.00" height="26"><title>Stat. &amp; nonlinear × Instruments &amp; data · 110</title></rect>
@@ -112,8 +112,8 @@
 <rect class="heat2" x="1097" y="294" width="26.00" height="26"><title>Stat. &amp; nonlinear × Accelerators &amp; beams · 26</title></rect>
 <text class="muted" x="32" y="340" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">05</text>
 <text class="ink" x="66" y="341" font-size="16.5" text-anchor="start">Fluids &amp; CFD</text>
-<rect class="bar" x="299" y="329" width="90.22" height="12"><title>Fluid Dynamics, Turbulence &amp; CFD</title></rect>
-<text class="ink" x="555" y="341" font-size="17" text-anchor="end" font-weight="600">9,914</text>
+<rect class="bar" x="299" y="329" width="90.24" height="12"><title>Fluid Dynamics, Turbulence &amp; CFD</title></rect>
+<text class="ink" x="555" y="341" font-size="17" text-anchor="end" font-weight="600">9,916</text>
 <text class="muted" x="644" y="341" font-size="16" text-anchor="end">10.4%</text>
 <text class="muted" x="802" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">05</text>
 <rect class="heat3" x="677" y="322" width="26.00" height="26"><title>Fluids &amp; CFD × Astro &amp; cosmology · 227</title></rect>
@@ -121,7 +121,7 @@
 <rect class="heat3" x="733" y="322" width="26.00" height="26"><title>Fluids &amp; CFD × Quantum information · 173</title></rect>
 <rect class="heat5" x="761" y="322" width="26.00" height="26"><title>Fluids &amp; CFD × Stat. &amp; nonlinear · 945</title></rect>
 <path class="axis" d="M794 327L810 343" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat5" x="817" y="322" width="26.00" height="26"><title>Fluids &amp; CFD × Continuum &amp; FEM · 1,864</title></rect>
+<rect class="heat5" x="817" y="322" width="26.00" height="26"><title>Fluids &amp; CFD × Continuum &amp; FEM · 1,865</title></rect>
 <rect class="heat5" x="845" y="322" width="26.00" height="26"><title>Fluids &amp; CFD × Geo &amp; space physics · 593</title></rect>
 <rect class="heat2" x="873" y="322" width="26.00" height="26"><title>Fluids &amp; CFD × Particle &amp; HEP · 43</title></rect>
 <rect class="heat3" x="901" y="322" width="26.00" height="26"><title>Fluids &amp; CFD × Optics &amp; AMO · 234</title></rect>
@@ -134,17 +134,17 @@
 <rect class="heat1" x="1097" y="322" width="26.00" height="26"><title>Fluids &amp; CFD × Accelerators &amp; beams · 7</title></rect>
 <text class="muted" x="32" y="368" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">06</text>
 <text class="ink" x="66" y="369" font-size="16.5" text-anchor="start">Continuum &amp; FEM</text>
-<rect class="bar" x="299" y="357" width="78.57" height="12"><title>Continuum Mechanics, FEM &amp; Multiphysics</title></rect>
-<text class="ink" x="555" y="369" font-size="17" text-anchor="end" font-weight="600">8,634</text>
+<rect class="bar" x="299" y="357" width="78.61" height="12"><title>Continuum Mechanics, FEM &amp; Multiphysics</title></rect>
+<text class="ink" x="555" y="369" font-size="17" text-anchor="end" font-weight="600">8,639</text>
 <text class="muted" x="644" y="369" font-size="16" text-anchor="end">9.1%</text>
 <text class="muted" x="830" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">06</text>
 <rect class="heat4" x="677" y="350" width="26.00" height="26"><title>Continuum &amp; FEM × Astro &amp; cosmology · 296</title></rect>
 <rect class="heat5" x="705" y="350" width="26.00" height="26"><title>Continuum &amp; FEM × Education &amp; lists · 811</title></rect>
 <rect class="heat4" x="733" y="350" width="26.00" height="26"><title>Continuum &amp; FEM × Quantum information · 465</title></rect>
 <rect class="heat5" x="761" y="350" width="26.00" height="26"><title>Continuum &amp; FEM × Stat. &amp; nonlinear · 836</title></rect>
-<rect class="heat5" x="789" y="350" width="26.00" height="26"><title>Continuum &amp; FEM × Fluids &amp; CFD · 1,864</title></rect>
+<rect class="heat5" x="789" y="350" width="26.00" height="26"><title>Continuum &amp; FEM × Fluids &amp; CFD · 1,865</title></rect>
 <path class="axis" d="M822 355L838 371" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat4" x="845" y="350" width="26.00" height="26"><title>Continuum &amp; FEM × Geo &amp; space physics · 446</title></rect>
+<rect class="heat4" x="845" y="350" width="26.00" height="26"><title>Continuum &amp; FEM × Geo &amp; space physics · 447</title></rect>
 <rect class="heat3" x="873" y="350" width="26.00" height="26"><title>Continuum &amp; FEM × Particle &amp; HEP · 207</title></rect>
 <rect class="heat5" x="901" y="350" width="26.00" height="26"><title>Continuum &amp; FEM × Optics &amp; AMO · 517</title></rect>
 <rect class="heat3" x="929" y="350" width="26.00" height="26"><title>Continuum &amp; FEM × Condensed matter · 144</title></rect>
@@ -156,16 +156,16 @@
 <rect class="heat2" x="1097" y="350" width="26.00" height="26"><title>Continuum &amp; FEM × Accelerators &amp; beams · 33</title></rect>
 <text class="muted" x="32" y="396" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">07</text>
 <text class="ink" x="66" y="397" font-size="16.5" text-anchor="start">Geo &amp; space physics</text>
-<rect class="bar" x="299" y="385" width="73.86" height="12"><title>Geophysics, Space &amp; Atmospheric Physics</title></rect>
-<text class="ink" x="555" y="397" font-size="17" text-anchor="end" font-weight="600">8,116</text>
-<text class="muted" x="644" y="397" font-size="16" text-anchor="end">8.5%</text>
+<rect class="bar" x="299" y="385" width="73.93" height="12"><title>Geophysics, Space &amp; Atmospheric Physics</title></rect>
+<text class="ink" x="555" y="397" font-size="17" text-anchor="end" font-weight="600">8,124</text>
+<text class="muted" x="644" y="397" font-size="16" text-anchor="end">8.6%</text>
 <text class="muted" x="858" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">07</text>
 <rect class="heat5" x="677" y="378" width="26.00" height="26"><title>Geo &amp; space physics × Astro &amp; cosmology · 740</title></rect>
 <rect class="heat4" x="705" y="378" width="26.00" height="26"><title>Geo &amp; space physics × Education &amp; lists · 276</title></rect>
 <rect class="heat2" x="733" y="378" width="26.00" height="26"><title>Geo &amp; space physics × Quantum information · 29</title></rect>
 <rect class="heat3" x="761" y="378" width="26.00" height="26"><title>Geo &amp; space physics × Stat. &amp; nonlinear · 181</title></rect>
 <rect class="heat5" x="789" y="378" width="26.00" height="26"><title>Geo &amp; space physics × Fluids &amp; CFD · 593</title></rect>
-<rect class="heat4" x="817" y="378" width="26.00" height="26"><title>Geo &amp; space physics × Continuum &amp; FEM · 446</title></rect>
+<rect class="heat4" x="817" y="378" width="26.00" height="26"><title>Geo &amp; space physics × Continuum &amp; FEM · 447</title></rect>
 <path class="axis" d="M850 383L866 399" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <rect class="heat2" x="873" y="378" width="26.00" height="26"><title>Geo &amp; space physics × Particle &amp; HEP · 55</title></rect>
 <rect class="heat3" x="901" y="378" width="26.00" height="26"><title>Geo &amp; space physics × Optics &amp; AMO · 191</title></rect>
@@ -178,8 +178,8 @@
 <rect class="heat1" x="1097" y="378" width="26.00" height="26"><title>Geo &amp; space physics × Accelerators &amp; beams · 3</title></rect>
 <text class="muted" x="32" y="424" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">08</text>
 <text class="ink" x="66" y="425" font-size="16.5" text-anchor="start">Particle &amp; HEP</text>
-<rect class="bar" x="299" y="413" width="61.50" height="12"><title>Particle &amp; High-Energy Physics</title></rect>
-<text class="ink" x="555" y="425" font-size="17" text-anchor="end" font-weight="600">6,758</text>
+<rect class="bar" x="299" y="413" width="61.52" height="12"><title>Particle &amp; High-Energy Physics</title></rect>
+<text class="ink" x="555" y="425" font-size="17" text-anchor="end" font-weight="600">6,760</text>
 <text class="muted" x="644" y="425" font-size="16" text-anchor="end">7.1%</text>
 <text class="muted" x="886" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">08</text>
 <rect class="heat5" x="677" y="406" width="26.00" height="26"><title>Particle &amp; HEP × Astro &amp; cosmology · 625</title></rect>
@@ -194,7 +194,7 @@
 <rect class="heat2" x="929" y="406" width="26.00" height="26"><title>Particle &amp; HEP × Condensed matter · 66</title></rect>
 <rect class="heat3" x="957" y="406" width="26.00" height="26"><title>Particle &amp; HEP × AI4Physics &amp; SciML · 114</title></rect>
 <rect class="heat3" x="985" y="406" width="26.00" height="26"><title>Particle &amp; HEP × Gravitation &amp; GW · 135</title></rect>
-<rect class="heat3" x="1013" y="406" width="26.00" height="26"><title>Particle &amp; HEP × Instruments &amp; data · 193</title></rect>
+<rect class="heat3" x="1013" y="406" width="26.00" height="26"><title>Particle &amp; HEP × Instruments &amp; data · 194</title></rect>
 <rect class="heat3" x="1041" y="406" width="26.00" height="26"><title>Particle &amp; HEP × Nuclear &amp; radiation · 214</title></rect>
 <rect class="heat1" x="1069" y="406" width="26.00" height="26"><title>Particle &amp; HEP × Plasma &amp; fusion · 20</title></rect>
 <rect class="heat1" x="1097" y="406" width="26.00" height="26"><title>Particle &amp; HEP × Accelerators &amp; beams · 22</title></rect>
@@ -222,14 +222,14 @@
 <rect class="heat2" x="1097" y="434" width="26.00" height="26"><title>Optics &amp; AMO × Accelerators &amp; beams · 54</title></rect>
 <text class="muted" x="32" y="480" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">10</text>
 <text class="ink" x="66" y="481" font-size="16.5" text-anchor="start">Condensed matter</text>
-<rect class="bar" x="299" y="469" width="45.58" height="12"><title>Condensed Matter &amp; Many-Body Physics</title></rect>
-<text class="ink" x="555" y="481" font-size="17" text-anchor="end" font-weight="600">5,009</text>
+<rect class="bar" x="299" y="469" width="45.61" height="12"><title>Condensed Matter &amp; Many-Body Physics</title></rect>
+<text class="ink" x="555" y="481" font-size="17" text-anchor="end" font-weight="600">5,012</text>
 <text class="muted" x="644" y="481" font-size="16" text-anchor="end">5.3%</text>
 <text class="muted" x="942" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">10</text>
 <rect class="heat2" x="677" y="462" width="26.00" height="26"><title>Condensed matter × Astro &amp; cosmology · 47</title></rect>
 <rect class="heat4" x="705" y="462" width="26.00" height="26"><title>Condensed matter × Education &amp; lists · 274</title></rect>
 <rect class="heat5" x="733" y="462" width="26.00" height="26"><title>Condensed matter × Quantum information · 562</title></rect>
-<rect class="heat4" x="761" y="462" width="26.00" height="26"><title>Condensed matter × Stat. &amp; nonlinear · 436</title></rect>
+<rect class="heat4" x="761" y="462" width="26.00" height="26"><title>Condensed matter × Stat. &amp; nonlinear · 437</title></rect>
 <rect class="heat2" x="789" y="462" width="26.00" height="26"><title>Condensed matter × Fluids &amp; CFD · 53</title></rect>
 <rect class="heat3" x="817" y="462" width="26.00" height="26"><title>Condensed matter × Continuum &amp; FEM · 144</title></rect>
 <rect class="heat2" x="845" y="462" width="26.00" height="26"><title>Condensed matter × Geo &amp; space physics · 27</title></rect>
@@ -238,7 +238,7 @@
 <path class="axis" d="M934 467L950 483" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <rect class="heat2" x="957" y="462" width="26.00" height="26"><title>Condensed matter × AI4Physics &amp; SciML · 57</title></rect>
 <rect class="heat1" x="985" y="462" width="26.00" height="26"><title>Condensed matter × Gravitation &amp; GW · 17</title></rect>
-<rect class="heat2" x="1013" y="462" width="26.00" height="26"><title>Condensed matter × Instruments &amp; data · 56</title></rect>
+<rect class="heat2" x="1013" y="462" width="26.00" height="26"><title>Condensed matter × Instruments &amp; data · 57</title></rect>
 <rect class="heat2" x="1041" y="462" width="26.00" height="26"><title>Condensed matter × Nuclear &amp; radiation · 28</title></rect>
 <rect class="heat1" x="1069" y="462" width="26.00" height="26"><title>Condensed matter × Plasma &amp; fusion · 15</title></rect>
 <rect class="heat1" x="1097" y="462" width="26.00" height="26"><title>Condensed matter × Accelerators &amp; beams · 5</title></rect>
@@ -288,8 +288,8 @@
 <rect class="heat1" x="1097" y="518" width="26.00" height="26"><title>Gravitation &amp; GW × Accelerators &amp; beams · 5</title></rect>
 <text class="muted" x="32" y="564" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">13</text>
 <text class="ink" x="66" y="565" font-size="16.5" text-anchor="start">Instruments &amp; data</text>
-<rect class="bar" x="299" y="553" width="29.07" height="12"><title>Instrumentation, DAQ &amp; Data Analysis</title></rect>
-<text class="ink" x="555" y="565" font-size="17" text-anchor="end" font-weight="600">3,194</text>
+<rect class="bar" x="299" y="553" width="29.16" height="12"><title>Instrumentation, DAQ &amp; Data Analysis</title></rect>
+<text class="ink" x="555" y="565" font-size="17" text-anchor="end" font-weight="600">3,204</text>
 <text class="muted" x="644" y="565" font-size="16" text-anchor="end">3.4%</text>
 <text class="muted" x="1026" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">13</text>
 <rect class="heat3" x="677" y="546" width="26.00" height="26"><title>Instruments &amp; data × Astro &amp; cosmology · 231</title></rect>
@@ -299,19 +299,19 @@
 <rect class="heat1" x="789" y="546" width="26.00" height="26"><title>Instruments &amp; data × Fluids &amp; CFD · 19</title></rect>
 <rect class="heat2" x="817" y="546" width="26.00" height="26"><title>Instruments &amp; data × Continuum &amp; FEM · 54</title></rect>
 <rect class="heat2" x="845" y="546" width="26.00" height="26"><title>Instruments &amp; data × Geo &amp; space physics · 86</title></rect>
-<rect class="heat3" x="873" y="546" width="26.00" height="26"><title>Instruments &amp; data × Particle &amp; HEP · 193</title></rect>
+<rect class="heat3" x="873" y="546" width="26.00" height="26"><title>Instruments &amp; data × Particle &amp; HEP · 194</title></rect>
 <rect class="heat3" x="901" y="546" width="26.00" height="26"><title>Instruments &amp; data × Optics &amp; AMO · 232</title></rect>
-<rect class="heat2" x="929" y="546" width="26.00" height="26"><title>Instruments &amp; data × Condensed matter · 56</title></rect>
+<rect class="heat2" x="929" y="546" width="26.00" height="26"><title>Instruments &amp; data × Condensed matter · 57</title></rect>
 <rect class="heat2" x="957" y="546" width="26.00" height="26"><title>Instruments &amp; data × AI4Physics &amp; SciML · 83</title></rect>
 <rect class="heat2" x="985" y="546" width="26.00" height="26"><title>Instruments &amp; data × Gravitation &amp; GW · 52</title></rect>
 <path class="axis" d="M1018 551L1034 567" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat3" x="1041" y="546" width="26.00" height="26"><title>Instruments &amp; data × Nuclear &amp; radiation · 102</title></rect>
+<rect class="heat3" x="1041" y="546" width="26.00" height="26"><title>Instruments &amp; data × Nuclear &amp; radiation · 104</title></rect>
 <rect class="heat2" x="1069" y="546" width="26.00" height="26"><title>Instruments &amp; data × Plasma &amp; fusion · 29</title></rect>
 <rect class="heat2" x="1097" y="546" width="26.00" height="26"><title>Instruments &amp; data × Accelerators &amp; beams · 43</title></rect>
 <text class="muted" x="32" y="592" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">14</text>
 <text class="ink" x="66" y="593" font-size="16.5" text-anchor="start">Nuclear &amp; radiation</text>
-<rect class="bar" x="299" y="581" width="22.07" height="12"><title>Nuclear &amp; Radiation Physics</title></rect>
-<text class="ink" x="555" y="593" font-size="17" text-anchor="end" font-weight="600">2,425</text>
+<rect class="bar" x="299" y="581" width="22.09" height="12"><title>Nuclear &amp; Radiation Physics</title></rect>
+<text class="ink" x="555" y="593" font-size="17" text-anchor="end" font-weight="600">2,427</text>
 <text class="muted" x="644" y="593" font-size="16" text-anchor="end">2.6%</text>
 <text class="muted" x="1054" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">14</text>
 <rect class="heat3" x="677" y="574" width="26.00" height="26"><title>Nuclear &amp; radiation × Astro &amp; cosmology · 108</title></rect>
@@ -326,14 +326,14 @@
 <rect class="heat2" x="929" y="574" width="26.00" height="26"><title>Nuclear &amp; radiation × Condensed matter · 28</title></rect>
 <rect class="heat2" x="957" y="574" width="26.00" height="26"><title>Nuclear &amp; radiation × AI4Physics &amp; SciML · 48</title></rect>
 <rect class="heat1" x="985" y="574" width="26.00" height="26"><title>Nuclear &amp; radiation × Gravitation &amp; GW · 17</title></rect>
-<rect class="heat3" x="1013" y="574" width="26.00" height="26"><title>Nuclear &amp; radiation × Instruments &amp; data · 102</title></rect>
+<rect class="heat3" x="1013" y="574" width="26.00" height="26"><title>Nuclear &amp; radiation × Instruments &amp; data · 104</title></rect>
 <path class="axis" d="M1046 579L1062 595" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <rect class="heat2" x="1069" y="574" width="26.00" height="26"><title>Nuclear &amp; radiation × Plasma &amp; fusion · 81</title></rect>
 <rect class="heat1" x="1097" y="574" width="26.00" height="26"><title>Nuclear &amp; radiation × Accelerators &amp; beams · 10</title></rect>
 <text class="muted" x="32" y="620" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">15</text>
 <text class="ink" x="66" y="621" font-size="16.5" text-anchor="start">Plasma &amp; fusion</text>
-<rect class="bar" x="299" y="609" width="19.99" height="12"><title>Plasma Physics &amp; Fusion</title></rect>
-<text class="ink" x="555" y="621" font-size="17" text-anchor="end" font-weight="600">2,197</text>
+<rect class="bar" x="299" y="609" width="20.01" height="12"><title>Plasma Physics &amp; Fusion</title></rect>
+<text class="ink" x="555" y="621" font-size="17" text-anchor="end" font-weight="600">2,199</text>
 <text class="muted" x="644" y="621" font-size="16" text-anchor="end">2.3%</text>
 <text class="muted" x="1082" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">15</text>
 <rect class="heat2" x="677" y="602" width="26.00" height="26"><title>Plasma &amp; fusion × Astro &amp; cosmology · 93</title></rect>
@@ -351,11 +351,11 @@
 <rect class="heat2" x="1013" y="602" width="26.00" height="26"><title>Plasma &amp; fusion × Instruments &amp; data · 29</title></rect>
 <rect class="heat2" x="1041" y="602" width="26.00" height="26"><title>Plasma &amp; fusion × Nuclear &amp; radiation · 81</title></rect>
 <path class="axis" d="M1074 607L1090 623" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat2" x="1097" y="602" width="26.00" height="26"><title>Plasma &amp; fusion × Accelerators &amp; beams · 36</title></rect>
+<rect class="heat2" x="1097" y="602" width="26.00" height="26"><title>Plasma &amp; fusion × Accelerators &amp; beams · 37</title></rect>
 <text class="muted" x="32" y="648" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">16</text>
 <text class="ink" x="66" y="649" font-size="16.5" text-anchor="start">Accelerators &amp; beams</text>
-<rect class="bar" x="299" y="637" width="5.55" height="12"><title>Accelerator &amp; Beam Physics</title></rect>
-<text class="ink" x="555" y="649" font-size="17" text-anchor="end" font-weight="600">610</text>
+<rect class="bar" x="299" y="637" width="5.57" height="12"><title>Accelerator &amp; Beam Physics</title></rect>
+<text class="ink" x="555" y="649" font-size="17" text-anchor="end" font-weight="600">612</text>
 <text class="muted" x="644" y="649" font-size="16" text-anchor="end">0.6%</text>
 <text class="muted" x="1110" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">16</text>
 <rect class="heat1" x="677" y="630" width="26.00" height="26"><title>Accelerators &amp; beams × Astro &amp; cosmology · 12</title></rect>
@@ -372,7 +372,7 @@
 <rect class="heat1" x="985" y="630" width="26.00" height="26"><title>Accelerators &amp; beams × Gravitation &amp; GW · 5</title></rect>
 <rect class="heat2" x="1013" y="630" width="26.00" height="26"><title>Accelerators &amp; beams × Instruments &amp; data · 43</title></rect>
 <rect class="heat1" x="1041" y="630" width="26.00" height="26"><title>Accelerators &amp; beams × Nuclear &amp; radiation · 10</title></rect>
-<rect class="heat2" x="1069" y="630" width="26.00" height="26"><title>Accelerators &amp; beams × Plasma &amp; fusion · 36</title></rect>
+<rect class="heat2" x="1069" y="630" width="26.00" height="26"><title>Accelerators &amp; beams × Plasma &amp; fusion · 37</title></rect>
 <path class="axis" d="M1102 635L1118 651" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <path class="rule" d="M32 676L1068 676" fill="none" stroke="currentColor" stroke-width="1"/>
 <text class="ink" x="32" y="707" font-size="16" text-anchor="start" font-weight="600">Shared entries</text>
@@ -386,5 +386,5 @@
 <text class="muted" x="474" y="707" font-size="15" text-anchor="start">250–499</text>
 <rect class="heat5" x="560" y="693" width="16.00" height="16"></rect>
 <text class="muted" x="583" y="707" font-size="15" text-anchor="start">≥500</text>
-<text class="accent" x="676" y="707" font-size="16" text-anchor="start" font-weight="600">Largest overlap · 05 × 06 · 1,864 entries</text>
+<text class="accent" x="676" y="707" font-size="16" text-anchor="start" font-weight="600">Largest overlap · 05 × 06 · 1,865 entries</text>
 </svg>

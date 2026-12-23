@@ -114,6 +114,10 @@ for (const [q, slug] of [
   ['meep', 'nanocomp/meep'],
   ['plasmapy', 'plasmapy/plasmapy'],
   ['deepxde', 'lululxvi/deepxde'],
+  ['lammps', 'lammps/lammps'],
+  ['openfast', 'openfast/openfast'],
+  ['fipy', 'usnistgov/fipy'],
+  ['tigre', 'cern/tigre'],
 ]) {
   const { hits } = runQuery(`q="${q}"`, { q });
   if (!hits.slice(0, 10).some((r) => r.fullNameLower === slug)) {
