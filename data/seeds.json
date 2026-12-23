@@ -4077,5 +4077,318 @@
       "general-computational"
     ],
     "note": "Lectures on scientific computing with Python for physicists"
+  },
+  {
+    "repo": "lammps/lammps",
+    "domains": [
+      "stat-nonlinear",
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "stat-mech-mc",
+      "soft-active-bio",
+      "band-structure-solids"
+    ],
+    "note": "LAMMPS classical molecular dynamics for soft matter, solids and mesoscale particle models"
+  },
+  {
+    "repo": "OpenFAST/openfast",
+    "domains": [
+      "fluids-cfd",
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "aero-gas-dynamics",
+      "multibody-classical",
+      "solid-structural"
+    ],
+    "note": "OpenFAST aero-hydro-servo-elastic wind turbine and FAST.Farm wind farm simulation"
+  },
+  {
+    "repo": "usnistgov/fipy",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "fem-pde-frameworks",
+      "meshing-numerics"
+    ],
+    "note": "FiPy finite-volume PDE solver in Python from NIST, used for phase-field and transport problems"
+  },
+  {
+    "repo": "CERN/TIGRE",
+    "domains": [
+      "instrumentation-data",
+      "nuclear-radiation"
+    ],
+    "subcategories": [
+      "scattering-imaging",
+      "radiation-medical"
+    ],
+    "note": "TIGRE GPU-accelerated iterative tomographic reconstruction toolbox for X-ray CT"
+  },
+  {
+    "repo": "ESMValGroup/ESMValTool",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "ESMValTool community diagnostics and performance metrics for Earth system model evaluation"
+  },
+  {
+    "repo": "ESMValGroup/ESMValCore",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "ESMValCore preprocessing engine for CMIP Earth system model data behind ESMValTool"
+  },
+  {
+    "repo": "JuliaMolSim/DFTK.jl",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "band-structure-solids"
+    ],
+    "note": "DFTK.jl plane-wave density-functional theory toolkit in Julia"
+  },
+  {
+    "repo": "Ferrite-FEM/Ferrite.jl",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "fem-pde-frameworks",
+      "solid-structural"
+    ],
+    "note": "Ferrite.jl finite element toolbox for Julia"
+  },
+  {
+    "repo": "cms-analysis/HiggsAnalysis-CombinedLimit",
+    "domains": [
+      "hep-particle",
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "hep-analysis",
+      "fitting-uncertainty"
+    ],
+    "note": "CMS Combine statistical toolkit for limits, significances and likelihood fits"
+  },
+  {
+    "repo": "cms-analysis/CombineHarvester",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "hep-analysis"
+    ],
+    "note": "CombineHarvester tools for building and editing CMS Combine datacards and workspaces"
+  },
+  {
+    "repo": "sandialabs/Albany",
+    "domains": [
+      "continuum-multiphysics",
+      "geo-space"
+    ],
+    "subcategories": [
+      "fem-pde-frameworks",
+      "solid-structural",
+      "atmos-ocean-climate"
+    ],
+    "note": "Albany multiphysics finite element code from Sandia, including ice-sheet and solid mechanics models"
+  },
+  {
+    "repo": "MPAS-Dev/MPAS-Model",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "MPAS atmosphere, ocean and sea-ice models on unstructured Voronoi meshes"
+  },
+  {
+    "repo": "ufs-community/ufs-weather-model",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "Unified Forecast System coupled numerical weather prediction model"
+  },
+  {
+    "repo": "CliMT/climt",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "climt Python toolkit for building climate and atmospheric models"
+  },
+  {
+    "repo": "scikit-beam/scikit-beam",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "scikit-beam data analysis for X-ray, neutron and electron scattering experiments"
+  },
+  {
+    "repo": "kynema/kynema-sgf",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "cfd-solvers"
+    ],
+    "note": "Kynema-SGF AMReX structured-grid flow solver for wind-energy LES (formerly AMR-Wind)"
+  },
+  {
+    "repo": "kynema/kynema-fmb",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "multibody-classical",
+      "solid-structural"
+    ],
+    "note": "Kynema-FMB flexible multibody structural dynamics for wind turbines"
+  },
+  {
+    "repo": "openPMD/openPMD-api",
+    "domains": [
+      "plasma-fusion",
+      "accelerator-beam"
+    ],
+    "subcategories": [
+      "pic-kinetic",
+      "laser-plasma-accel"
+    ],
+    "note": "openPMD-api C++ and Python I/O for the openPMD particle-mesh data standard"
+  },
+  {
+    "repo": "ChristopherMayes/openPMD-beamphysics",
+    "domains": [
+      "accelerator-beam"
+    ],
+    "subcategories": [
+      "beam-dynamics"
+    ],
+    "note": "openPMD-beamphysics tools for particle phase-space and field data in beam physics"
+  },
+  {
+    "repo": "pangeo-data/xESMF",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "xESMF regridding for geospatial and climate model data on xarray"
+  },
+  {
+    "repo": "hyperspy/hyperspy",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "HyperSpy multidimensional data analysis for electron microscopy and spectroscopy"
+  },
+  {
+    "repo": "py4dstem/py4DSTEM",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "py4DSTEM analysis of four-dimensional scanning transmission electron microscopy data"
+  },
+  {
+    "repo": "LiberTEM/LiberTEM",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "LiberTEM scalable processing of pixelated STEM and electron microscopy data"
+  },
+  {
+    "repo": "dials/dials",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "DIALS diffraction integration for X-ray and electron crystallography at light sources"
+  },
+  {
+    "repo": "tschoonj/xraylib",
+    "domains": [
+      "nuclear-radiation",
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "nuclear-data",
+      "scattering-imaging"
+    ],
+    "note": "xraylib X-ray matter interaction cross sections and fundamental parameters"
+  },
+  {
+    "repo": "cfs-energy/cfspopcon",
+    "domains": [
+      "plasma-fusion"
+    ],
+    "subcategories": [
+      "gyrokinetic-transport",
+      "mhd-equilibrium"
+    ],
+    "note": "cfspopcon plasma operating contours for tokamak scoping studies"
+  },
+  {
+    "repo": "pycroscopy/pycroscopy",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "pycroscopy analysis of nanoscale imaging data from scanning probe and electron microscopy"
+  },
+  {
+    "repo": "diffpy/diffpy.pdffit2",
+    "domains": [
+      "instrumentation-data",
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "scattering-imaging",
+      "band-structure-solids"
+    ],
+    "note": "PDFfit2 real-space structure refinement against atomic pair distribution functions"
+  },
+  {
+    "repo": "underworldcode/underworld3",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "seismology-geodynamics"
+    ],
+    "note": "Underworld3 finite element geodynamics modelling of mantle and lithosphere"
   }
 ]
