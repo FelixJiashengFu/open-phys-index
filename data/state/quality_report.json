@@ -2,8 +2,8 @@
   "generated_at": "2026-12-21T13:34:44Z",
   "mode": "weekly",
   "reclassified": false,
-  "total_repos": 94987,
-  "github_count": 82346,
+  "total_repos": 95016,
+  "github_count": 82375,
   "non_github_count": 12641,
   "github_before_reclassify": 82695,
   "github_purged_count": 0,
@@ -39,17 +39,17 @@
   },
   "top_dropped_github_samples": [],
   "hygiene": {
-    "unspecified_license_count": 46430,
+    "unspecified_license_count": 46440,
     "unspecified_license_pct": 48.88,
     "other_language_count": 14066,
-    "other_language_pct": 14.81,
+    "other_language_pct": 14.8,
     "malformed_homepage_count": 0,
     "case_duplicate_licenses": 0,
     "case_duplicate_languages": 0,
-    "unique_full_names": 94987
+    "unique_full_names": 95016
   },
   "platforms": {
-    "github": 82346,
+    "github": 82375,
     "gitlab": 1553,
     "hepforge": 240,
     "ascl": 1254,
@@ -64,27 +64,27 @@
     "academic-web": 58
   },
   "domains": {
-    "hep-particle": 6758,
-    "nuclear-radiation": 2425,
-    "accelerator-beam": 610,
+    "hep-particle": 6760,
+    "nuclear-radiation": 2427,
+    "accelerator-beam": 612,
     "astro-cosmo": 18348,
     "gravitation-gw": 3911,
-    "condensed-matter": 5009,
+    "condensed-matter": 5012,
     "quantum-information": 12154,
     "optics-amo": 6363,
-    "plasma-fusion": 2197,
-    "fluids-cfd": 9914,
-    "continuum-multiphysics": 8634,
-    "geo-space": 8116,
-    "stat-nonlinear": 10196,
+    "plasma-fusion": 2199,
+    "fluids-cfd": 9916,
+    "continuum-multiphysics": 8639,
+    "geo-space": 8124,
+    "stat-nonlinear": 10197,
     "ai4physics": 4949,
-    "instrumentation-data": 3194,
+    "instrumentation-data": 3204,
     "general-education": 14545
   },
   "thinnest_subcategories": [
     {
       "id": "laser-plasma-accel",
-      "count": 42
+      "count": 43
     },
     {
       "id": "collective-effects",
@@ -96,7 +96,7 @@
     },
     {
       "id": "gyrokinetic-transport",
-      "count": 161
+      "count": 162
     },
     {
       "id": "waveforms-pn",
@@ -123,5 +123,5 @@
       "count": 289
     }
   ],
-  "repos_json_bytes": 27715447
+  "repos_json_bytes": 27722189
 }
