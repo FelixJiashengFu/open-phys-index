@@ -1,241 +1,90 @@
 {
-  "generated_at": "2026-12-16T03:04:41Z",
-  "mode": "full",
-  "reclassified": true,
-  "total_repos": 92347,
-  "github_count": 79862,
-  "non_github_count": 12485,
-  "github_before_reclassify": 82227,
-  "github_purged_count": 1263,
-  "carried_over_non_github": 0,
+  "generated_at": "2026-12-21T13:34:44Z",
+  "mode": "weekly",
+  "reclassified": false,
+  "total_repos": 95016,
+  "github_count": 82375,
+  "non_github_count": 12641,
+  "github_before_reclassify": 82695,
+  "github_purged_count": 0,
+  "carried_over_non_github": 7965,
   "carried_over_purged": 0,
-  "filtered_out_count": 5502,
+  "filtered_out_count": 2059,
   "top_reject_reasons": {
-    "non_github_no_phys_evidence": 2784,
-    "owner_flood": 1131,
-    "no_phys_evidence": 903,
-    "insufficient_evidence": 171,
-    "trap:game_physics": 129,
-    "trap:fp_optics": 45,
-    "trap:quantum_product": 45,
-    "lure:topic_farm": 27,
-    "trap:text-to-speech": 21,
-    "trap:blockchain": 18,
-    "awesome_non_phys": 13,
-    "trap:graphql": 10,
-    "trap:post-quantum": 9,
-    "empty_record": 8,
-    "trap:plasma_desktop": 8,
-    "trap:game-engine": 7,
-    "trap:third-party profile of a public api": 6,
-    "lure:phrase": 5,
-    "lure:stuffing": 5,
-    "trap:airflow": 5,
-    "trap:chatbot": 5,
-    "trap:particle_effects": 5,
-    "trap:webpack": 5,
-    "lure:vendor_topic": 4,
-    "trap:autodesk fusion": 4
+    "non_github_no_phys_evidence": 1593,
+    "owner_flood": 349,
+    "trap:game_physics": 27,
+    "trap:text-to-speech": 20,
+    "trap:fp_optics": 11,
+    "trap:quantum_product": 8,
+    "trap:plasma_desktop": 7,
+    "empty_record": 2,
+    "trap:chatbot": 2,
+    "trap:comfyui": 2,
+    "trap:copilot": 2,
+    "trap:game engine": 2,
+    "trap:game-engine": 2,
+    "trap:kde plasma": 2,
+    "trap:monte carlo tree search": 2,
+    "trap:photogrammetry": 2,
+    "trap:samsung galaxy": 2,
+    "trap:solar inverter": 2,
+    "trap:ui components": 2,
+    "trap:ui kit": 2,
+    "trap:3d-printer": 1,
+    "trap:apache pulsar": 1,
+    "trap:coding agent": 1,
+    "trap:fusion 360": 1,
+    "trap:helm chart": 1
   },
-  "top_dropped_github_samples": [
-    {
-      "full_name": "Developer-Y/cs-video-courses",
-      "stars": 85185,
-      "reason": "no_phys_evidence"
-    },
-    {
-      "full_name": "hesreallyhim/awesome-claude-code",
-      "stars": 60098,
-      "reason": "awesome_non_phys"
-    },
-    {
-      "full_name": "NVIDIAGameWorks/kaolin",
-      "stars": 5202,
-      "reason": "no_phys_evidence"
-    },
-    {
-      "full_name": "Misakago/langcore-live2d-studio",
-      "stars": 3437,
-      "reason": "trap:anime"
-    },
-    {
-      "full_name": "kylecorry31/Trail-Sense",
-      "stars": 3100,
-      "reason": "no_phys_evidence"
-    },
-    {
-      "full_name": "the-akira/Computer-Science-Resources",
-      "stars": 2849,
-      "reason": "no_phys_evidence"
-    },
-    {
-      "full_name": "zslucky/awesome-AI-books",
-      "stars": 1852,
-      "reason": "awesome_non_phys"
-    },
-    {
-      "full_name": "ethz-adrl/control-toolbox",
-      "stars": 1732,
-      "reason": "no_phys_evidence"
-    },
-    {
-      "full_name": "petercorke/robotics-toolbox-matlab",
-      "stars": 1594,
-      "reason": "no_phys_evidence"
-    },
-    {
-      "full_name": "roboticslibrary/rl",
-      "stars": 1221,
-      "reason": "insufficient_evidence"
-    },
-    {
-      "full_name": "marc-shade/world-intel-mcp",
-      "stars": 1109,
-      "reason": "no_phys_evidence"
-    },
-    {
-      "full_name": "quinton-ashley/p5play",
-      "stars": 750,
-      "reason": "trap:game engine"
-    },
-    {
-      "full_name": "ashuttl/linecast",
-      "stars": 717,
-      "reason": "no_phys_evidence"
-    },
-    {
-      "full_name": "lynnlangit/learning-cloud",
-      "stars": 700,
-      "reason": "no_phys_evidence"
-    },
-    {
-      "full_name": "loli/medpy",
-      "stars": 625,
-      "reason": "no_phys_evidence"
-    },
-    {
-      "full_name": "neuraloperator/physics_informed",
-      "stars": 561,
-      "reason": "no_phys_evidence"
-    },
-    {
-      "full_name": "Rythe-Interactive/Rythe-Engine",
-      "stars": 536,
-      "reason": "trap:game engine"
-    },
-    {
-      "full_name": "LSXPrime/SoundFlow",
-      "stars": 530,
-      "reason": "no_phys_evidence"
-    },
-    {
-      "full_name": "chakravala/Grassmann.jl",
-      "stars": 521,
-      "reason": "no_phys_evidence"
-    },
-    {
-      "full_name": "aristoteleo/dynamo-release",
-      "stars": 515,
-      "reason": "no_phys_evidence"
-    },
-    {
-      "full_name": "disaster-robotics-proalertas/usv_sim_lsa",
-      "stars": 468,
-      "reason": "no_phys_evidence"
-    },
-    {
-      "full_name": "earthobservations/wetterdienst",
-      "stars": 460,
-      "reason": "no_phys_evidence"
-    },
-    {
-      "full_name": "aurora-opensource/au",
-      "stars": 450,
-      "reason": "awesome_non_phys"
-    },
-    {
-      "full_name": "je-suis-tm/graph-theory",
-      "stars": 440,
-      "reason": "no_phys_evidence"
-    },
-    {
-      "full_name": "usnistgov/jarvis",
-      "stars": 415,
-      "reason": "awesome_non_phys"
-    },
-    {
-      "full_name": "SHI-Yu-Zhe/awesome-agi-cocosci",
-      "stars": 402,
-      "reason": "awesome_non_phys"
-    },
-    {
-      "full_name": "dividebysandwich/sdroxide",
-      "stars": 347,
-      "reason": "no_phys_evidence"
-    },
-    {
-      "full_name": "Marsilea-viz/marsilea",
-      "stars": 335,
-      "reason": "no_phys_evidence"
-    },
-    {
-      "full_name": "psychrometrics/psychrolib",
-      "stars": 317,
-      "reason": "insufficient_evidence"
-    },
-    {
-      "full_name": "simongravelle/lammps-input-files",
-      "stars": 311,
-      "reason": "no_phys_evidence"
-    }
-  ],
+  "top_dropped_github_samples": [],
   "hygiene": {
-    "unspecified_license_count": 45296,
-    "unspecified_license_pct": 49.05,
-    "other_language_count": 13918,
-    "other_language_pct": 15.07,
+    "unspecified_license_count": 46440,
+    "unspecified_license_pct": 48.88,
+    "other_language_count": 14066,
+    "other_language_pct": 14.8,
     "malformed_homepage_count": 0,
     "case_duplicate_licenses": 0,
     "case_duplicate_languages": 0,
-    "unique_full_names": 92347
+    "unique_full_names": 95016
   },
   "platforms": {
-    "github": 79862,
-    "gitlab": 1550,
+    "github": 82375,
+    "gitlab": 1553,
     "hepforge": 240,
-    "ascl": 1250,
-    "physics-dir": 241,
+    "ascl": 1254,
+    "physics-dir": 243,
     "swmath": 4487,
-    "conda-pypi": 2201,
-    "julia-matlab": 143,
+    "conda-pypi": 2284,
+    "julia-matlab": 181,
     "zenodo": 1103,
-    "huggingface": 375,
+    "huggingface": 399,
     "journals": 0,
-    "sourceforge": 837,
+    "sourceforge": 839,
     "academic-web": 58
   },
   "domains": {
-    "hep-particle": 6550,
-    "nuclear-radiation": 2362,
-    "accelerator-beam": 609,
-    "astro-cosmo": 17405,
-    "gravitation-gw": 3715,
-    "condensed-matter": 4831,
-    "quantum-information": 11845,
-    "optics-amo": 6204,
-    "plasma-fusion": 2163,
-    "fluids-cfd": 9717,
-    "continuum-multiphysics": 8420,
-    "geo-space": 7913,
-    "stat-nonlinear": 9862,
-    "ai4physics": 4789,
-    "instrumentation-data": 3125,
-    "general-education": 14177
+    "hep-particle": 6760,
+    "nuclear-radiation": 2427,
+    "accelerator-beam": 612,
+    "astro-cosmo": 18348,
+    "gravitation-gw": 3911,
+    "condensed-matter": 5012,
+    "quantum-information": 12154,
+    "optics-amo": 6363,
+    "plasma-fusion": 2199,
+    "fluids-cfd": 9916,
+    "continuum-multiphysics": 8639,
+    "geo-space": 8124,
+    "stat-nonlinear": 10197,
+    "ai4physics": 4949,
+    "instrumentation-data": 3204,
+    "general-education": 14545
   },
   "thinnest_subcategories": [
     {
       "id": "laser-plasma-accel",
-      "count": 41
+      "count": 43
     },
     {
       "id": "collective-effects",
@@ -243,36 +92,36 @@
     },
     {
       "id": "light-sources-fel",
-      "count": 148
-    },
-    {
-      "id": "waveforms-pn",
-      "count": 148
+      "count": 149
     },
     {
       "id": "gyrokinetic-transport",
-      "count": 159
+      "count": 162
+    },
+    {
+      "id": "waveforms-pn",
+      "count": 175
     },
     {
       "id": "ml-hep-astro",
-      "count": 203
+      "count": 206
     },
     {
       "id": "awesome-directories",
-      "count": 211
+      "count": 213
     },
     {
       "id": "differentiable-simulation",
-      "count": 225
+      "count": 238
     },
     {
       "id": "amplitudes-loops",
-      "count": 246
+      "count": 250
     },
     {
-      "id": "integrated-photonics",
-      "count": 277
+      "id": "realtime-fpga",
+      "count": 289
     }
   ],
-  "repos_json_bytes": 27017414
+  "repos_json_bytes": 27722189
 }
