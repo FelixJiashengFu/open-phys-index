@@ -1,0 +1,1342 @@
+[
+  {
+    "id": "lhc-open-data",
+    "domain": "hep-particle",
+    "title_en": "From a ROOT file to a statistical result",
+    "title_zh": "从 ROOT 文件到统计结论",
+    "goal_en": "Read collider data in Python, select events, plot histograms and set a limit.",
+    "goal_zh": "用 Python 读取对撞机数据、筛选事例、画直方图并给出上限。",
+    "steps": [
+      {
+        "tool": "scikit-hep/uproot",
+        "use_en": "Read ROOT files without installing ROOT",
+        "use_zh": "不装 ROOT 也能读取 ROOT 文件"
+      },
+      {
+        "tool": "scikit-hep/awkward",
+        "use_en": "Work with events that hold varying numbers of particles",
+        "use_zh": "处理每个事例粒子数不同的嵌套数据"
+      },
+      {
+        "tool": "scikit-hep/vector",
+        "use_en": "Compute masses, angles and boosts of four-vectors",
+        "use_zh": "计算四动量的不变质量、角度与洛伦兹变换"
+      },
+      {
+        "tool": "scikit-hep/hist",
+        "use_en": "Fill and slice histograms",
+        "use_zh": "填充与切片直方图"
+      },
+      {
+        "tool": "scikit-hep/mplhep",
+        "use_en": "Plot in the style of the LHC experiments",
+        "use_zh": "按 LHC 各实验的风格出图"
+      },
+      {
+        "tool": "scikit-hep/coffea",
+        "use_en": "Scale the same selection to many files",
+        "use_zh": "把同一套筛选扩展到大量文件"
+      },
+      {
+        "tool": "scikit-hep/pyhf",
+        "use_en": "Build the likelihood and extract a limit or signal strength",
+        "use_zh": "构建似然并给出信号强度或排除上限"
+      }
+    ]
+  },
+  {
+    "id": "collision-to-detector",
+    "domain": "hep-particle",
+    "title_en": "Simulate a collision up to the detector",
+    "title_zh": "模拟一次对撞直到探测器响应",
+    "goal_en": "Generate events for a process, decay and shower them, then see what a detector records.",
+    "goal_zh": "为某个过程产生事例，经簇射与强子化后，看看探测器会记录到什么。",
+    "steps": [
+      {
+        "tool": "mg5amcnlo/mg5amcnlo",
+        "use_en": "Compute the matrix element and generate parton-level events",
+        "use_zh": "计算矩阵元并产生部分子级事例"
+      },
+      {
+        "tool": "scikit-hep/pyhepmc",
+        "use_en": "Read and draw HepMC3 event records",
+        "use_zh": "读取并可视化 HepMC3 事例"
+      },
+      {
+        "tool": "scikit-hep/fastjet",
+        "use_en": "Cluster particles into jets",
+        "use_zh": "将粒子聚类成喷注"
+      },
+      {
+        "tool": "delphes/delphes",
+        "use_en": "Apply a fast parametric detector response",
+        "use_zh": "施加快速参数化探测器响应"
+      },
+      {
+        "tool": "Geant4/geant4",
+        "use_en": "Track every particle through matter when Delphes is too coarse",
+        "use_zh": "Delphes 太粗略时，逐粒子模拟与物质的相互作用"
+      },
+      {
+        "tool": "acts-project/acts",
+        "use_en": "Reconstruct charged tracks from detector hits",
+        "use_zh": "从探测器击中点重建带电粒子径迹"
+      }
+    ]
+  },
+  {
+    "id": "reactor-and-shielding",
+    "domain": "nuclear-radiation",
+    "title_en": "Reactor cores and radiation shielding",
+    "title_zh": "反应堆堆芯与辐射屏蔽",
+    "goal_en": "Go from nuclear data to a transport calculation on a realistic geometry.",
+    "goal_zh": "从核数据出发，在真实几何上完成输运计算。",
+    "steps": [
+      {
+        "tool": "njoy/NJOY2016",
+        "use_en": "Process evaluated nuclear data into transport libraries",
+        "use_zh": "把评价核数据加工成输运截面库"
+      },
+      {
+        "tool": "openmc-dev/openmc",
+        "use_en": "Run Monte Carlo neutron and photon transport",
+        "use_zh": "运行中子与光子的蒙特卡洛输运"
+      },
+      {
+        "tool": "svalinn/DAGMC",
+        "use_en": "Transport particles directly on CAD models",
+        "use_zh": "直接在 CAD 模型上输运粒子"
+      },
+      {
+        "tool": "radioactivedecay/radioactivedecay",
+        "use_en": "Follow decay chains and activities",
+        "use_zh": "计算衰变链与活度随时间的变化"
+      },
+      {
+        "tool": "mctools/ncrystal",
+        "use_en": "Add thermal neutron scattering in crystals",
+        "use_zh": "加入晶体中的热中子散射"
+      },
+      {
+        "tool": "pyne/pyne",
+        "use_en": "Script the glue between nuclear engineering codes",
+        "use_zh": "用脚本衔接各核工程程序"
+      }
+    ]
+  },
+  {
+    "id": "radiotherapy-dose",
+    "domain": "nuclear-radiation",
+    "title_en": "Dose planning for radiotherapy",
+    "title_zh": "放射治疗剂量计算",
+    "goal_en": "Compute dose in a patient geometry and check it against measurement standards. For research and teaching, not clinical use.",
+    "goal_zh": "在患者几何上计算剂量并对照测量标准。仅供研究与教学，不用于临床。",
+    "steps": [
+      {
+        "tool": "e0404/matRad",
+        "use_en": "Plan photon, proton and carbon treatments in MATLAB",
+        "use_zh": "在 MATLAB 中制定光子、质子与碳离子计划"
+      },
+      {
+        "tool": "OpenGATE/opengate",
+        "use_en": "Simulate the beam and patient with Geant4 from Python",
+        "use_zh": "用 Python 调用 Geant4 模拟射束与患者"
+      },
+      {
+        "tool": "nrc-cnrc/EGSnrc",
+        "use_en": "Model electron and photon transport in detail",
+        "use_zh": "精细模拟电子与光子输运"
+      },
+      {
+        "tool": "pymedphys/pymedphys",
+        "use_en": "Compare dose maps with gamma analysis",
+        "use_zh": "用 gamma 分析比较剂量分布"
+      },
+      {
+        "tool": "jrkerns/pylinac",
+        "use_en": "Analyse linac quality-assurance images",
+        "use_zh": "分析直线加速器质控图像"
+      }
+    ]
+  },
+  {
+    "id": "storage-ring-design",
+    "domain": "accelerator-beam",
+    "title_en": "Design a storage ring and track the beam",
+    "title_zh": "设计储存环并跟踪束流",
+    "goal_en": "Match the optics, track particles for many turns and add collective effects.",
+    "goal_zh": "匹配光学、多圈跟踪粒子，再加入集体效应。",
+    "steps": [
+      {
+        "tool": "hibtc/cpymad",
+        "use_en": "Match lattice optics with MAD-X from Python",
+        "use_zh": "用 Python 驱动 MAD-X 匹配磁聚焦结构"
+      },
+      {
+        "tool": "atcollab/at",
+        "use_en": "Study linear optics and dynamic aperture",
+        "use_zh": "研究线性光学与动力学孔径"
+      },
+      {
+        "tool": "xsuite/xsuite",
+        "use_en": "Track millions of particles on CPU or GPU",
+        "use_zh": "在 CPU / GPU 上跟踪百万粒子"
+      },
+      {
+        "tool": "PyCOMPLETE/PyHEADTAIL",
+        "use_en": "Add wakefields and instabilities",
+        "use_zh": "加入尾场与束流不稳定性"
+      },
+      {
+        "tool": "xopt-org/Xopt",
+        "use_en": "Optimise the machine settings",
+        "use_zh": "优化机器参数"
+      }
+    ]
+  },
+  {
+    "id": "laser-wakefield",
+    "domain": "accelerator-beam",
+    "title_en": "Accelerate electrons with a laser in plasma",
+    "title_zh": "激光在等离子体中加速电子",
+    "goal_en": "Start with a teaching code, then move to production particle-in-cell simulations.",
+    "goal_zh": "先用教学程序建立直觉，再上生产级粒子网格模拟。",
+    "steps": [
+      {
+        "tool": "zpic-plasma/zpic",
+        "use_en": "Learn the method in a notebook",
+        "use_zh": "在 Notebook 里理解 PIC 方法"
+      },
+      {
+        "tool": "LASY-org/lasy",
+        "use_en": "Build a realistic laser pulse",
+        "use_zh": "构造贴近实验的激光脉冲"
+      },
+      {
+        "tool": "fbpic/fbpic",
+        "use_en": "Run quasi-3D simulations on one GPU",
+        "use_zh": "用单块 GPU 做准三维模拟"
+      },
+      {
+        "tool": "BLAST-WarpX/warpx",
+        "use_en": "Scale to full 3D with mesh refinement",
+        "use_zh": "扩展到带网格细化的全三维模拟"
+      },
+      {
+        "tool": "Hi-PACE/hipace",
+        "use_en": "Cover long plasma stages with the quasi-static model",
+        "use_zh": "用准静态模型模拟长距离加速段"
+      },
+      {
+        "tool": "openPMD/openPMD-viewer",
+        "use_en": "Inspect the output of any of these codes",
+        "use_zh": "查看以上程序的输出"
+      }
+    ]
+  },
+  {
+    "id": "exoplanet-transit",
+    "domain": "astro-cosmo",
+    "title_en": "Find and characterise a transiting exoplanet",
+    "title_zh": "发现并刻画一颗凌星系外行星",
+    "goal_en": "From a public light curve to a planet radius, a mass and an atmosphere.",
+    "goal_zh": "从公开光变曲线得到行星半径、质量与大气。",
+    "steps": [
+      {
+        "tool": "lightkurve/lightkurve",
+        "use_en": "Download and clean Kepler and TESS light curves",
+        "use_zh": "下载并清理 Kepler 与 TESS 光变曲线"
+      },
+      {
+        "tool": "astropy/astroquery",
+        "use_en": "Look up the host star in public archives",
+        "use_zh": "在公开数据库中查询宿主恒星"
+      },
+      {
+        "tool": "lkreidberg/batman",
+        "use_en": "Compute transit light curves",
+        "use_zh": "计算凌星光变曲线"
+      },
+      {
+        "tool": "exoplanet-dev/exoplanet",
+        "use_en": "Fit the transit with stellar noise included",
+        "use_zh": "在计入恒星噪声的同时拟合凌星"
+      },
+      {
+        "tool": "California-Planet-Search/radvel",
+        "use_en": "Fit radial velocities to get the mass",
+        "use_zh": "拟合视向速度得到质量"
+      },
+      {
+        "tool": "HajimeKawahara/exojax",
+        "use_en": "Model the atmospheric spectrum",
+        "use_zh": "模拟大气光谱"
+      }
+    ]
+  },
+  {
+    "id": "cosmological-parameters",
+    "domain": "astro-cosmo",
+    "title_en": "Constrain cosmological parameters",
+    "title_zh": "限制宇宙学参数",
+    "goal_en": "Compute the power spectra of a model and compare them with CMB and galaxy data.",
+    "goal_zh": "计算模型的功率谱，并与 CMB 和星系数据比较。",
+    "steps": [
+      {
+        "tool": "cmbant/CAMB",
+        "use_en": "Solve the Boltzmann equations for CMB and matter spectra",
+        "use_zh": "求解玻尔兹曼方程得到 CMB 与物质功率谱"
+      },
+      {
+        "tool": "lesgourg/class_public",
+        "use_en": "Cross-check with an independent Boltzmann code",
+        "use_zh": "用独立的玻尔兹曼程序交叉检验"
+      },
+      {
+        "tool": "LSSTDESC/CCL",
+        "use_en": "Predict lensing and clustering observables",
+        "use_zh": "预言弱透镜与星系成团观测量"
+      },
+      {
+        "tool": "CobayaSampler/cobaya",
+        "use_en": "Sample the posterior with real likelihoods",
+        "use_zh": "用真实似然对后验采样"
+      },
+      {
+        "tool": "cmbant/getdist",
+        "use_en": "Plot the parameter contours",
+        "use_zh": "绘制参数等高线图"
+      },
+      {
+        "tool": "healpy/healpy",
+        "use_en": "Work with full-sky maps",
+        "use_zh": "处理全天图"
+      }
+    ]
+  },
+  {
+    "id": "galaxy-dynamics",
+    "domain": "astro-cosmo",
+    "title_en": "From planetary orbits to galaxies",
+    "title_zh": "从行星轨道到星系动力学",
+    "goal_en": "Integrate orbits, build gravitational potentials and analyse large simulations.",
+    "goal_zh": "积分轨道、构建引力势并分析大型模拟。",
+    "steps": [
+      {
+        "tool": "hannorein/rebound",
+        "use_en": "Integrate few-body and planetary systems",
+        "use_zh": "积分少体与行星系统"
+      },
+      {
+        "tool": "jobovy/galpy",
+        "use_en": "Compute orbits in galactic potentials",
+        "use_zh": "计算银河系引力势中的轨道"
+      },
+      {
+        "tool": "adrn/gala",
+        "use_en": "Model streams and potentials with astropy units",
+        "use_zh": "用带单位的接口模拟星流与引力势"
+      },
+      {
+        "tool": "SWIFTSIM/SWIFT",
+        "use_en": "Run a cosmological or galaxy simulation",
+        "use_zh": "运行宇宙学或星系模拟"
+      },
+      {
+        "tool": "yt-project/yt",
+        "use_en": "Analyse output of dozens of simulation codes",
+        "use_zh": "分析几十种模拟程序的输出"
+      },
+      {
+        "tool": "pynbody/pynbody",
+        "use_en": "Analyse particle snapshots",
+        "use_zh": "分析粒子快照"
+      }
+    ]
+  },
+  {
+    "id": "pulsar-timing",
+    "domain": "astro-cosmo",
+    "title_en": "Search and time a pulsar",
+    "title_zh": "搜寻脉冲星并做计时",
+    "goal_en": "Find periodic signals in radio data, then use the pulsar as a clock.",
+    "goal_zh": "在射电数据中寻找周期信号，再把脉冲星当时钟用。",
+    "steps": [
+      {
+        "tool": "scottransom/presto",
+        "use_en": "Search radio data for pulsars",
+        "use_zh": "在射电数据中搜寻脉冲星"
+      },
+      {
+        "tool": "v-morello/riptide",
+        "use_en": "Search for long periods with fast folding",
+        "use_zh": "用快速折叠搜索长周期信号"
+      },
+      {
+        "tool": "nanograv/PINT",
+        "use_en": "Fit a timing model to arrival times",
+        "use_zh": "用计时模型拟合脉冲到达时间"
+      },
+      {
+        "tool": "nanograv/enterprise",
+        "use_en": "Search timing arrays for gravitational waves",
+        "use_zh": "在脉冲星计时阵中寻找引力波"
+      },
+      {
+        "tool": "StingraySoftware/stingray",
+        "use_en": "Study variability of X-ray sources",
+        "use_zh": "研究 X 射线源的时变"
+      }
+    ]
+  },
+  {
+    "id": "gravitational-wave-event",
+    "domain": "gravitation-gw",
+    "title_en": "Analyse a gravitational-wave event",
+    "title_zh": "分析一次引力波事件",
+    "goal_en": "Get public strain data, find the signal and infer the masses of the black holes.",
+    "goal_zh": "获取公开应变数据，找到信号并推断黑洞质量。",
+    "steps": [
+      {
+        "tool": "gwpy/gwpy",
+        "use_en": "Download strain data and make spectrograms",
+        "use_zh": "下载应变数据并绘制时频图"
+      },
+      {
+        "tool": "gwastro/pycbc",
+        "use_en": "Recover the signal with matched filtering",
+        "use_zh": "用匹配滤波找出信号"
+      },
+      {
+        "tool": "bilby-dev/bilby",
+        "use_en": "Infer masses, spins and distance",
+        "use_zh": "推断质量、自旋与距离"
+      },
+      {
+        "tool": "GW-JAX-Team/Jim",
+        "use_en": "Speed up inference on a GPU with JAX",
+        "use_zh": "用 JAX 在 GPU 上加速推断"
+      },
+      {
+        "tool": "ColmTalbot/gwpopulation",
+        "use_en": "Combine many events into a population",
+        "use_zh": "综合多个事件研究黑洞族群"
+      }
+    ]
+  },
+  {
+    "id": "curved-spacetime",
+    "domain": "gravitation-gw",
+    "title_en": "Compute in curved spacetime",
+    "title_zh": "在弯曲时空中做计算",
+    "goal_en": "Derive tensors symbolically, trace light rays, then evolve black holes.",
+    "goal_zh": "符号推导张量、追踪光线，再演化黑洞。",
+    "steps": [
+      {
+        "tool": "sagemath/sage",
+        "use_en": "Compute connections and curvature symbolically",
+        "use_zh": "符号计算联络与曲率"
+      },
+      {
+        "tool": "einsteinpy/einsteinpy",
+        "use_en": "Plot geodesics around black holes",
+        "use_zh": "绘制黑洞周围的测地线"
+      },
+      {
+        "tool": "BlackHolePerturbationToolkit/KerrGeodesics",
+        "use_en": "Get analytic orbits in Kerr spacetime",
+        "use_zh": "得到克尔时空的解析轨道"
+      },
+      {
+        "tool": "astro-group-bristol/Gradus.jl",
+        "use_en": "Ray-trace discs and spectral lines",
+        "use_zh": "对吸积盘与谱线做光线追踪"
+      },
+      {
+        "tool": "GRTLCollaboration/GRChombo",
+        "use_en": "Evolve the full Einstein equations",
+        "use_zh": "演化完整的爱因斯坦方程"
+      },
+      {
+        "tool": "sxs-collaboration/spectre",
+        "use_en": "Follow the next-generation relativity code",
+        "use_zh": "了解新一代数值相对论程序"
+      }
+    ]
+  },
+  {
+    "id": "dft-bands-phonons",
+    "domain": "condensed-matter",
+    "title_en": "Band structure and phonons of a crystal",
+    "title_zh": "晶体的能带与声子",
+    "goal_en": "Run density functional theory, then post-process bands, symmetry and vibrations.",
+    "goal_zh": "运行密度泛函计算，再处理能带、对称性与晶格振动。",
+    "steps": [
+      {
+        "tool": "materialsproject/pymatgen",
+        "use_en": "Prepare structures and parse results",
+        "use_zh": "准备结构并解析结果"
+      },
+      {
+        "tool": "spglib/spglib",
+        "use_en": "Find the space group and k-points",
+        "use_zh": "确定空间群与 k 点"
+      },
+      {
+        "tool": "QEF/q-e",
+        "use_en": "Run plane-wave DFT",
+        "use_zh": "运行平面波密度泛函计算"
+      },
+      {
+        "tool": "deepmodeling/abacus-develop",
+        "use_en": "Try atomic orbitals for larger cells",
+        "use_zh": "用原子轨道基组处理更大的体系"
+      },
+      {
+        "tool": "phonopy/phonopy",
+        "use_en": "Compute phonons and thermal properties",
+        "use_zh": "计算声子与热力学性质"
+      },
+      {
+        "tool": "romerogroup/pyprocar",
+        "use_en": "Plot projected bands and Fermi surfaces",
+        "use_zh": "绘制投影能带与费米面"
+      }
+    ]
+  },
+  {
+    "id": "topological-bands",
+    "domain": "condensed-matter",
+    "title_en": "Topological bands and transport",
+    "title_zh": "拓扑能带与输运",
+    "goal_en": "Build a tight-binding model, find its invariants and compute its conductance.",
+    "goal_zh": "搭建紧束缚模型，求拓扑不变量并计算电导。",
+    "steps": [
+      {
+        "tool": "kwant-project/kwant",
+        "use_en": "Compute transport through nanostructures",
+        "use_zh": "计算纳米结构的量子输运"
+      },
+      {
+        "tool": "dean0x7d/pybinding",
+        "use_en": "Set up large tight-binding systems",
+        "use_zh": "搭建大规模紧束缚体系"
+      },
+      {
+        "tool": "wannier-developers/wannier90",
+        "use_en": "Get a tight-binding model from DFT",
+        "use_zh": "从 DFT 得到紧束缚模型"
+      },
+      {
+        "tool": "Z2PackDev/Z2Pack",
+        "use_en": "Compute topological invariants",
+        "use_zh": "计算拓扑不变量"
+      },
+      {
+        "tool": "quanshengwu/wannier_tools",
+        "use_en": "Plot surface states and search for nodes",
+        "use_zh": "绘制表面态并寻找能带交叉点"
+      },
+      {
+        "tool": "wannier-berri/wannier-berri",
+        "use_en": "Integrate Berry curvature for Hall responses",
+        "use_zh": "积分贝里曲率得到霍尔响应"
+      }
+    ]
+  },
+  {
+    "id": "spin-chains-dmrg",
+    "domain": "condensed-matter",
+    "title_en": "Ground states of spin chains",
+    "title_zh": "求自旋链的基态",
+    "goal_en": "Start exact on small chains, then use tensor networks and neural states.",
+    "goal_zh": "小体系先精确对角化，再用张量网络与神经网络量子态。",
+    "steps": [
+      {
+        "tool": "weinbe58/QuSpin",
+        "use_en": "Diagonalise small systems exactly",
+        "use_zh": "对小体系做精确对角化"
+      },
+      {
+        "tool": "ITensor/ITensorMPS.jl",
+        "use_en": "Run DMRG in Julia",
+        "use_zh": "用 Julia 运行 DMRG"
+      },
+      {
+        "tool": "tenpy/tenpy",
+        "use_en": "Run DMRG and time evolution in Python",
+        "use_zh": "用 Python 运行 DMRG 与时间演化"
+      },
+      {
+        "tool": "jcmgray/quimb",
+        "use_en": "Contract arbitrary tensor networks",
+        "use_zh": "收缩任意张量网络"
+      },
+      {
+        "tool": "netket/netket",
+        "use_en": "Use neural networks as wave functions",
+        "use_zh": "用神经网络表示波函数"
+      },
+      {
+        "tool": "QMCPACK/qmcpack",
+        "use_en": "Move to continuum electrons with quantum Monte Carlo",
+        "use_zh": "用量子蒙特卡洛处理连续空间电子"
+      }
+    ]
+  },
+  {
+    "id": "magnets-and-skyrmions",
+    "domain": "condensed-matter",
+    "title_en": "Magnets, spin waves and skyrmions",
+    "title_zh": "磁体、自旋波与斯格明子",
+    "goal_en": "Simulate magnetization from atoms to micrometres.",
+    "goal_zh": "从原子尺度到微米尺度模拟磁化。",
+    "steps": [
+      {
+        "tool": "ubermag/ubermag",
+        "use_en": "Define micromagnetic problems in Jupyter",
+        "use_zh": "在 Jupyter 中定义微磁学问题"
+      },
+      {
+        "tool": "mumax/3",
+        "use_en": "Run micromagnetics on a GPU",
+        "use_zh": "用 GPU 运行微磁学模拟"
+      },
+      {
+        "tool": "spirit-code/spirit",
+        "use_en": "Explore atomistic spins interactively",
+        "use_zh": "交互式探索原子自旋"
+      },
+      {
+        "tool": "SunnySuite/Sunny.jl",
+        "use_en": "Compute spin waves and compare with neutron data",
+        "use_zh": "计算自旋波并与中子散射数据比较"
+      },
+      {
+        "tool": "richard-evans/vampire",
+        "use_en": "Include temperature with atomistic dynamics",
+        "use_zh": "用原子自旋动力学引入温度效应"
+      }
+    ]
+  },
+  {
+    "id": "quantum-error-correction",
+    "domain": "quantum-information",
+    "title_en": "From a noisy circuit to error correction",
+    "title_zh": "从含噪线路到量子纠错",
+    "goal_en": "Write a circuit, add noise, reduce it, then simulate a real code.",
+    "goal_zh": "写一个线路，加上噪声并设法抑制，再模拟真正的纠错码。",
+    "steps": [
+      {
+        "tool": "Qiskit/qiskit",
+        "use_en": "Write and transpile circuits",
+        "use_zh": "编写并编译线路"
+      },
+      {
+        "tool": "Qiskit/qiskit-aer",
+        "use_en": "Simulate them with noise",
+        "use_zh": "在噪声下模拟线路"
+      },
+      {
+        "tool": "unitaryfoundation/mitiq",
+        "use_en": "Reduce errors without extra qubits",
+        "use_zh": "不增加比特的误差缓解"
+      },
+      {
+        "tool": "quantumlib/Stim",
+        "use_en": "Sample stabilizer codes at high speed",
+        "use_zh": "高速采样稳定子码"
+      },
+      {
+        "tool": "oscarhiggott/PyMatching",
+        "use_en": "Decode surface codes",
+        "use_zh": "对表面码译码"
+      },
+      {
+        "tool": "quantumgizmos/ldpc",
+        "use_en": "Decode quantum LDPC codes",
+        "use_zh": "对量子 LDPC 码译码"
+      }
+    ]
+  },
+  {
+    "id": "qubit-hardware",
+    "domain": "quantum-information",
+    "title_en": "Design and measure a superconducting qubit",
+    "title_zh": "设计并测量超导量子比特",
+    "goal_en": "Find its spectrum, simulate its dynamics, then run the lab.",
+    "goal_zh": "求能谱、模拟动力学，再到实验室里测量。",
+    "steps": [
+      {
+        "tool": "scqubits/scqubits",
+        "use_en": "Compute spectra and matrix elements",
+        "use_zh": "计算能谱与矩阵元"
+      },
+      {
+        "tool": "qiskit-community/qiskit-metal",
+        "use_en": "Lay out the chip",
+        "use_zh": "绘制芯片版图"
+      },
+      {
+        "tool": "qutip/qutip",
+        "use_en": "Simulate decoherence",
+        "use_zh": "模拟退相干"
+      },
+      {
+        "tool": "dynamiqs/dynamiqs",
+        "use_en": "Optimise pulses with gradients on a GPU",
+        "use_zh": "在 GPU 上用梯度优化脉冲"
+      },
+      {
+        "tool": "microsoft/Qcodes",
+        "use_en": "Control the instruments",
+        "use_zh": "控制实验仪器"
+      },
+      {
+        "tool": "openquantumhardware/qick",
+        "use_en": "Drive qubits with an RFSoC board",
+        "use_zh": "用 RFSoC 板卡驱动量子比特"
+      }
+    ]
+  },
+  {
+    "id": "photonic-chip",
+    "domain": "optics-amo",
+    "title_en": "Design a photonic chip component",
+    "title_zh": "设计一个光子芯片器件",
+    "goal_en": "Solve Maxwell's equations, draw the layout and simulate the circuit.",
+    "goal_zh": "求解麦克斯韦方程、绘制版图并仿真光路。",
+    "steps": [
+      {
+        "tool": "NanoComp/mpb",
+        "use_en": "Find the modes and bands",
+        "use_zh": "求解模式与光子能带"
+      },
+      {
+        "tool": "NanoComp/meep",
+        "use_en": "Run finite-difference time-domain simulations",
+        "use_zh": "运行时域有限差分模拟"
+      },
+      {
+        "tool": "ymahlau/fdtdx",
+        "use_en": "Optimise the shape with differentiable FDTD",
+        "use_zh": "用可微 FDTD 优化形状"
+      },
+      {
+        "tool": "gdsfactory/gdsfactory",
+        "use_en": "Draw and check the layout",
+        "use_zh": "绘制并检查版图"
+      },
+      {
+        "tool": "gdsfactory/sax",
+        "use_en": "Simulate the whole circuit",
+        "use_zh": "仿真整个光路"
+      }
+    ]
+  },
+  {
+    "id": "lens-and-telescope",
+    "domain": "optics-amo",
+    "title_en": "Lenses, telescopes and wavefronts",
+    "title_zh": "透镜、望远镜与波前",
+    "goal_en": "Trace rays through a lens, then propagate waves through a telescope.",
+    "goal_zh": "先做透镜光线追迹，再做望远镜波前传播。",
+    "steps": [
+      {
+        "tool": "ricktu288/ray-optics",
+        "use_en": "Build intuition in the browser",
+        "use_zh": "在浏览器里建立直觉"
+      },
+      {
+        "tool": "mjhoptics/ray-optics",
+        "use_en": "Analyse real lens prescriptions",
+        "use_zh": "分析真实镜头参数"
+      },
+      {
+        "tool": "optiland/optiland",
+        "use_en": "Design and optimise lenses in Python",
+        "use_zh": "用 Python 设计并优化镜头"
+      },
+      {
+        "tool": "brandondube/prysm",
+        "use_en": "Model diffraction and interferometry",
+        "use_zh": "模拟衍射与干涉测量"
+      },
+      {
+        "tool": "ehpor/hcipy",
+        "use_en": "Simulate adaptive optics and coronagraphs",
+        "use_zh": "模拟自适应光学与日冕仪"
+      }
+    ]
+  },
+  {
+    "id": "cold-atoms",
+    "domain": "optics-amo",
+    "title_en": "Rydberg atoms and trapped ions",
+    "title_zh": "里德堡原子与囚禁离子",
+    "goal_en": "Look up atomic properties, simulate cooling and run the experiment.",
+    "goal_zh": "查原子性质、模拟激光冷却，并控制实验。",
+    "steps": [
+      {
+        "tool": "nikolasibalic/ARC-Alkali-Rydberg-Calculator",
+        "use_en": "Compute alkali Rydberg properties",
+        "use_zh": "计算碱金属里德堡态性质"
+      },
+      {
+        "tool": "pairinteraction/pairinteraction",
+        "use_en": "Compute interactions between Rydberg atoms",
+        "use_zh": "计算里德堡原子间相互作用"
+      },
+      {
+        "tool": "JQIamo/pylcp",
+        "use_en": "Simulate laser cooling and trapping",
+        "use_zh": "模拟激光冷却与囚禁"
+      },
+      {
+        "tool": "pasqal-io/Pulser",
+        "use_en": "Program neutral-atom arrays",
+        "use_zh": "编程中性原子阵列"
+      },
+      {
+        "tool": "m-labs/artiq",
+        "use_en": "Control the experiment with nanosecond timing",
+        "use_zh": "以纳秒级时序控制实验"
+      }
+    ]
+  },
+  {
+    "id": "fusion-equilibrium",
+    "domain": "plasma-fusion",
+    "title_en": "Confine a fusion plasma",
+    "title_zh": "约束聚变等离子体",
+    "goal_en": "Compute an equilibrium, optimise the coils and predict the temperature.",
+    "goal_zh": "计算平衡位形、优化线圈并预测温度分布。",
+    "steps": [
+      {
+        "tool": "PlasmaPy/PlasmaPy",
+        "use_en": "Compute basic plasma parameters",
+        "use_zh": "计算基本等离子体参数"
+      },
+      {
+        "tool": "freegs-plasma/freegs",
+        "use_en": "Solve a tokamak equilibrium",
+        "use_zh": "求解托卡马克平衡"
+      },
+      {
+        "tool": "PlasmaControl/DESC",
+        "use_en": "Optimise a stellarator equilibrium",
+        "use_zh": "优化仿星器平衡"
+      },
+      {
+        "tool": "hiddenSymmetries/simsopt",
+        "use_en": "Design the coils",
+        "use_zh": "设计线圈"
+      },
+      {
+        "tool": "google-deepmind/torax",
+        "use_en": "Evolve core temperature and density",
+        "use_zh": "演化芯部温度与密度"
+      },
+      {
+        "tool": "boutproject/BOUT-dev",
+        "use_en": "Simulate edge turbulence",
+        "use_zh": "模拟边界湍流"
+      }
+    ]
+  },
+  {
+    "id": "first-cfd",
+    "domain": "fluids-cfd",
+    "title_en": "Your first CFD simulation",
+    "title_zh": "第一个 CFD 模拟",
+    "goal_en": "Learn the numerics, run a solver, plot the flow, then couple it.",
+    "goal_zh": "先学数值方法，再跑求解器、画流场，最后做耦合。",
+    "steps": [
+      {
+        "tool": "barbagroup/CFDPython",
+        "use_en": "Learn Navier-Stokes in twelve steps",
+        "use_zh": "十二步学会纳维-斯托克斯方程"
+      },
+      {
+        "tool": "OpenFOAM/OpenFOAM-dev",
+        "use_en": "Run industrial finite-volume cases",
+        "use_zh": "运行工业级有限体积算例"
+      },
+      {
+        "tool": "su2code/SU2",
+        "use_en": "Simulate and optimise aerodynamic shapes",
+        "use_zh": "模拟并优化气动外形"
+      },
+      {
+        "tool": "pyvista/pyvista",
+        "use_en": "Plot fields and streamlines",
+        "use_zh": "绘制物理场与流线"
+      },
+      {
+        "tool": "precice/precice",
+        "use_en": "Couple the flow to a solid",
+        "use_zh": "将流体与固体耦合"
+      }
+    ]
+  },
+  {
+    "id": "turbulence-dns",
+    "domain": "fluids-cfd",
+    "title_en": "Resolve turbulence on a GPU",
+    "title_zh": "在 GPU 上解析湍流",
+    "goal_en": "Compare spectral, finite-difference and lattice Boltzmann methods.",
+    "goal_zh": "比较谱方法、有限差分与格子玻尔兹曼方法。",
+    "steps": [
+      {
+        "tool": "DedalusProject/dedalus",
+        "use_en": "Type in equations and solve them spectrally",
+        "use_zh": "直接写方程并用谱方法求解"
+      },
+      {
+        "tool": "WaterLily-jl/WaterLily.jl",
+        "use_en": "Simulate flow past moving bodies in Julia",
+        "use_zh": "用 Julia 模拟绕动体流动"
+      },
+      {
+        "tool": "CaNS-World/CaNS",
+        "use_en": "Run channel-flow direct simulations",
+        "use_zh": "运行槽道流直接数值模拟"
+      },
+      {
+        "tool": "ExtremeFLOW/neko",
+        "use_en": "Use spectral elements on supercomputers",
+        "use_zh": "在超算上使用谱元法"
+      },
+      {
+        "tool": "ProjectPhysX/FluidX3D",
+        "use_en": "Fill one GPU with lattice Boltzmann cells",
+        "use_zh": "用格子玻尔兹曼填满一块显卡"
+      }
+    ]
+  },
+  {
+    "id": "finite-elements",
+    "domain": "continuum-multiphysics",
+    "title_en": "Solve a PDE with finite elements",
+    "title_zh": "用有限元求解偏微分方程",
+    "goal_en": "Make a mesh, write the weak form, solve and look at the result.",
+    "goal_zh": "生成网格、写出弱形式、求解并查看结果。",
+    "steps": [
+      {
+        "tool": "meshpro/pygmsh",
+        "use_en": "Generate the mesh",
+        "use_zh": "生成网格"
+      },
+      {
+        "tool": "kinnala/scikit-fem",
+        "use_en": "Learn assembly in pure Python",
+        "use_zh": "用纯 Python 理解矩阵组装"
+      },
+      {
+        "tool": "FEniCS/dolfinx",
+        "use_en": "Write weak forms almost as on paper",
+        "use_zh": "几乎像在纸上那样写弱形式"
+      },
+      {
+        "tool": "petsc/petsc",
+        "use_en": "Solve large linear systems",
+        "use_zh": "求解大型线性方程组"
+      },
+      {
+        "tool": "mfem/mfem",
+        "use_en": "Go to high order and GPUs",
+        "use_zh": "走向高阶单元与 GPU"
+      },
+      {
+        "tool": "idaholab/moose",
+        "use_en": "Couple several physics in one model",
+        "use_zh": "在同一模型中耦合多种物理"
+      }
+    ]
+  },
+  {
+    "id": "earthquakes",
+    "domain": "geo-space",
+    "title_en": "Detect and locate earthquakes",
+    "title_zh": "检测并定位地震",
+    "goal_en": "Fetch waveforms, pick arrivals and simulate wave propagation.",
+    "goal_zh": "获取波形、拾取震相并模拟波传播。",
+    "steps": [
+      {
+        "tool": "obspy/obspy",
+        "use_en": "Download and process seismograms",
+        "use_zh": "下载并处理地震图"
+      },
+      {
+        "tool": "seisbench/seisbench",
+        "use_en": "Pick phases with machine learning",
+        "use_zh": "用机器学习拾取震相"
+      },
+      {
+        "tool": "eqcorrscan/EQcorrscan",
+        "use_en": "Find repeating events with templates",
+        "use_zh": "用模板匹配寻找重复地震"
+      },
+      {
+        "tool": "pyrocko/pyrocko",
+        "use_en": "Inspect waveforms and model sources",
+        "use_zh": "查看波形并做震源建模"
+      },
+      {
+        "tool": "SPECFEM/specfem3d",
+        "use_en": "Simulate waves in 3D Earth models",
+        "use_zh": "在三维地球模型中模拟波场"
+      }
+    ]
+  },
+  {
+    "id": "weather-and-climate",
+    "domain": "geo-space",
+    "title_en": "Work with weather and climate data",
+    "title_zh": "处理天气与气候数据",
+    "goal_en": "Open gridded data, compute diagnostics, then run physical and AI models.",
+    "goal_zh": "打开格点数据、计算诊断量，再运行物理模式与 AI 模型。",
+    "steps": [
+      {
+        "tool": "pydata/xarray",
+        "use_en": "Open NetCDF and GRIB as labelled arrays",
+        "use_zh": "以带标签数组打开 NetCDF 与 GRIB"
+      },
+      {
+        "tool": "SciTools/cartopy",
+        "use_en": "Draw maps",
+        "use_zh": "绘制地图"
+      },
+      {
+        "tool": "Unidata/MetPy",
+        "use_en": "Compute meteorological diagnostics",
+        "use_zh": "计算气象诊断量"
+      },
+      {
+        "tool": "climlab/climlab",
+        "use_en": "Learn with simple climate models",
+        "use_zh": "用简单气候模型入门"
+      },
+      {
+        "tool": "CliMA/Oceananigans.jl",
+        "use_en": "Simulate ocean and atmosphere flows on a GPU",
+        "use_zh": "在 GPU 上模拟海洋与大气流动"
+      },
+      {
+        "tool": "NVIDIA/earth2studio",
+        "use_en": "Run AI forecast models",
+        "use_zh": "运行 AI 预报模型"
+      }
+    ]
+  },
+  {
+    "id": "space-weather",
+    "domain": "geo-space",
+    "title_en": "From the Sun to near-Earth space",
+    "title_zh": "从太阳到近地空间",
+    "goal_en": "Get solar images, extrapolate the magnetic field and follow the solar wind.",
+    "goal_zh": "获取太阳图像、外推磁场并追踪太阳风。",
+    "steps": [
+      {
+        "tool": "sunpy/sunpy",
+        "use_en": "Find and plot solar data",
+        "use_zh": "检索并绘制太阳数据"
+      },
+      {
+        "tool": "predsci/POT3D",
+        "use_en": "Extrapolate the coronal magnetic field",
+        "use_zh": "外推日冕磁场"
+      },
+      {
+        "tool": "spedas/pyspedas",
+        "use_en": "Load data of heliophysics missions",
+        "use_zh": "载入日球层探测任务数据"
+      },
+      {
+        "tool": "spacepy/spacepy",
+        "use_en": "Analyse radiation-belt data",
+        "use_zh": "分析辐射带数据"
+      },
+      {
+        "tool": "fmihpc/vlasiator",
+        "use_en": "Simulate the magnetosphere kinetically",
+        "use_zh": "用动理学方法模拟磁层"
+      }
+    ]
+  },
+  {
+    "id": "molecular-dynamics",
+    "domain": "stat-nonlinear",
+    "title_en": "Molecular dynamics of matter",
+    "title_zh": "物质的分子动力学",
+    "goal_en": "Run particles, sample rare events and measure structure.",
+    "goal_zh": "运行粒子模拟、采样稀有事件并测量结构。",
+    "steps": [
+      {
+        "tool": "lammps/lammps",
+        "use_en": "Simulate solids, liquids and soft matter",
+        "use_zh": "模拟固体、液体与软物质"
+      },
+      {
+        "tool": "glotzerlab/hoomd-blue",
+        "use_en": "Run particle simulations on a GPU from Python",
+        "use_zh": "用 Python 在 GPU 上运行粒子模拟"
+      },
+      {
+        "tool": "espressomd/espresso",
+        "use_en": "Add electrostatics and hydrodynamics",
+        "use_zh": "加入静电与流体力学相互作用"
+      },
+      {
+        "tool": "plumed/plumed2",
+        "use_en": "Compute free energies",
+        "use_zh": "计算自由能"
+      },
+      {
+        "tool": "glotzerlab/freud",
+        "use_en": "Measure order parameters",
+        "use_zh": "测量序参量"
+      },
+      {
+        "tool": "MDAnalysis/mdanalysis",
+        "use_en": "Analyse trajectories",
+        "use_zh": "分析轨迹"
+      }
+    ]
+  },
+  {
+    "id": "chaos",
+    "domain": "stat-nonlinear",
+    "title_en": "Explore chaos and bifurcations",
+    "title_zh": "探索混沌与分岔",
+    "goal_en": "Integrate a system, measure how chaotic it is and find its equations.",
+    "goal_zh": "积分一个系统、度量它有多混沌，并反推它的方程。",
+    "steps": [
+      {
+        "tool": "JuliaDynamics/DynamicalSystems.jl",
+        "use_en": "Compute Lyapunov exponents and attractors",
+        "use_zh": "计算李雅普诺夫指数与吸引子"
+      },
+      {
+        "tool": "GilpinLab/dysts",
+        "use_en": "Pick from hundreds of chaotic systems",
+        "use_zh": "从数百个混沌系统中挑选"
+      },
+      {
+        "tool": "bifurcationkit/BifurcationKit.jl",
+        "use_en": "Follow solutions through bifurcations",
+        "use_zh": "跟踪解的分岔"
+      },
+      {
+        "tool": "neurophysik/jitcode",
+        "use_en": "Integrate large networks fast",
+        "use_zh": "快速积分大型网络"
+      },
+      {
+        "tool": "dynamicslab/pysindy",
+        "use_en": "Discover equations from data",
+        "use_zh": "从数据中发现方程"
+      }
+    ]
+  },
+  {
+    "id": "physics-informed-ml",
+    "domain": "ai4physics",
+    "title_en": "Solve PDEs with neural networks",
+    "title_zh": "用神经网络求解偏微分方程",
+    "goal_en": "Fit one problem, learn a whole family, then train on public data.",
+    "goal_zh": "先解一个问题，再学一类问题，最后用公开数据训练。",
+    "steps": [
+      {
+        "tool": "lululxvi/deepxde",
+        "use_en": "Start with physics-informed networks",
+        "use_zh": "从物理信息神经网络入门"
+      },
+      {
+        "tool": "PredictiveIntelligenceLab/jaxpi",
+        "use_en": "Apply training strategies that make them converge",
+        "use_zh": "用成熟的训练策略让它们收敛"
+      },
+      {
+        "tool": "neuraloperator/neuraloperator",
+        "use_en": "Learn solution operators",
+        "use_zh": "学习解算子"
+      },
+      {
+        "tool": "pdebench/PDEBench",
+        "use_en": "Benchmark on standard problems",
+        "use_zh": "在标准问题上评测"
+      },
+      {
+        "tool": "PolymathicAI/the_well",
+        "use_en": "Train on 15 TB of simulations",
+        "use_zh": "用 15 TB 模拟数据训练"
+      },
+      {
+        "tool": "NVIDIA/physicsnemo",
+        "use_en": "Scale to industrial geometries",
+        "use_zh": "扩展到工业几何"
+      }
+    ]
+  },
+  {
+    "id": "infer-and-discover",
+    "domain": "ai4physics",
+    "title_en": "Infer parameters and discover formulas",
+    "title_zh": "推断参数与发现公式",
+    "goal_en": "When the likelihood has no formula, or the law is unknown.",
+    "goal_zh": "当似然写不出来，或规律本身未知时。",
+    "steps": [
+      {
+        "tool": "sbi-dev/sbi",
+        "use_en": "Infer parameters from a simulator",
+        "use_zh": "从模拟器推断参数"
+      },
+      {
+        "tool": "joshspeagle/dynesty",
+        "use_en": "Compute evidence with nested sampling",
+        "use_zh": "用嵌套采样计算证据"
+      },
+      {
+        "tool": "JohannesBuchner/UltraNest",
+        "use_en": "Cross-check difficult posteriors",
+        "use_zh": "对复杂后验做交叉检验"
+      },
+      {
+        "tool": "astroautomata/PySR",
+        "use_en": "Search for compact formulas",
+        "use_zh": "搜索简洁公式"
+      },
+      {
+        "tool": "WassimTenachi/PhySO",
+        "use_en": "Keep the units consistent while searching",
+        "use_zh": "搜索公式时保持量纲一致"
+      },
+      {
+        "tool": "patrick-kidger/diffrax",
+        "use_en": "Differentiate through ODE solvers",
+        "use_zh": "对常微分方程求解器求导"
+      }
+    ]
+  },
+  {
+    "id": "lab-automation",
+    "domain": "instrumentation-data",
+    "title_en": "Automate a lab experiment",
+    "title_zh": "让实验自动跑起来",
+    "goal_en": "Talk to instruments, run scans, then fit the data with uncertainties.",
+    "goal_zh": "连接仪器、运行扫描，再带不确定度拟合数据。",
+    "steps": [
+      {
+        "tool": "pyvisa/pyvisa",
+        "use_en": "Send commands to an instrument",
+        "use_zh": "向仪器发送指令"
+      },
+      {
+        "tool": "pymeasure/pymeasure",
+        "use_en": "Use ready-made drivers and live plots",
+        "use_zh": "使用现成驱动与实时曲线"
+      },
+      {
+        "tool": "PyMoDAQ/PyMoDAQ",
+        "use_en": "Get a full scanning GUI",
+        "use_zh": "获得完整的扫描图形界面"
+      },
+      {
+        "tool": "bluesky/bluesky",
+        "use_en": "Run scans at a beamline",
+        "use_zh": "在线站运行扫描"
+      },
+      {
+        "tool": "lmfit/lmfit-py",
+        "use_en": "Fit models to the data",
+        "use_zh": "用模型拟合数据"
+      },
+      {
+        "tool": "lmfit/uncertainties",
+        "use_en": "Propagate the errors",
+        "use_zh": "传递误差"
+      }
+    ]
+  },
+  {
+    "id": "xray-and-neutron",
+    "domain": "instrumentation-data",
+    "title_en": "Reduce X-ray and neutron data",
+    "title_zh": "处理 X 射线与中子数据",
+    "goal_en": "From detector images to a structural model.",
+    "goal_zh": "从探测器图像到结构模型。",
+    "steps": [
+      {
+        "tool": "silx-kit/pyFAI",
+        "use_en": "Integrate detector images into curves",
+        "use_zh": "将探测器图像积分成曲线"
+      },
+      {
+        "tool": "mantidproject/mantid",
+        "use_en": "Reduce neutron scattering data",
+        "use_zh": "处理中子散射数据"
+      },
+      {
+        "tool": "SasView/sasview",
+        "use_en": "Fit small-angle scattering",
+        "use_zh": "拟合小角散射"
+      },
+      {
+        "tool": "refnx/refnx",
+        "use_en": "Fit reflectivity",
+        "use_zh": "拟合反射率"
+      },
+      {
+        "tool": "mccode-dev/McCode",
+        "use_en": "Simulate the instrument itself",
+        "use_zh": "模拟谱仪本身"
+      },
+      {
+        "tool": "tomopy/tomopy",
+        "use_en": "Reconstruct tomograms",
+        "use_zh": "重建断层图像"
+      }
+    ]
+  },
+  {
+    "id": "teach-physics",
+    "domain": "general-education",
+    "title_en": "Teach physics with simulations",
+    "title_zh": "用模拟教物理",
+    "goal_en": "Show it in 3D, measure it on video and animate the derivation.",
+    "goal_zh": "用三维展示、用视频测量，再把推导做成动画。",
+    "steps": [
+      {
+        "tool": "vpython/vpython-jupyter",
+        "use_en": "Script 3D scenes in a few lines",
+        "use_zh": "几行代码写出三维场景"
+      },
+      {
+        "tool": "myphysicslab/myphysicslab",
+        "use_en": "Open ready-made simulations in the browser",
+        "use_zh": "在浏览器中打开现成模拟"
+      },
+      {
+        "tool": "OpenSourcePhysics/tracker",
+        "use_en": "Measure motion from a video",
+        "use_zh": "从视频中测量运动"
+      },
+      {
+        "tool": "pfalstad/circuitjs1",
+        "use_en": "Build circuits that move",
+        "use_zh": "搭建会动的电路"
+      },
+      {
+        "tool": "ManimCommunity/manim",
+        "use_en": "Animate equations",
+        "use_zh": "制作公式动画"
+      },
+      {
+        "tool": "hgrecco/pint",
+        "use_en": "Let the computer check units",
+        "use_zh": "让计算机检查单位"
+      }
+    ]
+  }
+]
