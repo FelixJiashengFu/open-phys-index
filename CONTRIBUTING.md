@@ -9,9 +9,10 @@ Thank you for helping make **OpenPhysIndex** a complete, accurate and accessible
 - Any of the **13 platforms** is accepted: GitHub, GitLab and institutional forges (CERN, LIGO, MPCDF, DESY …), HepForge, ASCL, physics directories (HSF, Astropy, Qiskit, RSD), swMATH, PyPI/conda/Spack/Debian, Julia/MATLAB, Zenodo/Figshare, Hugging Face, peer-reviewed journals, SourceForge and standalone lab websites.
 
 ### 2. Submit curated seeds or bilingual descriptions via pull request
-- **GitHub seeds**: edit [`data/seeds.json`](data/seeds.json) using valid domain and subfield IDs from [`scripts/taxonomy.py`](scripts/taxonomy.py).
+- **GitHub seeds**: edit [`data/seeds.json`](data/seeds.json) using valid domain and subfield IDs from [`scripts/taxonomy.py`](scripts/taxonomy.py), and set `"added"` to today's date (`YYYY-MM-DD`). CI then treats the seed as pending until the next weekly sync gives it a row.
 - **Non-GitHub seeds**: edit [`data/non_github_seeds.json`](data/non_github_seeds.json) with a verified live canonical URL and metadata.
 - **Curated Chinese summaries**: add lowercase `full_name` keys (`owner/repo` or `platform:tool`) to a shard in [`data/zh_shards/`](data/zh_shards/), then run `python3 scripts/merge_zh_shards.py --check-seeds` to rebuild [`public/data/desc_zh.json`](public/data/desc_zh.json).
+- **Task routes**: edit [`data/guides.json`](data/guides.json), then run `python3 scripts/render_guides.py`. A route has 4 to 8 tools in the order they are used, each with one short line in English and Chinese.
 
 ### 3. Editing the README or the Methodology Monograph
 - `README.md`, `README.zh-CN.md` and `docs/METHODOLOGY_AND_ARCHITECTURE*.md` are **generated**. Edit their sources in [`docs/templates/`](docs/templates/) instead.
@@ -38,6 +39,7 @@ python3 scripts/gen_visuals.py
 # 4b. README / methodology numbers are generated: edit docs/templates/*.tpl, then
 python3 scripts/render_docs.py          # rewrite README*.md and docs/METHODOLOGY*.md
 python3 scripts/render_docs.py --check  # what CI runs
+python3 scripts/render_guides.py        # checks data/guides.json, rewrites docs/GUIDES*.md
 
 # 5. MathJax & Markdown link integrity check
 node scripts/check_math.mjs README.md README.zh-CN.md docs/METHODOLOGY_AND_ARCHITECTURE.md docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md
