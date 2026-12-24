@@ -7,10 +7,12 @@ All notable releases and catalog milestones of **OpenPhysIndex** are documented 
 ### Guides
 - New Guides tab with 35 task routes across all 16 domains, from "read LHC data and set a limit" to "decode a surface code". Each route lists 4 to 8 tools in the order you use them, with one line per step in Chinese and English. The routes live in `data/guides.json`, and `scripts/render_guides.py` renders them to `docs/GUIDES.md` and `docs/GUIDES.zh-CN.md`. CI fails when a tool does not resolve.
 - Every tool has its own link: opening a tool puts `?repo=owner/name` in the address bar, and the drawer has a copy-link button. The drawer also lists the routes that use the tool.
+- Routes and shared `?repo=` links follow a renamed project: `quantumgizmos/ldpc` and `meshpro/pygmsh` no longer read "in the catalog after the next sync".
 
 ### Catalog
 - 261 new curated seeds with Chinese summaries (693 in all) for core tools that search could not find, among them GROMACS, OpenMM, PETSc, SymPy, SageMath, SExtractor, MODFLOW 6, OpenModelica, ABACUS, WAVEWATCH III, CICE, ISSM, Py-ART, OpenDrift, OpenGeoSys, OPM, ALPS, LArSoft, Allpix², cctbx and abTEM. They get their rows at the next weekly sync.
-- 172 more physics organizations are crawled, 544 in all.
+- 178 more physics organizations are crawled, 544 in all.
+- Organization upkeep guard (`taxonomy.housekeeping_reason`): websites, logos, CI actions, package recipes, nightly builds and little-used container images of the crawled organizations are not tools and leave the catalog at the next sync (about 550 of 99,204 entries). Teaching sites, seeds, and recipes or images with 10 or more stars stay.
 - Homonym guard (`taxonomy.homonym_reason`): 21 rules remove repos whose only physics evidence is a word in another sense, such as Pi-hole ("a black hole for Internet advertisements"), HEP packet capture for VoIP, Jira epics, CFD trading bots, the Neutrino build tool and the Tokamak web framework. Each rule has a veto list, so real EPICS, CFD and tokamak tools stay. Together with an extended block list it removed 384 records.
 - New off-topic guard (`taxonomy.off_topic_reason`): repos that advertise cracked or "free professional" copies of commercial software (keygen and license phrases, name-derived topic farms, vendor topics on fresh bought-star repos), smart-contract code (LigoLANG, Solidity, Vyper) and editor themes are rejected. The merge now applies it on every run, so weekly syncs no longer carry such repos forward.
 - `scripts/prune_off_topic.py` applies the same guard to the published catalog in place. It removed 58 records: 45 software-piracy lures, 11 smart-contract repos and 2 editor themes. 37 of the lures were in this week's "new repos" list.
