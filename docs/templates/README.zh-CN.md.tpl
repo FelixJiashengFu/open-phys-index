@@ -64,13 +64,14 @@
 | 你想做什么 | 入口 | 能得到什么 |
 |---|---|---|
 | **交互式浏览并筛选全部 {{total}} 个工具** | [**在线网页图谱**](https://felixjiashengfu.github.io/open-phys-index/)（`src/`） | 支持 `lang:`、`license:`、`platform:`、`stars:>`、`-排除词`；中英同义词（如 引力波 ↔ gravitational waves）；{{domains_n}} 大学科、{{platforms_n}} 个平台；洛伦兹曲线与可靠性分析；CSV/JSON 导出 |
+| **从研究任务出发** | [**任务路线**](https://felixjiashengfu.github.io/open-phys-index/?tab=guides) · [`docs/GUIDES.zh-CN.md`](docs/GUIDES.zh-CN.md) | {{guides_n}} 条路线，例如拟合系外行星凌星、给表面码译码；每条按使用顺序列出几个工具 |
 | **阅读 8 章数理与架构说明** | [`docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md`](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md) | 从 {{sources_n}} 位来源掩码、基尼系数 $`G={{gini}}`$ 到 $`s^\star=2{,}153\star`$ 饱和点的推导，附 20 项核验 |
 | **在代码中查询紧凑索引** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | {{fields_n}} 列字典/位掩码结构（比键值 JSON 小 `{{compression}}×`），外加 {{desc_zh_n}} 条人工撰写的 [`desc_zh.json`](public/data/desc_zh.json) 中文简介 |
 | **推荐遗漏的物理工具或本地同步** | [提交 Issue](https://github.com/FelixJiashengFu/open-phys-index/issues/new?template=submit-repo.yml) · [`scripts/sync_refresh.py`](scripts/sync_refresh.py) | 接受来自 {{platforms_n}} 个代码平台或注册表的推荐，并支持批量 GraphQL 刷新 |
 
 三项工程保证：
 
-1. **拒绝物理同名词误收**：物理词汇常与无关软件撞名，如 `electron`（桌面应用框架）、`quarkus`（Java）、`meson`（构建系统）、`pulsar`（消息队列）、`quasar`（Vue）、`telescope.nvim`、`particles.js`、KDE `plasma` 以及加密货币里的 `quantum`。每个候选都要经过 [`score_physics_relevance`](scripts/taxonomy.py) 的负边界守卫；可信物理组织与研究机构代码平台优先。单元测试与目录门禁会检查这一点。
+1. **拒绝物理同名词误收**：物理词汇常与无关软件撞名，如 `electron`（桌面应用框架）、`quarkus`（Java）、`meson`（构建系统）、`pulsar`（消息队列）、`quasar`（Vue）、`telescope.nvim`、`particles.js`、KDE `plasma` 以及加密货币里的 `quantum`。就连 Pi-hole 也曾凭一句“互联网广告的黑洞”混进黑洞物理。每个候选都要经过 [`score_physics_relevance`](scripts/taxonomy.py) 的负边界守卫；可信物理组织与研究机构代码平台优先。单元测试与目录门禁会检查这一点。
 2. **每个工具只出现一次**：当 PyPI、conda、Spack、Zenodo、ASCL 或 HepForge 记录与其他记录共享 GitHub 仓库名、DOI 或专属主页时，`merge_all_platforms.py` 把它并入同一张卡片，来源位、规范化许可证、安装命令与同行评审标记一并保留。全部 {{total}} 条记录中 **`full_name` 重复数为零**。
 3. **数量守恒、输出确定**：平台、语言、许可证三种划分各自精确加总为 $`{{total_tex}}`$；`scripts/gen_visuals.py` 每次运行都生成逐字节相同的 SVG 图。
 
@@ -194,7 +195,8 @@ G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = {{gini
 | [`scripts/merge_all_platforms.py`](scripts/merge_all_platforms.py) · [`normalizers.py`](scripts/normalizers.py) | 跨平台仓库名/DOI/主页去重，SPDX/语言/URL 规范化，生成 {{fields_n}} 列 JSON |
 | [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | 结构、规范度与基准门禁，以及 20 项数学、守恒与实证核验 |
 | [`scripts/gen_visuals.py`](scripts/gen_visuals.py) · [`render_docs.py`](scripts/render_docs.py) · [`check_math.mjs`](scripts/check_math.mjs) | 确定性中英文 SVG 图（`docs/assets/`）、从模板渲染 README、MathJax 与链接检查 |
-| [`data/`](data/) · [`public/data/`](public/data/) | {{seeds_gh_n}} 个 GitHub 种子、{{seeds_ngh_n}} 个非 GitHub 种子、{{topics_n}} 个严格话题、`repos.json`（`{{repos_mb}} MB`）、`meta.json`、`desc_zh.json`（`{{desc_zh_n}}` 条人工中文简介） |
+| [`scripts/seed_status.py`](scripts/seed_status.py) · [`render_guides.py`](scripts/render_guides.py) | 跟踪等待同步或已在上游改名的种子；校验并渲染任务路线 |
+| [`data/`](data/) · [`public/data/`](public/data/) | {{seeds_gh_n}} 个 GitHub 种子、{{seeds_ngh_n}} 个非 GitHub 种子、{{guides_n}} 条任务路线（`guides.json`）、{{topics_n}} 个严格话题、`repos.json`（`{{repos_mb}} MB`）、`meta.json`、`desc_zh.json`（`{{desc_zh_n}}` 条人工中文简介） |
 | [`src/`](src/) | React 19 + TypeScript + Tailwind v4 网页图谱（粒子动物园首屏、洞察视图、洛伦兹曲线与许可证分析、结构化与中英同义词检索）；WebGL2 玻璃控件来自 [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass)（MIT，见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)） |
 | [`.github/workflows/`](.github/workflows/) | [`ci.yml`](.github/workflows/ci.yml)（Python、MathJax、SVG 与 Vite 校验）和 [`weekly-sync.yml`](.github/workflows/weekly-sync.yml)（每周一 `03:00 UTC` 同步并部署 Pages） |
 
@@ -259,6 +261,9 @@ python3 scripts/verify_methodology.py
 
 # 3b. 本 README 中的所有数字都由 docs/templates/*.tpl + public/data 渲染
 python3 scripts/render_docs.py --check
+
+# 3c. 任务路线：每个工具都能对应到目录，docs/GUIDES*.md 为最新
+python3 scripts/render_guides.py --check
 
 # 4. 确定性 SVG 生成与 MathJax/链接检查
 python3 scripts/gen_visuals.py
