@@ -195,6 +195,7 @@ export async function verifyLangAttributes() {
           lang: 'zh',
           onClose: noop,
           onInspect: noop,
+          onOpenGuide: noop,
           onSelectDomain: noop,
         })
       );
@@ -213,6 +214,7 @@ export async function verifyLangAttributes() {
           lang: 'en',
           onClose: noop,
           onInspect: noop,
+          onOpenGuide: noop,
           onSelectDomain: noop,
         })
       );
@@ -228,6 +230,7 @@ export async function verifyLangAttributes() {
           lang: 'en',
           onClose: noop,
           onInspect: noop,
+          onOpenGuide: noop,
           onSelectDomain: noop,
         })
       );

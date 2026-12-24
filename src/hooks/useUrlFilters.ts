@@ -26,19 +26,30 @@ const VALID_STARS = new Set<StarBucket>(['all', '500+', '100-499', '20-99', '1-1
 const VALID_FRESHNESS = new Set<FreshnessFilter>(['all', '30d', '180d', '365d']);
 const VALID_SORTS = new Set<SortKey>(['quality', 'stars', 'pushed', 'rising', 'created', 'name']);
 const VALID_VIEWS = new Set<ViewMode>(['list', 'grid']);
-const VALID_TABS = new Set<ViewTab>(['catalog', 'weekly', 'insights']);
+const VALID_TABS = new Set<ViewTab>(['catalog', 'guides', 'weekly', 'insights']);
 
 function pickEnum<T extends string>(raw: string | null, allowed: Set<T>, fallback: T): T {
   return raw && allowed.has(raw as T) ? (raw as T) : fallback;
 }
 
-function readStateFromUrl(): { filters: FilterState; tab: ViewTab } {
+interface UrlState {
+  filters: FilterState;
+  tab: ViewTab;
+  /** Open task route (?tab=guides&guide=...) */
+  guide: string;
+  /** Tool shown in the drawer (?repo=owner/name), so a tool has a link of its own */
+  repo: string;
+}
+
+function readStateFromUrl(): UrlState {
   const sp = new URLSearchParams(window.location.search);
   const rawPage = Number(sp.get('page'));
   const rawPs = Number(sp.get('ps'));
 
   return {
     tab: pickEnum(sp.get('tab'), VALID_TABS, 'catalog'),
+    guide: sp.get('guide') || '',
+    repo: sp.get('repo') || '',
     filters: {
       q: sp.get('q') || '',
       domain: sp.get('domain') || '',
@@ -60,8 +71,8 @@ function readStateFromUrl(): { filters: FilterState; tab: ViewTab } {
 }
 
 export function useUrlFilters() {
-  const [urlState, setUrlState] = useState<{ filters: FilterState; tab: ViewTab }>(() => readStateFromUrl());
-  const { filters, tab } = urlState;
+  const [urlState, setUrlState] = useState<UrlState>(() => readStateFromUrl());
+  const { filters, tab, guide, repo } = urlState;
 
   useEffect(() => {
     const onPopState = () => {
@@ -74,6 +85,8 @@ export function useUrlFilters() {
   useEffect(() => {
     const sp = new URLSearchParams();
     if (tab !== 'catalog') sp.set('tab', tab);
+    if (tab === 'guides' && guide) sp.set('guide', guide);
+    if (repo) sp.set('repo', repo);
     if (filters.q) sp.set('q', filters.q);
     if (filters.domain) sp.set('domain', filters.domain);
     if (filters.sub) sp.set('sub', filters.sub);
@@ -90,13 +103,14 @@ export function useUrlFilters() {
     if (filters.page > 1) sp.set('page', String(filters.page));
     if (filters.pageSize !== 30) sp.set('ps', String(filters.pageSize));
 
-    const qs = sp.toString();
+    // Keep owner/name readable in shared links
+    const qs = sp.toString().replaceAll('%2F', '/');
     const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
     const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
     if (nextUrl !== currentUrl) {
       window.history.replaceState(null, '', nextUrl);
     }
-  }, [filters, tab]);
+  }, [filters, tab, guide, repo]);
 
   const updateFilters = useCallback((patch: Partial<FilterState>, resetPage = true) => {
     setUrlState((prev) => ({
@@ -113,9 +127,17 @@ export function useUrlFilters() {
     setUrlState((prev) => (prev.tab === nextTab ? prev : { ...prev, tab: nextTab }));
   }, []);
 
+  const setGuide = useCallback((nextGuide: string) => {
+    setUrlState((prev) => ({ ...prev, guide: nextGuide }));
+  }, []);
+
+  const setRepo = useCallback((nextRepo: string) => {
+    setUrlState((prev) => (prev.repo === nextRepo ? prev : { ...prev, repo: nextRepo }));
+  }, []);
+
   const resetFilters = useCallback(() => {
     setUrlState((prev) => ({ ...prev, filters: DEFAULT_FILTERS }));
   }, []);
 
-  return { filters, activeTab: tab, setActiveTab, updateFilters, resetFilters };
+  return { filters, activeTab: tab, setActiveTab, guide, setGuide, repo, setRepo, updateFilters, resetFilters };
 }
