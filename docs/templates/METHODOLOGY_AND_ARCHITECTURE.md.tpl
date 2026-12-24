@@ -73,6 +73,8 @@ Physics vocabulary collides with unrelated software all the time:
 S_{\mathrm{rel}}(r) = \sum_{s \in \sigma(r)} w_s + w_{\mathrm{org}}\mathbf{1}_{\mathrm{org}} + w_{\mathrm{host}}\mathbf{1}_{\mathrm{trusted\ host}} + w_{\mathrm{topic}}\bigl(\lvert T \cap T_{\mathrm{strict}}\rvert\bigr) + w_{\mathrm{phys}}\bigl(\lvert U_{\mathrm{phys}}\rvert\bigr) + w_{\mathrm{meta}}(r).
 ```
 
+A second guard, `homonym_reason`, handles repositories whose only physics evidence is one word used in another sense: `hep` as a VoIP capture protocol, `epics` in Jira, `cfd` as a contract for difference, `cmb` as a bank, `neutrino` as a JavaScript build tool. Each rule in `HOMONYM_RULES` names the ambiguous words, the wording that proves the other sense and the wording that vetoes the rule. A record is dropped only when every physics term it has belongs to the rule, so the React viewer for the EPICS archiver stays. The merge applies the guard to carried-over records on every run.
+
 Every repository in `FORBIDDEN_TRAPS` must be absent from the catalog. These include `electron/electron`, `mesonbuild/meson`, `apache/pulsar`, `quarkusio/quarkus`, `nvim-telescope/telescope.nvim`, `KDE/plasma-desktop`, `open-quantum-safe/liboqs` and `EleutherAI/pythia`. Unit tests ([`test_taxonomy.py`](../scripts/tests/test_taxonomy.py)) and catalog gates ([`verify_catalog.py`](../scripts/verify_catalog.py), and check #14 in [`verify_methodology.py`](../scripts/verify_methodology.py)) enforce this.
 
 ---
