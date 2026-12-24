@@ -106,6 +106,7 @@ def compute_doc_stats() -> dict[str, str]:
         "licenses_n": str(len(meta["licenses"])),
         "desc_zh_n": fmt_int(len(desc_zh)),
         "seeds_gh_n": str(len(seeds)),
+        "guides_n": str(len(json.loads((ROOT / "data" / "guides.json").read_text(encoding="utf-8")))),
         "seeds_ngh_n": str(len(ng_seeds)),
         "topics_n": str(len(sources_cfg.get("strict_topics", []))),
         "orgs_n": str(len(sources_cfg.get("phys_orgs", []))),
@@ -186,7 +187,8 @@ def compute_doc_stats() -> dict[str, str]:
     s["keyed_mb"] = f"{keyed_bytes / mb:.1f}"
     s["compression"] = f"{keyed_bytes / max(1, col_bytes):.2f}"
     s["savings_pct"] = f"{100.0 * (1.0 - col_bytes / max(1, keyed_bytes)):.1f}"
-    s["repos_gz_mb"] = f"{len(gzip.compress(repos_bytes, compresslevel=6, mtime=0)) / mb:.1f}"
+    # Whole MB: zlib and zlib-ng compress to slightly different sizes, and a decimal made --check flaky
+    s["repos_gz_mb"] = f"{len(gzip.compress(repos_bytes, compresslevel=6, mtime=0)) / mb:.0f}"
     return s
 
 

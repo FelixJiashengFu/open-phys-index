@@ -1,5 +1,5 @@
 export type Lang = 'zh' | 'en';
-export type ViewTab = 'catalog' | 'weekly' | 'insights';
+export type ViewTab = 'catalog' | 'guides' | 'weekly' | 'insights';
 export type ViewMode = 'list' | 'grid';
 export type SortKey = 'quality' | 'stars' | 'pushed' | 'rising' | 'created' | 'name';
 export type QuickPreset =
@@ -156,6 +156,17 @@ export interface WeeklyChangelog {
   recent_releases: DigestEntry[];
   niche_highlights: DigestEntry[];
   sync_history: SyncHistoryItem[];
+}
+
+/** A task route: the tools for one job, in the order they are used (data/guides.json). */
+export interface Guide {
+  id: string;
+  domain: string;
+  title_en: string;
+  title_zh: string;
+  goal_en: string;
+  goal_zh: string;
+  steps: { tool: string; use_en: string; use_zh: string }[];
 }
 
 export interface FilterState {
