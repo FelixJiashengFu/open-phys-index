@@ -164,7 +164,7 @@ export function Hero({
           </div>
         </div>
 
-        {/* The view switch: a glass lens that travels between the three views */}
+        {/* The view switch: a glass lens that travels between the four views */}
         <div data-glass-backdrop="hero-tabs" className="mt-7 flex justify-center">
           <GlassTabs<ViewTab>
             aria-label={t(lang, 'viewSwitchLabel')}
@@ -174,6 +174,7 @@ export function Hero({
             onValueChange={onChangeTab}
             options={[
               { value: 'catalog', label: t(lang, 'tabCatalog') },
+              { value: 'guides', label: t(lang, 'tabGuides') },
               { value: 'weekly', label: t(lang, 'tabWeekly') },
               { value: 'insights', label: t(lang, 'tabInsights') },
             ]}

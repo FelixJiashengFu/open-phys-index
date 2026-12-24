@@ -45,6 +45,7 @@ PUBLIC_DATA_DIR = ROOT_DIR / "public" / "data"
 CACHE_DIR = ROOT_DIR / ".cache"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from seed_status import record_seed_aliases, with_aliases  # noqa: E402
 from taxonomy import (  # noqa: E402
     ARXIV_SUBCATEGORY,
     DOMAINS,
@@ -1279,6 +1280,8 @@ def main() -> None:
         ]
         hydrate_slugs_graphql(client, to_hydrate, state)
         write_aliases(state)
+        # A renamed seed keeps its curated domains and Chinese summary under its new slug
+        seeds_map = with_aliases(seeds_map, record_seed_aliases(seeds_map, state.aliases))
 
         sparse_slugs = [
             r["full_name"]

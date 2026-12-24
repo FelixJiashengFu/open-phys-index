@@ -73,6 +73,8 @@ c_i = \operatorname{popcount}(\sigma_i) \ge 1.
 S_{\mathrm{rel}}(r) = \sum_{s \in \sigma(r)} w_s + w_{\mathrm{org}}\mathbf{1}_{\mathrm{org}} + w_{\mathrm{host}}\mathbf{1}_{\mathrm{trusted\ host}} + w_{\mathrm{topic}}\bigl(\lvert T \cap T_{\mathrm{strict}}\rvert\bigr) + w_{\mathrm{phys}}\bigl(\lvert U_{\mathrm{phys}}\rvert\bigr) + w_{\mathrm{meta}}(r).
 ```
 
+第二道守卫 `homonym_reason` 处理“唯一的物理证据其实是另一个意思”的仓库：`hep` 是 VoIP 抓包协议，`epics` 是 Jira 里的史诗任务，`cfd` 是差价合约，`cmb` 是招商银行，`neutrino` 是 JavaScript 构建工具。`HOMONYM_RULES` 的每条规则都写明有歧义的词、能证明另一含义的措辞，以及否决该规则的措辞。只有当一条记录的全部物理词都落在规则之内时才会移除，因此基于 React 的 EPICS 归档查看器会保留。合并流程每次运行都会对沿用的旧记录执行这道守卫。
+
 `FORBIDDEN_TRAPS` 中的每个仓库都必须不在目录里，包括 `electron/electron`、`mesonbuild/meson`、`apache/pulsar`、`quarkusio/quarkus`、`nvim-telescope/telescope.nvim`、`KDE/plasma-desktop`、`open-quantum-safe/liboqs` 与 `EleutherAI/pythia`。单元测试（[`test_taxonomy.py`](../scripts/tests/test_taxonomy.py)）与目录门禁（[`verify_catalog.py`](../scripts/verify_catalog.py)，以及 [`verify_methodology.py`](../scripts/verify_methodology.py) 第 14 项）负责保证这一点。
 
 ---
