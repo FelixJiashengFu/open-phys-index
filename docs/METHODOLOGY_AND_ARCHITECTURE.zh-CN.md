@@ -44,10 +44,10 @@ OpenPhysIndex 是一个确定性的物理软件发现、去重与检索系统，
 c_i = \operatorname{popcount}(\sigma_i) \ge 1.
 ```
 
-当前目录共有 **95,016** 个已核验工具：GitHub 上 **82,375** 个，GitHub 之外 **12,641** 个。捕获-再捕获重数 $`c_i`$ 衡量各通道的互补程度：
+当前目录共有 **94,632** 个已核验工具：GitHub 上 **81,991** 个，GitHub 之外 **12,641** 个。捕获-再捕获重数 $`c_i`$ 衡量各通道的互补程度：
 
-- **83,947 个工具（`88.4%`）** 只被单一通道发现（$`c_i = 1`$），少了这个通道就会漏掉。例如只登记在 ASCL 的天体物理代码、HepForge 上的事例产生器、`git.ligo.org` 上的分析管线。
-- **11,069 个工具（`11.6%`）** 被两个或更多通道确认：$`c_i=2`$ 的 8,568 个，$`c_i=3`$ 的 1,665 个，$`c_i \ge 4`$ 的 836 个。
+- **83,635 个工具（`88.4%`）** 只被单一通道发现（$`c_i = 1`$），少了这个通道就会漏掉。例如只登记在 ASCL 的天体物理代码、HepForge 上的事例产生器、`git.ligo.org` 上的分析管线。
+- **10,997 个工具（`11.6%`）** 被两个或更多通道确认：$`c_i=2`$ 的 8,514 个，$`c_i=3`$ 的 1,648 个，$`c_i \ge 4`$ 的 835 个。
 
 外部爬虫找到的 GitHub 链接还会回流给 GitHub 爬虫（`channel_external_links`）。因此被 ASCL、PyPI、Zenodo 或 HepForge 链接的 GitHub 仓库，会在其规范卡片上保留这些来源位。
 
@@ -75,6 +75,8 @@ c_i = \operatorname{popcount}(\sigma_i) \ge 1.
 S_{\mathrm{rel}}(r) = \sum_{s \in \sigma(r)} w_s + w_{\mathrm{org}}\mathbf{1}_{\mathrm{org}} + w_{\mathrm{host}}\mathbf{1}_{\mathrm{trusted\ host}} + w_{\mathrm{topic}}\bigl(\lvert T \cap T_{\mathrm{strict}}\rvert\bigr) + w_{\mathrm{phys}}\bigl(\lvert U_{\mathrm{phys}}\rvert\bigr) + w_{\mathrm{meta}}(r).
 ```
 
+第二道守卫 `homonym_reason` 处理“唯一的物理证据其实是另一个意思”的仓库：`hep` 是 VoIP 抓包协议，`epics` 是 Jira 里的史诗任务，`cfd` 是差价合约，`cmb` 是招商银行，`neutrino` 是 JavaScript 构建工具。`HOMONYM_RULES` 的每条规则都写明有歧义的词、能证明另一含义的措辞，以及否决该规则的措辞。只有当一条记录的全部物理词都落在规则之内时才会移除，因此基于 React 的 EPICS 归档查看器会保留。合并流程每次运行都会对沿用的旧记录执行这道守卫。
+
 `FORBIDDEN_TRAPS` 中的每个仓库都必须不在目录里，包括 `electron/electron`、`mesonbuild/meson`、`apache/pulsar`、`quarkusio/quarkus`、`nvim-telescope/telescope.nvim`、`KDE/plasma-desktop`、`open-quantum-safe/liboqs` 与 `EleutherAI/pythia`。单元测试（[`test_taxonomy.py`](../scripts/tests/test_taxonomy.py)）与目录门禁（[`verify_catalog.py`](../scripts/verify_catalog.py)，以及 [`verify_methodology.py`](../scripts/verify_methodology.py) 第 14 项）负责保证这一点。
 
 ---
@@ -89,15 +91,15 @@ m_i^{\mathrm{dom}} = \sum_{d \in D_i} 2^d \neq 0,
 \bigl(m_i^{\mathrm{dom}} \mathbin{\&} 2^{d_i^\star}\bigr) \neq 0.
 ```
 
-全部 **95,016** 条记录与 **80 个子方向**中，学科归属总数为 $`\sum_{d} N_d = 117{,}360`$，即平均每个工具 **1.235** 个学科。记学科占比 $`p_d = N_d / \sum_{k} N_k`$，香农熵为：
+全部 **94,632** 条记录与 **80 个子方向**中，学科归属总数为 $`\sum_{d} N_d = 116{,}963`$，即平均每个工具 **1.236** 个学科。记学科占比 $`p_d = N_d / \sum_{k} N_k`$，香农熵为：
 
 ```math
 H(D) = -\sum_{d} p_d \log_2 p_d = 3.702\text{ bits}
 \qquad
-\left(\frac{H(D)}{\log_2 16} = 92.6\%\text{ of maximum uniformity}\right).
+\left(\frac{H(D)}{\log_2 16} = 92.5\%\text{ of maximum uniformity}\right).
 ```
 
-归一化熵达到 $`92.6\%`$，说明各学科覆盖均衡：从粒子、核与加速器物理，到天体物理、引力、凝聚态、量子信息、光学、等离子体、流体、连续介质、地球物理、统计物理、物理 AI、实验仪器，再到教学资源。
+归一化熵达到 $`92.5\%`$，说明各学科覆盖均衡：从粒子、核与加速器物理，到天体物理、引力、凝聚态、量子信息、光学、等离子体、流体、连续介质、地球物理、统计物理、物理 AI、实验仪器，再到教学资源。
 
 ---
 
@@ -139,19 +141,19 @@ R(365) = \frac{22}{e} \approx 8.093.
 - **来源分 $`P_{\mathrm{prov}} \in [0, 13]`$**：$`\min(13.0, S_{\mathrm{rel}} / 10.0)`$。
 - **归档扣分**：`is_archived` 为真时扣 `18.0` 分，第 4 项核验检查该值是否精确。
 
-全部 95,016 条记录的质量分范围为 $`[1.0, 99.0]`$，中位数 **33.9**，均值 **34.29**。
+全部 94,632 条记录的质量分范围为 $`[1.0, 99.0]`$，中位数 **33.9**，均值 **34.28**。
 
 ---
 
 ## 5. 星标长尾集中度（洛伦兹曲线、基尼系数）与小众宝藏
 
-把 GitHub 仓库按星标从小到大排列为 $`s_{(1)} \le s_{(2)} \le \dots \le s_{(N)}`$（$`N = 82{,}375`$），基尼系数为：
+把 GitHub 仓库按星标从小到大排列为 $`s_{(1)} \le s_{(2)} \le \dots \le s_{(N)}`$（$`N = 81{,}991`$），基尼系数为：
 
 ```math
-G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.9392.
+G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.9234.
 ```
 
-分布极度偏斜（$`G = 0.9392`$）：**前 1% 的仓库拥有 67.0% 的星标**，而 **95.5% 的 GitHub 物理仓库不足 60 星**。因此 OpenPhysIndex 设有**小众宝藏**识别（`flags & 4`）：
+分布极度偏斜（$`G = 0.9234`$）：**前 1% 的仓库拥有 58.7% 的星标**，而 **95.6% 的 GitHub 物理仓库不足 60 星**。因此 OpenPhysIndex 设有**小众宝藏**识别（`flags & 4`）：
 
 ```math
 \begin{aligned}
@@ -160,7 +162,7 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.93
 \end{aligned}
 ```
 
-人工信号指种子、JOSS 论文、物理组织成员身份或 arXiv 代码链接。对 GitHub 之外的记录，活跃窗口放宽到 $`\Delta t \le 540`$ 天；ASCL、HepForge、swMATH、物理软件目录与 Zenodo 等人工登记库视为活跃；下载量须低于 $`d < 50{,}000`$。当前目录中共有 **46,110 个工具（`48.5%`）** 属于活跃小众宝藏。
+人工信号指种子、JOSS 论文、物理组织成员身份或 arXiv 代码链接。对 GitHub 之外的记录，活跃窗口放宽到 $`\Delta t \le 540`$ 天；ASCL、HepForge、swMATH、物理软件目录与 Zenodo 等人工登记库视为活跃；下载量须低于 $`d < 50{,}000`$。当前目录中共有 **45,998 个工具（`48.6%`）** 属于活跃小众宝藏。
 
 ---
 
@@ -175,21 +177,21 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.93
    - 课题组或项目的专属主页
    - `(platform, id)` 二元组
 
-   [`normalizers.py`](../scripts/normalizers.py) 还会规范 SPDX 许可证（不区分大小写）、语言别名与 URL。因此全部 $`95{,}016`$ 条记录中 **`full_name` 重复数为零**（第 15 项核验）。
+   [`normalizers.py`](../scripts/normalizers.py) 还会规范 SPDX 许可证（不区分大小写）、语言别名与 URL。因此全部 $`94{,}632`$ 条记录中 **`full_name` 重复数为零**（第 15 项核验）。
 
 ---
 
 ## 7. 列式位掩码编码与前端检索（`loadCatalog.ts`、`searchEngine.ts`）
 
-浏览器无需后端服务器即可即时筛选全部 95,016 条记录。`public/data/repos.json` 把每条记录压成 **21 元组**：语言（`langIdx`）与许可证（`licIdx`）用字典编码，`flags`、`domMask`、`srcMask` 是整数位掩码。在当前目录上实测：
+浏览器无需后端服务器即可即时筛选全部 94,632 条记录。`public/data/repos.json` 把每条记录压成 **21 元组**：语言（`langIdx`）与许可证（`licIdx`）用字典编码，`flags`、`domMask`、`srcMask` 是整数位掩码。在当前目录上实测：
 
-- 列式 `repos.json` 为 **`26.44 MB`**，键值对象 JSON 则为 **`46.6 MB`**，压缩比 **1.77×**（体积减少 **43.4%**，gzip 传输约 `9.3 MB`）。
+- 列式 `repos.json` 为 **`26.33 MB`**，键值对象 JSON 则为 **`46.4 MB`**，压缩比 **1.77×**（体积减少 **43.4%**，gzip 传输约 `9 MB`）。
 - 前端加载（[`hydrateCatalog`](../src/data/loadCatalog.ts)）依次完成：
   - 一次性转小写
   - 把每条记录自身的文本（名称、简介、话题、人工中文简介）按约 1,024 条一组打包。含中日韩或其他宽字符的记录单独成组，其余文本在 V8 中保持单字节存储
   - 清洗 URL（`safeHttpUrl`）
   - 缓存掩码展开结果
-  - 合并 `public/data/desc_zh.json`（`550` 条人工中文简介）
+  - 合并 `public/data/desc_zh.json`（`811` 条人工中文简介）
 - 查询（[`filterAndSortRepos`](../src/data/searchEngine.ts)）解析 `lang:`、`license:`、`platform:`、`domain:`、`stars:>`、`-排除词`、`"精确短语"` 等结构化运算符，展开约 150 组中英物理同义词（引力波 ↔ gravitational waves、张量网络 ↔ tensor network、核聚变 ↔ fusion/tokamak……），再执行按位 `AND` 过滤（`domMask & domBit`、`srcMask & srcBit`）。每个检索词每次查询只编译一次：命中学科、子方向、平台、登记源与语言标签的部分转成位掩码；命中记录文本的部分对每个分组做一次原生 `indexOf` 扫描，而不是对每条记录各调用一次 `includes`。若某个同义词包含另一个更短的同义词，其命中必为子集，直接跳过。短词或歧义词（`ising`、`pinn`、`ligo`、`pic`、`sph`、`fem`、`hep`、`nmr`、`qmc`、`daq`）只在词边界处匹配，因此“伊辛模型”不会命中 denoising，“引力波”不会命中 oligomer；语言标签按整词匹配，“核聚变”不会命中 ColdFusion。`-排除词` 最后对每条候选记录自身的文本检查。[`verify_frontend.mjs`](../scripts/verify_frontend.mjs) 为每条基准查询与学科过滤计时，任何单次查询达到 60 ms 即判构建失败。
 
 ---
@@ -217,7 +219,7 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.93
 | 多标签位掩码 | $`m_i^{\mathrm{dom}} \neq 0`$，$`(m_i^{\mathrm{dom}} \mathbin{\&} 2^{d_i^\star}) \neq 0`$ | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #9、#17 |
 | 影响力饱和 | $`I_{\mathrm{GH}} = \min(45, 13.5\log_{10}(s+1))`$（$`s^\star = 2{,}153`$） | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #1、#3 |
 | 活跃度半衰期 | $`R(\Delta t) = 22 e^{-\Delta t/365}`$（$`t_{1/2} = 253\text{ d}`$） | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #2、#4 |
-| 星标洛伦兹曲线与基尼系数 | $`G = \frac{\sum (2i-N-1)s_{(i)}}{N\sum s_{(i)}} = 0.9392`$ | [`InsightsView.tsx`](../src/components/InsightsView.tsx) | [`verify_methodology.py`](../scripts/verify_methodology.py) #11、#12 |
-| 划分守恒 | 平台 = 语言 = 许可证 = $`95{,}016`$ | [`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #5–#7、#15 |
+| 星标洛伦兹曲线与基尼系数 | $`G = \frac{\sum (2i-N-1)s_{(i)}}{N\sum s_{(i)}} = 0.9234`$ | [`InsightsView.tsx`](../src/components/InsightsView.tsx) | [`verify_methodology.py`](../scripts/verify_methodology.py) #11、#12 |
+| 划分守恒 | 平台 = 语言 = 许可证 = $`94{,}632`$ | [`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #5–#7、#15 |
 | 规范去重 | `extract_github_slug` + DOI + 规范 URL/主页 | [`normalizers.py`](../scripts/normalizers.py)、[`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`test_merge_dedup.py`](../scripts/tests/test_merge_dedup.py)、#13 |
 | 列式检索 | 21 列元组（`1.77×`），运算符 + 位掩码过滤（单次 < 60 ms） | [`loadCatalog.ts`](../src/data/loadCatalog.ts)、[`searchEngine.ts`](../src/data/searchEngine.ts) | [`verify_frontend.mjs`](../scripts/verify_frontend.mjs)、#19 |

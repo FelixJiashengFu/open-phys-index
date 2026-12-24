@@ -2,54 +2,205 @@
   "generated_at": "2026-12-21T13:34:44Z",
   "mode": "weekly",
   "reclassified": false,
-  "total_repos": 95016,
-  "github_count": 82375,
+  "total_repos": 94632,
+  "github_count": 81991,
   "non_github_count": 12641,
   "github_before_reclassify": 82695,
-  "github_purged_count": 0,
+  "github_purged_count": 384,
   "carried_over_non_github": 7965,
   "carried_over_purged": 0,
-  "filtered_out_count": 2059,
+  "filtered_out_count": 2443,
   "top_reject_reasons": {
     "non_github_no_phys_evidence": 1593,
     "owner_flood": 349,
+    "homonym:cfd_trading": 56,
+    "homonym:ui_animation": 49,
+    "homonym:crypto_mining": 46,
+    "homonym:js_build_tool": 44,
+    "homonym:sip_capture": 42,
+    "homonym:agile_epics": 30,
+    "homonym:neural_tensor_net": 30,
     "trap:game_physics": 27,
+    "hard_blocked": 21,
     "trap:text-to-speech": 20,
+    "homonym:tracing_optics": 13,
+    "homonym:web_framework": 13,
     "trap:fp_optics": 11,
+    "homonym:desktop_eyecandy": 8,
     "trap:quantum_product": 8,
+    "homonym:quant_finance": 7,
     "trap:plasma_desktop": 7,
+    "homonym:payments": 5,
+    "homonym:anime_avatar": 4,
+    "homonym:chaos_engineering": 4,
+    "homonym:linux_desktop": 3,
     "empty_record": 2,
-    "trap:chatbot": 2,
-    "trap:comfyui": 2,
-    "trap:copilot": 2,
-    "trap:game engine": 2,
-    "trap:game-engine": 2,
-    "trap:kde plasma": 2,
-    "trap:monte carlo tree search": 2,
-    "trap:photogrammetry": 2,
-    "trap:samsung galaxy": 2,
-    "trap:solar inverter": 2,
-    "trap:ui components": 2,
-    "trap:ui kit": 2,
-    "trap:3d-printer": 1,
-    "trap:apache pulsar": 1,
-    "trap:coding agent": 1,
-    "trap:fusion 360": 1,
-    "trap:helm chart": 1
+    "homonym:ad_blocking": 2
   },
-  "top_dropped_github_samples": [],
+  "top_dropped_github_samples": [
+    {
+      "full_name": "Developer-Y/cs-video-courses",
+      "stars": 85223,
+      "reason": "hard_blocked"
+    },
+    {
+      "full_name": "pi-hole/pi-hole",
+      "stars": 62926,
+      "reason": "homonym:ad_blocking"
+    },
+    {
+      "full_name": "hesreallyhim/awesome-claude-code",
+      "stars": 60468,
+      "reason": "hard_blocked"
+    },
+    {
+      "full_name": "google-research/google-research",
+      "stars": 39852,
+      "reason": "hard_blocked"
+    },
+    {
+      "full_name": "TheAlgorithms/C-Plus-Plus",
+      "stars": 34990,
+      "reason": "hard_blocked"
+    },
+    {
+      "full_name": "sharkdp/hyperfine",
+      "stars": 29538,
+      "reason": "homonym:benchmark_cli"
+    },
+    {
+      "full_name": "pmndrs/react-spring",
+      "stars": 29408,
+      "reason": "homonym:ui_animation"
+    },
+    {
+      "full_name": "TheAlgorithms/C",
+      "stars": 22725,
+      "reason": "hard_blocked"
+    },
+    {
+      "full_name": "Popmotion/popmotion",
+      "stars": 20178,
+      "reason": "homonym:ui_animation"
+    },
+    {
+      "full_name": "facebookarchive/pop",
+      "stars": 19494,
+      "reason": "hard_blocked"
+    },
+    {
+      "full_name": "QuipNetwork/quip-solver",
+      "stars": 11588,
+      "reason": "hard_blocked"
+    },
+    {
+      "full_name": "michaelvillar/dynamics.js",
+      "stars": 7531,
+      "reason": "homonym:ui_animation"
+    },
+    {
+      "full_name": "galacean/engine",
+      "stars": 5934,
+      "reason": "homonym:ui_animation"
+    },
+    {
+      "full_name": "facebookarchive/rebound",
+      "stars": 5372,
+      "reason": "hard_blocked"
+    },
+    {
+      "full_name": "timdonnelly/Advance",
+      "stars": 4458,
+      "reason": "homonym:ui_animation"
+    },
+    {
+      "full_name": "amazon-archives/amazon-dsstne",
+      "stars": 4385,
+      "reason": "homonym:neural_tensor_net"
+    },
+    {
+      "full_name": "neutrinojs/neutrino",
+      "stars": 3900,
+      "reason": "homonym:js_build_tool"
+    },
+    {
+      "full_name": "Misakago/langcore-live2d-studio",
+      "stars": 3820,
+      "reason": "hard_blocked"
+    },
+    {
+      "full_name": "nextflow-io/nextflow",
+      "stars": 3556,
+      "reason": "hard_blocked"
+    },
+    {
+      "full_name": "kylecorry31/Trail-Sense",
+      "stars": 3109,
+      "reason": "hard_blocked"
+    },
+    {
+      "full_name": "TokamakUI/Tokamak",
+      "stars": 2828,
+      "reason": "homonym:web_framework"
+    },
+    {
+      "full_name": "terryyin/lizard",
+      "stars": 2636,
+      "reason": "hard_blocked"
+    },
+    {
+      "full_name": "helei112g/payment",
+      "stars": 2350,
+      "reason": "homonym:payments"
+    },
+    {
+      "full_name": "yapstudios/YapAnimator",
+      "stars": 1931,
+      "reason": "homonym:ui_animation"
+    },
+    {
+      "full_name": "s0xDk/ghostty-blackhole",
+      "stars": 1716,
+      "reason": "hard_blocked"
+    },
+    {
+      "full_name": "ICT-FinD-Lab/alphagen",
+      "stars": 1321,
+      "reason": "homonym:quant_finance"
+    },
+    {
+      "full_name": "d-li14/involution",
+      "stars": 1305,
+      "reason": "homonym:vision_operator"
+    },
+    {
+      "full_name": "gigahidjrikaaa/Engineering-Books",
+      "stars": 1294,
+      "reason": "hard_blocked"
+    },
+    {
+      "full_name": "irontec/sngrep",
+      "stars": 1219,
+      "reason": "homonym:sip_capture"
+    },
+    {
+      "full_name": "FRBNY-DSGE/DSGE.jl",
+      "stars": 973,
+      "reason": "homonym:quant_finance"
+    }
+  ],
   "hygiene": {
-    "unspecified_license_count": 46440,
-    "unspecified_license_pct": 48.88,
-    "other_language_count": 14066,
-    "other_language_pct": 14.8,
+    "unspecified_license_count": 46301,
+    "unspecified_license_pct": 48.93,
+    "other_language_count": 14043,
+    "other_language_pct": 14.84,
     "malformed_homepage_count": 0,
     "case_duplicate_licenses": 0,
     "case_duplicate_languages": 0,
-    "unique_full_names": 95016
+    "unique_full_names": 94632
   },
   "platforms": {
-    "github": 82375,
+    "github": 81991,
     "gitlab": 1553,
     "hepforge": 240,
     "ascl": 1254,
@@ -64,22 +215,22 @@
     "academic-web": 58
   },
   "domains": {
-    "hep-particle": 6760,
+    "hep-particle": 6715,
     "nuclear-radiation": 2427,
     "accelerator-beam": 612,
-    "astro-cosmo": 18348,
-    "gravitation-gw": 3911,
-    "condensed-matter": 5012,
-    "quantum-information": 12154,
-    "optics-amo": 6363,
-    "plasma-fusion": 2199,
-    "fluids-cfd": 9916,
-    "continuum-multiphysics": 8639,
+    "astro-cosmo": 18335,
+    "gravitation-gw": 3901,
+    "condensed-matter": 4981,
+    "quantum-information": 12104,
+    "optics-amo": 6348,
+    "plasma-fusion": 2186,
+    "fluids-cfd": 9856,
+    "continuum-multiphysics": 8633,
     "geo-space": 8124,
-    "stat-nonlinear": 10197,
-    "ai4physics": 4949,
-    "instrumentation-data": 3204,
-    "general-education": 14545
+    "stat-nonlinear": 10188,
+    "ai4physics": 4942,
+    "instrumentation-data": 3174,
+    "general-education": 14437
   },
   "thinnest_subcategories": [
     {
@@ -108,7 +259,7 @@
     },
     {
       "id": "awesome-directories",
-      "count": 213
+      "count": 210
     },
     {
       "id": "differentiable-simulation",
@@ -123,5 +274,5 @@
       "count": 289
     }
   ],
-  "repos_json_bytes": 27722189
+  "repos_json_bytes": 27611098
 }

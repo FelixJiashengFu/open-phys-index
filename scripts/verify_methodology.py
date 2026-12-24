@@ -22,6 +22,7 @@ PUBLIC_DATA = ROOT / "public" / "data"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import merge_all_platforms as map_mod  # noqa: E402
+from seed_status import load_seed_aliases, seed_recall  # noqa: E402
 from taxonomy import (  # noqa: E402
     DOMAINS,
     PLATFORMS,
@@ -353,14 +354,16 @@ def main() -> int:
         f"compression={ratio:.2f}x (-{savings_pct:.1f}% vs keyed JSON), repos.json={repos_mb:.2f} MB",
     )
 
-    # 20. 100% seed recall & flagship benchmark verification
-    all_seed_hits = sum(1 for s in seeds if s["repo"].lower() in seen_names)
+    # 20. Seed recall & flagship benchmark verification. Seeds added since the last sync have no row yet
+    recall = seed_recall(seeds, seen_names, meta["generated_at"], load_seed_aliases())
+    if recall.missing:
+        print(f"::warning::{len(recall.missing)} seed(s) not in the catalog after a sync: {', '.join(recall.missing)}")
     bench_missing = [b for b in BENCHMARK_TOOLS if b.lower() not in seen_names]
     check(
         20,
-        f"100% seed recall & {len(BENCHMARK_TOOLS)} flagship benchmarks",
-        all_seed_hits == len(seeds) and len(bench_missing) == 0,
-        f"seeds={all_seed_hits}/{len(seeds)}, benchmarks={len(BENCHMARK_TOOLS)-len(bench_missing)}/{len(BENCHMARK_TOOLS)}, missing={bench_missing}",
+        f"Seed recall & {len(BENCHMARK_TOOLS)} flagship benchmarks",
+        recall.ok and len(bench_missing) == 0,
+        f"seeds={len(recall.found)}/{len(seeds) - len(recall.pending)} ({len(recall.pending)} await the next sync), benchmarks={len(BENCHMARK_TOOLS)-len(bench_missing)}/{len(BENCHMARK_TOOLS)}, missing={bench_missing}",
     )
 
     print(f"\nSUMMARY: {passed}/20 passed, {failed} failed.")
