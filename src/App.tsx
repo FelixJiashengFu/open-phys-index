@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createInputController } from '@ui-sdk/react/input';
 import { DomainAtlas } from './components/DomainAtlas';
 import { FilterSidebar } from './components/FilterSidebar';
 import { Divider, Rails } from './components/Frame';
+import { GuidesView } from './components/GuidesView';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { InsightsView, WeeklyView } from './components/InsightsView';
@@ -40,7 +41,8 @@ function triggerDownload(content: string, filename: string, mime: string) {
 function AppContent() {
   const { dark, toggleTheme } = useTheme();
   const { catalog, changelog, loading, error, reload } = useCatalog();
-  const { filters, activeTab, setActiveTab, updateFilters, resetFilters } = useUrlFilters();
+  const { filters, activeTab, setActiveTab, guide, setGuide, repo: repoParam, setRepo, updateFilters, resetFilters } =
+    useUrlFilters();
   const { announce } = useLiveAnnouncer();
   const [retryingLoad, setRetryingLoad] = useState(false);
 
@@ -76,7 +78,18 @@ function AppContent() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   });
-  const [inspectedRepo, setInspectedRepo] = useState<RepoRecord | null>(null);
+  // The open tool lives in the URL (?repo=owner/name), so the drawer can be linked to
+  const inspectedRepo = (repoParam && catalog?.repoByNameLower.get(repoParam.toLowerCase())) || null;
+  const setInspectedRepo = useCallback((r: RepoRecord | null) => setRepo(r?.fullName ?? ''), [setRepo]);
+  const closeDrawer = useCallback(() => setRepo(''), [setRepo]);
+
+  // A link to a tool the catalog no longer has falls back to a search for its name
+  useEffect(() => {
+    if (!catalog || !repoParam || inspectedRepo) return;
+    setRepo('');
+    setActiveTab('catalog');
+    updateFilters({ q: repoParam.split('/').pop() ?? repoParam });
+  }, [catalog, repoParam, inspectedRepo, setRepo, setActiveTab, updateFilters]);
   const [bilingualDesc, setBilingualDesc] = useState<boolean>(() => {
     try {
       const saved = localStorage.getItem('opi_bilingual');
@@ -346,6 +359,22 @@ function AppContent() {
             </>
           )}
 
+          {activeTab === 'guides' && (
+            <main id="main-content" className="relative flex-1 min-w-0">
+              <GuidesView
+                catalog={catalog}
+                lang={lang}
+                activeGuideId={guide}
+                onSelectGuide={setGuide}
+                onInspect={setInspectedRepo}
+                onFilterDomain={(domain) => {
+                  setActiveTab('catalog');
+                  updateFilters({ domain, sub: '' });
+                }}
+              />
+            </main>
+          )}
+
           {activeTab === 'weekly' && (
             <main id="main-content" className="relative flex-1 min-w-0">
               <WeeklyView
@@ -391,8 +420,14 @@ function AppContent() {
             repo={inspectedRepo}
             catalog={catalog}
             lang={lang}
-            onClose={() => setInspectedRepo(null)}
+            onClose={closeDrawer}
             onInspect={setInspectedRepo}
+            onOpenGuide={(id) => {
+              closeDrawer();
+              setGuide(id);
+              setActiveTab('guides');
+              window.scrollTo({ top: 0 });
+            }}
             onSelectDomain={(domId) => {
               setActiveTab('catalog');
               updateFilters({ domain: domId, sub: '' });
