@@ -4077,5 +4077,3379 @@
       "general-computational"
     ],
     "note": "Lectures on scientific computing with Python for physicists"
+  },
+  {
+    "repo": "lammps/lammps",
+    "domains": [
+      "stat-nonlinear",
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "stat-mech-mc",
+      "soft-active-bio",
+      "band-structure-solids"
+    ],
+    "note": "LAMMPS classical molecular dynamics for soft matter, solids and mesoscale particle models"
+  },
+  {
+    "repo": "OpenFAST/openfast",
+    "domains": [
+      "fluids-cfd",
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "aero-gas-dynamics",
+      "multibody-classical",
+      "solid-structural"
+    ],
+    "note": "OpenFAST aero-hydro-servo-elastic wind turbine and FAST.Farm wind farm simulation"
+  },
+  {
+    "repo": "usnistgov/fipy",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "fem-pde-frameworks",
+      "meshing-numerics"
+    ],
+    "note": "FiPy finite-volume PDE solver in Python from NIST, used for phase-field and transport problems"
+  },
+  {
+    "repo": "CERN/TIGRE",
+    "domains": [
+      "instrumentation-data",
+      "nuclear-radiation"
+    ],
+    "subcategories": [
+      "scattering-imaging",
+      "radiation-medical"
+    ],
+    "note": "TIGRE GPU-accelerated iterative tomographic reconstruction toolbox for X-ray CT"
+  },
+  {
+    "repo": "ESMValGroup/ESMValTool",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "ESMValTool community diagnostics and performance metrics for Earth system model evaluation"
+  },
+  {
+    "repo": "ESMValGroup/ESMValCore",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "ESMValCore preprocessing engine for CMIP Earth system model data behind ESMValTool"
+  },
+  {
+    "repo": "JuliaMolSim/DFTK.jl",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "band-structure-solids"
+    ],
+    "note": "DFTK.jl plane-wave density-functional theory toolkit in Julia"
+  },
+  {
+    "repo": "Ferrite-FEM/Ferrite.jl",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "fem-pde-frameworks",
+      "solid-structural"
+    ],
+    "note": "Ferrite.jl finite element toolbox for Julia"
+  },
+  {
+    "repo": "cms-analysis/HiggsAnalysis-CombinedLimit",
+    "domains": [
+      "hep-particle",
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "hep-analysis",
+      "fitting-uncertainty"
+    ],
+    "note": "CMS Combine statistical toolkit for limits, significances and likelihood fits"
+  },
+  {
+    "repo": "cms-analysis/CombineHarvester",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "hep-analysis"
+    ],
+    "note": "CombineHarvester tools for building and editing CMS Combine datacards and workspaces"
+  },
+  {
+    "repo": "sandialabs/Albany",
+    "domains": [
+      "continuum-multiphysics",
+      "geo-space"
+    ],
+    "subcategories": [
+      "fem-pde-frameworks",
+      "solid-structural",
+      "atmos-ocean-climate"
+    ],
+    "note": "Albany multiphysics finite element code from Sandia, including ice-sheet and solid mechanics models"
+  },
+  {
+    "repo": "MPAS-Dev/MPAS-Model",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "MPAS atmosphere, ocean and sea-ice models on unstructured Voronoi meshes"
+  },
+  {
+    "repo": "ufs-community/ufs-weather-model",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "Unified Forecast System coupled numerical weather prediction model"
+  },
+  {
+    "repo": "CliMT/climt",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "climt Python toolkit for building climate and atmospheric models"
+  },
+  {
+    "repo": "scikit-beam/scikit-beam",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "scikit-beam data analysis for X-ray, neutron and electron scattering experiments"
+  },
+  {
+    "repo": "kynema/kynema-sgf",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "cfd-solvers"
+    ],
+    "note": "Kynema-SGF AMReX structured-grid flow solver for wind-energy LES (formerly AMR-Wind)"
+  },
+  {
+    "repo": "kynema/kynema-fmb",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "multibody-classical",
+      "solid-structural"
+    ],
+    "note": "Kynema-FMB flexible multibody structural dynamics for wind turbines"
+  },
+  {
+    "repo": "openPMD/openPMD-api",
+    "domains": [
+      "plasma-fusion",
+      "accelerator-beam"
+    ],
+    "subcategories": [
+      "pic-kinetic",
+      "laser-plasma-accel"
+    ],
+    "note": "openPMD-api C++ and Python I/O for the openPMD particle-mesh data standard"
+  },
+  {
+    "repo": "ChristopherMayes/openPMD-beamphysics",
+    "domains": [
+      "accelerator-beam"
+    ],
+    "subcategories": [
+      "beam-dynamics"
+    ],
+    "note": "openPMD-beamphysics tools for particle phase-space and field data in beam physics"
+  },
+  {
+    "repo": "pangeo-data/xESMF",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "xESMF regridding for geospatial and climate model data on xarray"
+  },
+  {
+    "repo": "hyperspy/hyperspy",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "HyperSpy multidimensional data analysis for electron microscopy and spectroscopy"
+  },
+  {
+    "repo": "py4dstem/py4DSTEM",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "py4DSTEM analysis of four-dimensional scanning transmission electron microscopy data"
+  },
+  {
+    "repo": "LiberTEM/LiberTEM",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "LiberTEM scalable processing of pixelated STEM and electron microscopy data"
+  },
+  {
+    "repo": "dials/dials",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "DIALS diffraction integration for X-ray and electron crystallography at light sources"
+  },
+  {
+    "repo": "tschoonj/xraylib",
+    "domains": [
+      "nuclear-radiation",
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "nuclear-data",
+      "scattering-imaging"
+    ],
+    "note": "xraylib X-ray matter interaction cross sections and fundamental parameters"
+  },
+  {
+    "repo": "cfs-energy/cfspopcon",
+    "domains": [
+      "plasma-fusion"
+    ],
+    "subcategories": [
+      "gyrokinetic-transport",
+      "mhd-equilibrium"
+    ],
+    "note": "cfspopcon plasma operating contours for tokamak scoping studies"
+  },
+  {
+    "repo": "pycroscopy/pycroscopy",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "pycroscopy analysis of nanoscale imaging data from scanning probe and electron microscopy"
+  },
+  {
+    "repo": "diffpy/diffpy.pdffit2",
+    "domains": [
+      "instrumentation-data",
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "scattering-imaging",
+      "band-structure-solids"
+    ],
+    "note": "PDFfit2 real-space structure refinement against atomic pair distribution functions"
+  },
+  {
+    "repo": "underworldcode/underworld3",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "seismology-geodynamics"
+    ],
+    "note": "Underworld3 finite element geodynamics modelling of mantle and lithosphere"
+  },
+  {
+    "repo": "xsuite/xwakes",
+    "domains": [
+      "accelerator-beam"
+    ],
+    "subcategories": [
+      "collective-effects"
+    ],
+    "note": "Wakefields and impedances for Xsuite beam tracking",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "PyCOMPLETE/PyECLOUD",
+    "domains": [
+      "accelerator-beam"
+    ],
+    "subcategories": [
+      "collective-effects"
+    ],
+    "note": "2D macroparticle simulation of electron-cloud build-up in accelerator chambers",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "xopt-org/Xopt",
+    "domains": [
+      "accelerator-beam"
+    ],
+    "subcategories": [
+      "beam-dynamics",
+      "light-sources-fel"
+    ],
+    "note": "Multi-objective and Bayesian optimization for accelerator simulations and control rooms",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "LASY-org/lasy",
+    "domains": [
+      "accelerator-beam",
+      "optics-amo"
+    ],
+    "subcategories": [
+      "laser-plasma-accel",
+      "lasers-nonlinear-ultrafast"
+    ],
+    "note": "Laser pulse initialization for laser-plasma simulation codes",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "optimas-org/optimas",
+    "domains": [
+      "accelerator-beam"
+    ],
+    "subcategories": [
+      "laser-plasma-accel"
+    ],
+    "note": "Scalable parallel optimization, built for plasma-accelerator simulations",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "lume-science/lume-impact",
+    "domains": [
+      "accelerator-beam"
+    ],
+    "subcategories": [
+      "beam-dynamics",
+      "collective-effects"
+    ],
+    "note": "Python tools for running and analysing Impact-T and Impact-Z",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "ColwynGulliford/distgen",
+    "domains": [
+      "accelerator-beam"
+    ],
+    "subcategories": [
+      "beam-dynamics"
+    ],
+    "note": "Particle distribution generator for photoinjectors",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "oasys-kit/OASYS1",
+    "domains": [
+      "accelerator-beam",
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "light-sources-fel",
+      "scattering-imaging"
+    ],
+    "note": "Graphical environment for synchrotron optics simulation with SHADOW, SRW and WOFRY",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "OPALX-project/OPALX",
+    "domains": [
+      "accelerator-beam"
+    ],
+    "subcategories": [
+      "collective-effects",
+      "beam-dynamics"
+    ],
+    "note": "Exascale successor of the OPAL particle accelerator code",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "blond-admin/BLonD",
+    "domains": [
+      "accelerator-beam"
+    ],
+    "subcategories": [
+      "beam-dynamics",
+      "collective-effects"
+    ],
+    "note": "Longitudinal beam dynamics in synchrotrons with RF, impedance and feedback",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "ImpedanCEI/IDDEFIX",
+    "domains": [
+      "accelerator-beam"
+    ],
+    "subcategories": [
+      "collective-effects"
+    ],
+    "note": "Extrapolates partially decayed wakefields and fits resonators",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "zpic-plasma/zpic",
+    "domains": [
+      "plasma-fusion",
+      "accelerator-beam",
+      "general-education"
+    ],
+    "subcategories": [
+      "pic-kinetic",
+      "laser-plasma-accel",
+      "edu-simulations"
+    ],
+    "note": "Educational particle-in-cell codes with Jupyter notebooks",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "ammarhakim/gkylzero",
+    "domains": [
+      "plasma-fusion"
+    ],
+    "subcategories": [
+      "gyrokinetic-transport",
+      "pic-kinetic"
+    ],
+    "note": "Core C/GPU solvers of Gkeyll for Vlasov, gyrokinetic and fluid plasma models",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "euratom-software/calcam",
+    "domains": [
+      "plasma-fusion"
+    ],
+    "subcategories": [
+      "plasma-diagnostics"
+    ],
+    "note": "Spatial calibration of camera diagnostics on fusion devices",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "pyccel/psydac",
+    "domains": [
+      "continuum-multiphysics",
+      "plasma-fusion"
+    ],
+    "subcategories": [
+      "fem-pde-frameworks",
+      "mhd-equilibrium"
+    ],
+    "note": "Isogeometric analysis and structure-preserving finite elements in Python",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "ornl-fusion/xolotl",
+    "domains": [
+      "plasma-fusion",
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "plasma-diagnostics",
+      "solid-structural"
+    ],
+    "note": "Cluster dynamics of plasma-surface interactions in fusion materials",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "lcpp-org/RustBCA",
+    "domains": [
+      "plasma-fusion",
+      "nuclear-radiation"
+    ],
+    "subcategories": [
+      "plasma-diagnostics",
+      "radiation-medical"
+    ],
+    "note": "Binary collision approximation code for ion-material interactions",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "festim-dev/FESTIM",
+    "domains": [
+      "plasma-fusion",
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "plasma-diagnostics",
+      "fem-pde-frameworks"
+    ],
+    "note": "Finite-element simulation of tritium and hydrogen transport in materials",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "gromacs/gromacs",
+    "domains": [
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "stat-mech-mc",
+      "soft-active-bio"
+    ],
+    "note": "High-performance molecular dynamics, best known for biomolecules",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "openmm/openmm",
+    "domains": [
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "stat-mech-mc",
+      "soft-active-bio"
+    ],
+    "note": "GPU-accelerated molecular dynamics toolkit with a Python API",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "plumed/plumed2",
+    "domains": [
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "stat-mech-mc",
+      "soft-active-bio"
+    ],
+    "note": "Enhanced sampling and free-energy plugin for molecular dynamics codes",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "votca/votca",
+    "domains": [
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "soft-active-bio",
+      "stat-mech-mc"
+    ],
+    "note": "Systematic coarse-graining and charge transport in soft matter",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "MDAnalysis/mdanalysis",
+    "domains": [
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "stat-mech-mc",
+      "soft-active-bio"
+    ],
+    "note": "Python library to analyse molecular dynamics trajectories",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "mdtraj/mdtraj",
+    "domains": [
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "stat-mech-mc",
+      "soft-active-bio"
+    ],
+    "note": "Fast reading, writing and analysis of molecular dynamics trajectories",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "CompuCell3D/CompuCell3D",
+    "domains": [
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "soft-active-bio"
+    ],
+    "note": "Cellular Potts simulations of tissues and multicellular systems",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "soft-matter/trackpy",
+    "domains": [
+      "stat-nonlinear",
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "soft-active-bio",
+      "scattering-imaging"
+    ],
+    "note": "Particle tracking in 2D and 3D for colloids and microscopy",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "soft-matter/pims",
+    "domains": [
+      "stat-nonlinear",
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "soft-active-bio",
+      "scattering-imaging"
+    ],
+    "note": "Lazy loading of image sequences and microscopy formats",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "davidgrier/pylorenzmie",
+    "domains": [
+      "optics-amo",
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "optical-design",
+      "soft-active-bio"
+    ],
+    "note": "Lorenz-Mie analysis of holographic microscopy images of colloids",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "manoharan-lab/holopy",
+    "domains": [
+      "optics-amo",
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "optical-design",
+      "soft-active-bio"
+    ],
+    "note": "Holographic microscopy and light scattering analysis in Python",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "lumicks/pylake",
+    "domains": [
+      "stat-nonlinear",
+      "optics-amo"
+    ],
+    "subcategories": [
+      "soft-active-bio",
+      "cold-atoms-quantum-optics"
+    ],
+    "note": "Analysis of single-molecule optical tweezers and force spectroscopy data",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "gimli-org/gimli",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "geophysical-inversion"
+    ],
+    "note": "Multi-method geophysical modelling and inversion (pyGIMLi)",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "Loop3D/LoopStructural",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "geophysical-inversion"
+    ],
+    "note": "Implicit 3D geological modelling",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "JuliaGeodynamics/LaMEM.jl",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "seismology-geodynamics"
+    ],
+    "note": "Julia interface to the LaMEM 3D lithosphere and mantle code",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "geospace-code/georinex",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "space-magnetosphere"
+    ],
+    "note": "Reads RINEX and SP3 GNSS files into xarray",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "SuperDARN/pydarn",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "space-magnetosphere"
+    ],
+    "note": "Visualization of SuperDARN radar data",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "SuperDARN/rst",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "space-magnetosphere"
+    ],
+    "note": "Radar Software Toolkit that processes raw SuperDARN data",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "gemini3d/pygemini",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "space-magnetosphere"
+    ],
+    "note": "Python front end of the GEMINI3D ionosphere model",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "aburrell/aacgmv2",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "space-magnetosphere"
+    ],
+    "note": "Altitude-adjusted corrected geomagnetic coordinates in Python",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "predsci/POT3D",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "solar-heliophysics"
+    ],
+    "note": "Potential field solver for the solar corona on CPU and GPU clusters",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "predsci/psipy",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "solar-heliophysics"
+    ],
+    "note": "Reads and plots PSI solar corona and heliosphere model output",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "SWMFsoftware/BATSRUS",
+    "domains": [
+      "geo-space",
+      "plasma-fusion"
+    ],
+    "subcategories": [
+      "space-magnetosphere",
+      "mhd-equilibrium"
+    ],
+    "note": "Block-adaptive MHD code behind the Space Weather Modeling Framework",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "NCAR/ccpp-physics",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "Community physics parameterizations for weather and climate models",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "NOAA-GFDL/FMS",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "Flexible Modeling System infrastructure of the GFDL climate models",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "ai2cm/fv3net",
+    "domains": [
+      "geo-space",
+      "ai4physics"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate",
+      "differentiable-simulation"
+    ],
+    "note": "Machine-learned corrections for the FV3GFS atmosphere model",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "neuralgcm/dinosaur",
+    "domains": [
+      "geo-space",
+      "ai4physics"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate",
+      "differentiable-simulation"
+    ],
+    "note": "Differentiable spectral dynamical core for global atmospheric modelling in JAX",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "ecmwf-ifs/ecrad",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "Radiation scheme of the ECMWF weather model",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "earth-system-radiation/rte-rrtmgp",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "Radiative transfer and gas optics for atmospheric models",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "CICE-Consortium/CICE",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "Sea-ice model used in coupled climate models",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "CICE-Consortium/Icepack",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "Column physics package of the CICE sea-ice model",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "nextsimdg/nextsimdg",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "Next-generation sea-ice model with discontinuous Galerkin dynamics",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "ISSMteam/ISSM",
+    "domains": [
+      "geo-space",
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate",
+      "fem-pde-frameworks"
+    ],
+    "note": "Ice-sheet and Sea-level System Model",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "parflow/parflow",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "geophysical-inversion",
+      "atmos-ocean-climate"
+    ],
+    "note": "Parallel integrated model of groundwater and surface water",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "MODFLOW-ORG/modflow6",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "geophysical-inversion"
+    ],
+    "note": "USGS modular groundwater flow and transport model",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "modflowpy/flopy",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "geophysical-inversion"
+    ],
+    "note": "Python package to build, run and post-process MODFLOW models",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "GeoStat-Framework/GSTools",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "geophysical-inversion"
+    ],
+    "note": "Random fields, variograms and kriging",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "landlab/landlab",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "seismology-geodynamics",
+      "atmos-ocean-climate"
+    ],
+    "note": "Component-based numerical models of landscape evolution",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "ARM-DOE/pyart",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "Python ARM Radar Toolkit for weather radar data",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "wradlib/wradlib",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "Weather radar data processing, from raw sweeps to rainfall",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "pySTEPS/pysteps",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "Probabilistic short-term precipitation nowcasting",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "PyPSA/atlite",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "Converts weather data into wind, solar and hydro power time series",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "UXARRAY/uxarray",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "Xarray extension for unstructured climate and weather grids",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "NVIDIA/earth2studio",
+    "domains": [
+      "geo-space",
+      "ai4physics"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate",
+      "physics-datasets-fm"
+    ],
+    "note": "Toolkit to run and compare AI weather and climate models",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "ecmwf/anemoi-core",
+    "domains": [
+      "geo-space",
+      "ai4physics"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate",
+      "physics-datasets-fm"
+    ],
+    "note": "Framework to train data-driven weather models",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "198808xc/Pangu-Weather",
+    "domains": [
+      "geo-space",
+      "ai4physics"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate",
+      "physics-datasets-fm"
+    ],
+    "note": "3D transformer models for fast global weather forecasting",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "microsoft/aurora",
+    "domains": [
+      "geo-space",
+      "ai4physics"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate",
+      "physics-datasets-fm"
+    ],
+    "note": "Foundation model of the atmosphere for weather, air quality and waves",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "NOAA-EMC/WW3",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "WAVEWATCH III spectral ocean wave model",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "esmf-org/esmf",
+    "domains": [
+      "geo-space",
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate",
+      "meshing-numerics"
+    ],
+    "note": "Coupling and regridding framework for Earth system models",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "pydata/xarray",
+    "domains": [
+      "geo-space",
+      "general-education"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate",
+      "general-computational"
+    ],
+    "note": "Labelled multi-dimensional arrays, the standard container for climate data",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "SciTools/cartopy",
+    "domains": [
+      "geo-space",
+      "general-education"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate",
+      "physics-viz"
+    ],
+    "note": "Map projections and geospatial plotting with matplotlib",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "ecmwf/earthkit-data",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "Format-agnostic access to GRIB, NetCDF and other weather data",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "NCAR/wrf-python",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "Diagnostics and interpolation for WRF model output",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "NCAR/geocat-comp",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "Climate analysis routines that replace NCL in Python",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "Parcels-code/Parcels",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "Lagrangian particle tracking in ocean circulation model output",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "OpenDrift/opendrift",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "Trajectories of oil, objects and larvae drifting in the ocean and atmosphere",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "TEOS-10/GSW-Python",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "TEOS-10 thermodynamic equation of seawater",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "microhh/microhh",
+    "domains": [
+      "fluids-cfd",
+      "geo-space"
+    ],
+    "subcategories": [
+      "spectral-turbulence",
+      "atmos-ocean-climate"
+    ],
+    "note": "DNS and large-eddy simulation of atmospheric turbulence on CPU and GPU",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "dalesteam/dales",
+    "domains": [
+      "fluids-cfd",
+      "geo-space"
+    ],
+    "subcategories": [
+      "spectral-turbulence",
+      "atmos-ocean-climate"
+    ],
+    "note": "Dutch Atmospheric Large-Eddy Simulation",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "erf-model/ERF",
+    "domains": [
+      "geo-space",
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate",
+      "cfd-solvers"
+    ],
+    "note": "GPU-ready regional atmospheric model on AMReX",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "pvlib/pvlib-python",
+    "domains": [
+      "geo-space"
+    ],
+    "subcategories": [
+      "atmos-ocean-climate"
+    ],
+    "note": "Solar position, irradiance and photovoltaic performance modelling",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "NatLabRockies/floris",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "aero-gas-dynamics"
+    ],
+    "note": "Engineering wake models for wind-farm optimization",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "NatLabRockies/ROSCO",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "aero-gas-dynamics"
+    ],
+    "note": "Open reference controller for wind turbines",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "ComPWA/ampform",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "amplitudes-loops",
+      "hep-analysis"
+    ],
+    "note": "Symbolic amplitude models for partial wave analysis",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "ComPWA/tensorwaves",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "hep-analysis",
+      "amplitudes-loops"
+    ],
+    "note": "Fast fits of amplitude models on JAX, NumPy and TensorFlow",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "eic/epic",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "detector-simulation"
+    ],
+    "note": "DD4hep geometry of the ePIC detector at the Electron-Ion Collider",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "eic/EICrecon",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "detector-simulation"
+    ],
+    "note": "Reconstruction software of the ePIC detector",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "JeffersonLab/gluex_root_analysis",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "hep-analysis"
+    ],
+    "note": "ROOT analysis framework of the GlueX experiment",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "FairRootGroup/FairMQ",
+    "domains": [
+      "hep-particle",
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "detector-simulation",
+      "detector-daq"
+    ],
+    "note": "Message-passing library for distributed detector data processing",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "sPHENIX-Collaboration/coresoftware",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "detector-simulation"
+    ],
+    "note": "Simulation and reconstruction software of the sPHENIX experiment",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "iLCSoft/Marlin",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "detector-simulation"
+    ],
+    "note": "Modular event processing framework for linear collider studies",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "apt-sim/AdePT",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "detector-simulation"
+    ],
+    "note": "GPU transport of electromagnetic showers for Geant4",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "madgraph5/madgraph4gpu",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "event-generators"
+    ],
+    "note": "MadGraph matrix elements on GPUs and vector CPUs",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "GambitBSM/gambit_2.6",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "pheno-bsm"
+    ],
+    "note": "Global fits of beyond-Standard-Model theories",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "scarrazza/apfel",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "pheno-bsm"
+    ],
+    "note": "PDF evolution with QCD and QED corrections",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "vbertone/apfelxx",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "pheno-bsm"
+    ],
+    "note": "C++ library for PDF evolution and structure functions",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "LArSoft/larsoft",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "neutrino-astroparticle",
+      "detector-simulation"
+    ],
+    "note": "Shared simulation and reconstruction for liquid-argon neutrino detectors",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "WireCell/wire-cell-toolkit",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "neutrino-astroparticle",
+      "detector-simulation"
+    ],
+    "note": "Simulation, signal processing and imaging for liquid-argon TPCs",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "NuWro/nuwro",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "neutrino-astroparticle"
+    ],
+    "note": "Monte Carlo generator of neutrino interactions",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "nuhepmc/Spec",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "neutrino-astroparticle",
+      "event-generators"
+    ],
+    "note": "HepMC3 conventions for neutrino event generators",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "mceq-project/MCEq",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "neutrino-astroparticle"
+    ],
+    "note": "Numerical cascade equations for atmospheric muon and neutrino fluxes",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "XENONnT/straxen",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "neutrino-astroparticle"
+    ],
+    "note": "Streaming analysis of XENONnT dark matter detector data",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "XENONnT/WFSim",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "neutrino-astroparticle"
+    ],
+    "note": "Waveform simulator for liquid-xenon time projection chambers",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "legend-exp/legend-pygeom-hpges",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "neutrino-astroparticle",
+      "detector-simulation"
+    ],
+    "note": "Geometries of germanium detectors for Geant4",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "legend-exp/dspeed",
+    "domains": [
+      "instrumentation-data",
+      "hep-particle"
+    ],
+    "subcategories": [
+      "detector-daq",
+      "neutrino-astroparticle"
+    ],
+    "note": "Fast digital signal processing for particle detectors",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "JuliaPhysics/SolidStateDetectors.jl",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "detector-simulation",
+      "neutrino-astroparticle"
+    ],
+    "note": "Electric fields and charge drift in semiconductor detectors",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "allpix-squared/allpix-squared",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "detector-simulation"
+    ],
+    "note": "Monte Carlo simulation of silicon pixel detectors",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "etmc/tmLQCD",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "lattice-qcd"
+    ],
+    "note": "Hybrid Monte Carlo and solvers for twisted-mass Wilson fermions",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "gplepage/gvar",
+    "domains": [
+      "instrumentation-data",
+      "hep-particle"
+    ],
+    "subcategories": [
+      "fitting-uncertainty",
+      "lattice-qcd"
+    ],
+    "note": "Gaussian random variables with correlated error propagation",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "gplepage/lsqfit",
+    "domains": [
+      "instrumentation-data",
+      "hep-particle"
+    ],
+    "subcategories": [
+      "fitting-uncertainty",
+      "lattice-qcd"
+    ],
+    "note": "Bayesian nonlinear least-squares fits of correlated data",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "gplepage/vegas",
+    "domains": [
+      "hep-particle",
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "amplitudes-loops",
+      "stat-mech-mc"
+    ],
+    "note": "Adaptive multidimensional Monte Carlo integration",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "alphal00p/gammaloop",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "amplitudes-loops"
+    ],
+    "note": "Local-unitarity computation of differential collider cross sections",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "ragnarstroberg/imsrg",
+    "domains": [
+      "nuclear-radiation"
+    ],
+    "subcategories": [
+      "nuclear-structure"
+    ],
+    "note": "In-medium similarity renormalization group for ab initio nuclear structure",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "arjankoning1/tasman",
+    "domains": [
+      "nuclear-radiation"
+    ],
+    "subcategories": [
+      "nuclear-data"
+    ],
+    "note": "Uncertainty quantification and covariances for TALYS",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "svalinn/DAGMC",
+    "domains": [
+      "nuclear-radiation"
+    ],
+    "subcategories": [
+      "reactor-neutronics",
+      "radiation-medical"
+    ],
+    "note": "Monte Carlo transport directly on CAD geometry",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "sandialabs/InterSpec",
+    "domains": [
+      "nuclear-radiation"
+    ],
+    "subcategories": [
+      "nuclear-data",
+      "radiation-medical"
+    ],
+    "note": "Analysis of gamma-ray spectra, isotopics and shielding",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "SlicerRt/SlicerRT",
+    "domains": [
+      "nuclear-radiation"
+    ],
+    "subcategories": [
+      "radiation-medical"
+    ],
+    "note": "Radiation therapy research extension for 3D Slicer",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "jpata/particleflow",
+    "domains": [
+      "ai4physics",
+      "hep-particle"
+    ],
+    "subcategories": [
+      "ml-hep-astro",
+      "detector-simulation"
+    ],
+    "note": "Machine-learned particle-flow reconstruction",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "jet-net/JetNet",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "ml-hep-astro"
+    ],
+    "note": "Datasets, metrics and tools for ML on jets",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "ViniciusMikuni/OmniLearn",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "ml-hep-astro",
+      "physics-datasets-fm"
+    ],
+    "note": "Foundation model for jet physics",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "CaloChallenge/homepage",
+    "domains": [
+      "ai4physics",
+      "hep-particle"
+    ],
+    "subcategories": [
+      "ml-hep-astro",
+      "detector-simulation"
+    ],
+    "note": "Fast calorimeter simulation challenge: datasets and evaluation",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "dask-contrib/dask-awkward",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "hep-analysis"
+    ],
+    "note": "Awkward arrays on Dask for columnar analysis at scale",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "rucio/rucio",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "hep-analysis"
+    ],
+    "note": "Scientific data management for exabyte-scale experiments",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "DIRACGrid/DIRAC",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "hep-analysis"
+    ],
+    "note": "Distributed computing middleware for large experiments",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "xrootd/xrootd",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "hep-analysis"
+    ],
+    "note": "High-throughput access to large scientific data repositories",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "cvmfs/cvmfs",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "hep-analysis"
+    ],
+    "note": "Read-only network file system that delivers experiment software",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "dCache/dcache",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "hep-analysis"
+    ],
+    "note": "Distributed storage system for scientific data",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "reanahub/reana",
+    "domains": [
+      "hep-particle"
+    ],
+    "subcategories": [
+      "hep-analysis"
+    ],
+    "note": "Reproducible research data analysis platform",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "osyris-project/osyris",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "astro-simulation"
+    ],
+    "note": "Reads and plots RAMSES simulations in Python",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "brinckmann/montepython_public",
+    "domains": [
+      "astro-cosmo",
+      "ai4physics"
+    ],
+    "subcategories": [
+      "cosmology",
+      "sbi-bayesian"
+    ],
+    "note": "Monte Carlo sampler for cosmological parameter inference with CLASS",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "simonsobs/sotodlib",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "cosmology"
+    ],
+    "note": "Data analysis library of the Simons Observatory",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "simonsobs/so3g",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "cosmology"
+    ],
+    "note": "Fast pointing and map-making routines for CMB data",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "herculens/herculens",
+    "domains": [
+      "astro-cosmo",
+      "ai4physics"
+    ],
+    "subcategories": [
+      "cosmology",
+      "differentiable-simulation"
+    ],
+    "note": "Differentiable modelling of strong gravitational lenses in JAX",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "jspilker/visilens",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "cosmology",
+      "radio-highenergy-instr"
+    ],
+    "note": "Lens modelling of radio interferometer visibilities",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "franciscovillaescusa/CAMELS",
+    "domains": [
+      "astro-cosmo",
+      "ai4physics"
+    ],
+    "subcategories": [
+      "cosmology",
+      "ml-hep-astro"
+    ],
+    "note": "Simulation suites for machine learning in cosmology and astrophysics",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "HERA-Team/hera_sim",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "radio-highenergy-instr"
+    ],
+    "note": "Simulator of 21 cm interferometer visibilities and systematics",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "pyspeckit/pyspeckit",
+    "domains": [
+      "astro-cosmo",
+      "optics-amo"
+    ],
+    "subcategories": [
+      "astro-core",
+      "atomic-spectra"
+    ],
+    "note": "Spectroscopic toolkit for fitting astronomical lines",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "radio-astro-tools/radio_beam",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "radio-highenergy-instr"
+    ],
+    "note": "Operations on radio telescope beams with astropy",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "esa/pygmo2",
+    "domains": [
+      "astro-cosmo",
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "stars-planets-celestial",
+      "stat-mech-mc"
+    ],
+    "note": "Massively parallel optimization, built for trajectory design",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "brandon-rhodes/python-sgp4",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "stars-planets-celestial"
+    ],
+    "note": "SGP4 satellite orbit propagation in Python",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "JuliaSpace/SatelliteToolbox.jl",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "stars-planets-celestial"
+    ],
+    "note": "Orbit propagation, reference frames and geomagnetic models in Julia",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "nyx-space/anise",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "stars-planets-celestial"
+    ],
+    "note": "Modern SPICE replacement in Rust and Python",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "dirac-institute/kbmod",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "stars-planets-celestial",
+      "astro-core"
+    ],
+    "note": "GPU search for faint moving objects in survey images",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "pmelchior/scarlet",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "astro-core"
+    ],
+    "note": "Multi-band source deblending by constrained matrix factorization",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "astromatic/sextractor",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "astro-core"
+    ],
+    "note": "Extracts source catalogues from astronomical images",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "astromatic/psfex",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "astro-core"
+    ],
+    "note": "Builds point-spread-function models from images",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "astromatic/scamp",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "astro-core"
+    ],
+    "note": "Astrometric and photometric calibration of imaging surveys",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "sep-developers/sep",
+    "domains": [
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "astro-core"
+    ],
+    "note": "Source Extractor core algorithms as a Python and C library",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "gammasim/simtools",
+    "domains": [
+      "astro-cosmo",
+      "hep-particle"
+    ],
+    "subcategories": [
+      "radio-highenergy-instr",
+      "neutrino-astroparticle"
+    ],
+    "note": "Simulation pipeline of the Cherenkov Telescope Array Observatory",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "mikekatz04/BBHx",
+    "domains": [
+      "gravitation-gw"
+    ],
+    "subcategories": [
+      "waveforms-pn",
+      "gw-data-analysis"
+    ],
+    "note": "GPU waveforms and likelihoods for massive black hole binaries in LISA",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "mikekatz04/Eryn",
+    "domains": [
+      "gravitation-gw",
+      "ai4physics"
+    ],
+    "subcategories": [
+      "gw-data-analysis",
+      "sbi-bayesian"
+    ],
+    "note": "Ensemble sampler with reversible jump for LISA analysis",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "tlittenberg/ldasoft",
+    "domains": [
+      "gravitation-gw"
+    ],
+    "subcategories": [
+      "gw-data-analysis"
+    ],
+    "note": "LISA data analysis software for global fits of galactic binaries",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "GW-JAX-Team/ripple",
+    "domains": [
+      "gravitation-gw",
+      "ai4physics"
+    ],
+    "subcategories": [
+      "waveforms-pn",
+      "differentiable-simulation"
+    ],
+    "note": "Differentiable gravitational waveforms in JAX",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "GW-JAX-Team/flowMC",
+    "domains": [
+      "gravitation-gw",
+      "ai4physics"
+    ],
+    "subcategories": [
+      "gw-data-analysis",
+      "sbi-bayesian"
+    ],
+    "note": "Normalizing-flow enhanced sampler in JAX",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "Jutho/KrylovKit.jl",
+    "domains": [
+      "condensed-matter",
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "tensor-networks",
+      "meshing-numerics"
+    ],
+    "note": "Krylov methods for linear problems, eigenvalues and matrix functions",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "SpM-lab/sparse-ir",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "qmc-manybody"
+    ],
+    "note": "Sparse sampling and compression of many-body Green's functions",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "ALPSim/ALPS",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "qmc-manybody",
+      "tensor-networks"
+    ],
+    "note": "Algorithms and libraries for strongly correlated lattice models",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "SSCHAcode/python-sscha",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "band-structure-solids"
+    ],
+    "note": "Anharmonic phonons with the stochastic self-consistent harmonic approximation",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "alamode-code/alamode",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "band-structure-solids"
+    ],
+    "note": "Anharmonic lattice dynamics and thermal conductivity",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "deepmodeling/abacus-develop",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "band-structure-solids"
+    ],
+    "note": "Plane-wave and numerical-atomic-orbital density functional theory",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "SPARC-X/SPARC",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "band-structure-solids"
+    ],
+    "note": "Real-space density functional theory for large systems",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "aiidateam/aiida-core",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "band-structure-solids"
+    ],
+    "note": "Workflow manager with provenance for materials simulations",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "aiidateam/aiida-quantumespresso",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "band-structure-solids"
+    ],
+    "note": "AiiDA plugin for Quantum ESPRESSO workflows",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "materialsproject/pymatgen",
+    "domains": [
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "band-structure-solids"
+    ],
+    "note": "Materials analysis library behind the Materials Project",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "sail-sg/jax_xc",
+    "domains": [
+      "condensed-matter",
+      "ai4physics"
+    ],
+    "subcategories": [
+      "band-structure-solids",
+      "differentiable-simulation"
+    ],
+    "note": "Exchange-correlation functionals of libxc in JAX",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "Qiskit/qiskit-addon-sqd",
+    "domains": [
+      "quantum-information",
+      "condensed-matter"
+    ],
+    "subcategories": [
+      "qc-frameworks",
+      "qmc-manybody"
+    ],
+    "note": "Sample-based quantum diagonalization for chemistry and lattice models",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "qiskit-community/qiskit-machine-learning",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "qc-frameworks"
+    ],
+    "note": "Quantum kernels and neural networks on Qiskit",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "NVIDIA/cudaqx",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "qec-control",
+      "qc-frameworks"
+    ],
+    "note": "CUDA-Q library for quantum error correction decoders and experiments",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "quantumgizmos/ldpc",
+    "domains": [
+      "quantum-information"
+    ],
+    "subcategories": [
+      "qec-control"
+    ],
+    "note": "Belief propagation and ordered statistics decoders for quantum LDPC codes",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "toolsforexperiments/instrumentserver",
+    "domains": [
+      "instrumentation-data",
+      "quantum-information"
+    ],
+    "subcategories": [
+      "lab-control",
+      "hardware-networks"
+    ],
+    "note": "Shares QCoDeS instruments between processes in a lab",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "silab-bonn/basil",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "realtime-fpga",
+      "detector-daq"
+    ],
+    "note": "Modular FPGA data acquisition and system testing framework",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "invrs-io/gym",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "integrated-photonics",
+      "em-solvers"
+    ],
+    "note": "Benchmark problems for photonic inverse design",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "optbrea/diffractio",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "em-solvers",
+      "optical-design"
+    ],
+    "note": "Diffraction and interference of light in Python",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "AdvancedPhotonSource/tike",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "GPU ptychography and tomography reconstruction",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "ptycho/ptypy",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "Ptychographic reconstruction framework",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "yijiang1/fold_slice",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "Ptychography and tomography for electron and X-ray data",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "AnMoreau/PyMoosh",
+    "domains": [
+      "optics-amo"
+    ],
+    "subcategories": [
+      "em-solvers",
+      "integrated-photonics"
+    ],
+    "note": "Optics of multilayer structures, from thin films to guided modes",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "nist-ionstorage/electrode",
+    "domains": [
+      "optics-amo",
+      "quantum-information"
+    ],
+    "subcategories": [
+      "cold-atoms-quantum-optics",
+      "hardware-networks"
+    ],
+    "note": "Electrostatics of RF traps for trapped ions",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "AtomDB/pyatomdb",
+    "domains": [
+      "optics-amo",
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "atomic-spectra",
+      "radio-highenergy-instr"
+    ],
+    "note": "Atomic data and X-ray spectra of hot plasmas",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "abTEM/abTEM",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "Transmission electron microscopy simulation from first principles",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "pyxem/orix",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "Crystal orientations, rotations and symmetry in Python",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "pyxem/kikuchipy",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "Processing and indexing of electron backscatter diffraction patterns",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "pycroscopy/pyTEMlib",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "Quantification of electron microscopy images and spectra",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "cctbx/cctbx_project",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "Computational Crystallography Toolbox",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "cctbx/dxtbx",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "Diffraction experiment models and detector image readers",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "slac-lcls/lcls2",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging",
+      "detector-daq"
+    ],
+    "note": "Data acquisition and analysis (psana2) for the LCLS X-ray laser",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "European-XFEL/EXtra-data",
+    "domains": [
+      "instrumentation-data",
+      "accelerator-beam"
+    ],
+    "subcategories": [
+      "scattering-imaging",
+      "light-sources-fel"
+    ],
+    "note": "Reads data recorded at European XFEL",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "European-XFEL/EXtra-geom",
+    "domains": [
+      "instrumentation-data",
+      "accelerator-beam"
+    ],
+    "subcategories": [
+      "scattering-imaging",
+      "light-sources-fel"
+    ],
+    "note": "Geometry and calibration of multi-panel X-ray detectors",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "TomographicImaging/CIL",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging"
+    ],
+    "note": "Core Imaging Library for X-ray and neutron tomography",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "aglavic/genx",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "scattering-imaging",
+      "fitting-uncertainty"
+    ],
+    "note": "X-ray and neutron reflectivity fitting with differential evolution",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "bumps/bumps",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "fitting-uncertainty",
+      "scattering-imaging"
+    ],
+    "note": "Curve fitting and Bayesian uncertainty analysis for scattering data",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "mctools/mcpl",
+    "domains": [
+      "instrumentation-data",
+      "nuclear-radiation"
+    ],
+    "subcategories": [
+      "scattering-imaging",
+      "radiation-medical"
+    ],
+    "note": "Particle list format shared by Monte Carlo transport codes",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "areaDetector/areaDetector",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "facility-control",
+      "detector-daq"
+    ],
+    "note": "EPICS framework for 2D detectors and cameras",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "ControlSystemStudio/phoebus",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "facility-control"
+    ],
+    "note": "Operator displays, alarms and archiving for EPICS control rooms",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "PyMoDAQ/PyMoDAQ",
+    "domains": [
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "lab-control",
+      "detector-daq"
+    ],
+    "note": "Modular data acquisition with Python and a GUI",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "xarray-contrib/pint-xarray",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "units-constants"
+    ],
+    "note": "Physical units for xarray through pint",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "petsc/petsc",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "meshing-numerics",
+      "fem-pde-frameworks"
+    ],
+    "note": "Scalable linear, nonlinear and time-stepping solvers for PDEs",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "kokkos/kokkos",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "general-computational"
+    ],
+    "note": "Performance-portable parallel programming in C++ for physics codes",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "kokkos/kokkos-kernels",
+    "domains": [
+      "continuum-multiphysics",
+      "general-education"
+    ],
+    "subcategories": [
+      "meshing-numerics",
+      "general-computational"
+    ],
+    "note": "Sparse, dense and graph kernels on Kokkos",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "ginkgo-project/ginkgo",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "meshing-numerics"
+    ],
+    "note": "Sparse linear algebra on many-core architectures",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "FFTW/fftw3",
+    "domains": [
+      "fluids-cfd",
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "spectral-turbulence",
+      "meshing-numerics"
+    ],
+    "note": "Fast Fourier transforms used across computational physics",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "mpi4py/mpi4py-fft",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "spectral-turbulence"
+    ],
+    "note": "Parallel fast Fourier transforms for spectral solvers",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "Kitware/VTK",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "physics-viz"
+    ],
+    "note": "Visualization Toolkit behind ParaView and many simulation viewers",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "marcomusy/vedo",
+    "domains": [
+      "general-education",
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "physics-viz",
+      "meshing-numerics"
+    ],
+    "note": "Scientific analysis and visualization of 3D objects and point clouds",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "FreeCAD/FreeCAD",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "solid-structural",
+      "meshing-numerics"
+    ],
+    "note": "Parametric CAD with finite-element and CFD workbenches",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "OpenModelica/OpenModelica",
+    "domains": [
+      "continuum-multiphysics",
+      "general-education"
+    ],
+    "subcategories": [
+      "multibody-classical",
+      "general-computational"
+    ],
+    "note": "Modelica environment for modelling cyber-physical systems",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "modelica/ModelicaStandardLibrary",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "multibody-classical"
+    ],
+    "note": "Mechanical, electrical, thermal and fluid component models in Modelica",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "NVIDIA-Omniverse/PhysX",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "multibody-classical"
+    ],
+    "note": "NVIDIA PhysX rigid-body, soft-body and particle dynamics",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "spack/spack",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "general-computational"
+    ],
+    "note": "Package manager for supercomputers and scientific software",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "ManimCommunity/manim",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "physics-viz",
+      "edu-simulations"
+    ],
+    "note": "Community edition of the mathematical animation engine",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "OpenSourcePhysics/tracker",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "edu-simulations"
+    ],
+    "note": "Video analysis and modelling tool for physics teaching",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "OpenSourcePhysics/osp",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "edu-simulations"
+    ],
+    "note": "Java library behind the Open Source Physics simulations",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "feelpp/feelpp",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "fem-pde-frameworks"
+    ],
+    "note": "Finite element embedded language in C++ and Python",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "openturns/openturns",
+    "domains": [
+      "instrumentation-data",
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "fitting-uncertainty",
+      "meshing-numerics"
+    ],
+    "note": "Uncertainty quantification, sensitivity and reliability analysis",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "ufz/ogs",
+    "domains": [
+      "geo-space",
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "geophysical-inversion",
+      "fem-pde-frameworks"
+    ],
+    "note": "Coupled thermo-hydro-mechanical-chemical processes in porous media",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "OPM/opm-simulators",
+    "domains": [
+      "fluids-cfd",
+      "geo-space"
+    ],
+    "subcategories": [
+      "multiphase-combustion",
+      "geophysical-inversion"
+    ],
+    "note": "Reservoir simulation with multiphase porous-media flow",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "SINTEF-AppliedCompSci/MRST",
+    "domains": [
+      "fluids-cfd",
+      "geo-space"
+    ],
+    "subcategories": [
+      "multiphase-combustion",
+      "geophysical-inversion"
+    ],
+    "note": "MATLAB Reservoir Simulation Toolbox",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "pmgbergen/porepy",
+    "domains": [
+      "geo-space",
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "geophysical-inversion",
+      "solid-structural"
+    ],
+    "note": "Mixed-dimensional simulation of fractured porous media",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "PMEAL/OpenPNM",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "multiphase-combustion"
+    ],
+    "note": "Pore-network modelling of transport in porous materials",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "PMEAL/porespy",
+    "domains": [
+      "fluids-cfd",
+      "instrumentation-data"
+    ],
+    "subcategories": [
+      "multiphase-combustion",
+      "scattering-imaging"
+    ],
+    "note": "Quantitative analysis of tomograms of porous materials",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "zhuminjie/OpenSeesPy",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "solid-structural"
+    ],
+    "note": "Python interpreter of the OpenSees earthquake engineering framework",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "inducer/pytential",
+    "domains": [
+      "continuum-multiphysics",
+      "optics-amo"
+    ],
+    "subcategories": [
+      "meshing-numerics",
+      "em-solvers"
+    ],
+    "note": "Layer potentials with high-order accuracy and fast algorithms",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "exafmm/exafmm-t",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "meshing-numerics"
+    ],
+    "note": "Kernel-independent fast multipole method in C++",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "flatironinstitute/FMM3D",
+    "domains": [
+      "continuum-multiphysics",
+      "optics-amo"
+    ],
+    "subcategories": [
+      "meshing-numerics",
+      "em-solvers"
+    ],
+    "note": "Fast multipole methods for Laplace and Helmholtz in 3D",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "meshpro/pygmsh",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "meshing-numerics"
+    ],
+    "note": "Gmsh meshes from Python",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "wildmeshing/fTetWild",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "meshing-numerics"
+    ],
+    "note": "Fast robust tetrahedral meshing of imperfect surfaces",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "MmgTools/mmg",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "meshing-numerics"
+    ],
+    "note": "Anisotropic surface and volume remeshing",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "DLR-AMR/t8code",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "meshing-numerics"
+    ],
+    "note": "Tree-based adaptive meshes with hybrid element shapes at scale",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "peridigm/peridigm",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "solid-structural"
+    ],
+    "note": "Peridynamics code for fracture and failure",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "prisms-center/phaseField",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "solid-structural"
+    ],
+    "note": "High-performance phase-field finite-element framework",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "prisms-center/plasticity",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "solid-structural"
+    ],
+    "note": "Crystal and continuum plasticity finite-element code",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "devsim/devsim",
+    "domains": [
+      "condensed-matter",
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "topology-transport",
+      "fem-pde-frameworks"
+    ],
+    "note": "TCAD semiconductor device simulator",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "CEED/libCEED",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "fem-pde-frameworks",
+      "meshing-numerics"
+    ],
+    "note": "High-order finite-element operators on CPUs and GPUs",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "pyfar/pyfar",
+    "domains": [
+      "continuum-multiphysics"
+    ],
+    "subcategories": [
+      "acoustics-vibration"
+    ],
+    "note": "Audio data, filters and plots for acoustics research",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "mdolab/adflow",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "cfd-solvers",
+      "aero-gas-dynamics"
+    ],
+    "note": "Structured RANS solver with a discrete adjoint for aircraft design",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "mdolab/pygeo",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "aero-gas-dynamics"
+    ],
+    "note": "Geometry parameterization for aerodynamic shape optimization",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "OpenMDAO/OpenMDAO",
+    "domains": [
+      "fluids-cfd",
+      "general-education"
+    ],
+    "subcategories": [
+      "aero-gas-dynamics",
+      "general-computational"
+    ],
+    "note": "Multidisciplinary design analysis and optimization framework from NASA",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "deepmodeling/deepflame-dev",
+    "domains": [
+      "fluids-cfd",
+      "ai4physics"
+    ],
+    "subcategories": [
+      "multiphase-combustion",
+      "pinn-neural-operators"
+    ],
+    "note": "Deep-learning accelerated combustion on OpenFOAM and Cantera",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "OFDataCommittee/drlfoam",
+    "domains": [
+      "fluids-cfd",
+      "ai4physics"
+    ],
+    "subcategories": [
+      "cfd-solvers",
+      "differentiable-simulation"
+    ],
+    "note": "Deep reinforcement learning for flow control with OpenFOAM",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "cwrowley/ibpm",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "cfd-solvers"
+    ],
+    "note": "Immersed boundary projection method for 2D incompressible flow",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "bifurcationkit/BifurcationKit.jl",
+    "domains": [
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "nonlinear-chaos"
+    ],
+    "note": "Automatic bifurcation analysis of large systems",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "robclewley/pydstool",
+    "domains": [
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "nonlinear-chaos"
+    ],
+    "note": "Dynamical systems modelling, simulation and continuation in Python",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "pik-copan/pyunicorn",
+    "domains": [
+      "stat-nonlinear",
+      "geo-space"
+    ],
+    "subcategories": [
+      "nonlinear-chaos",
+      "atmos-ocean-climate"
+    ],
+    "note": "Complex networks and recurrence analysis of time series",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "neurophysik/jitcode",
+    "domains": [
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "nonlinear-chaos"
+    ],
+    "note": "Just-in-time compiled integration of ODEs and Lyapunov exponents",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "neurophysik/jitcdde",
+    "domains": [
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "nonlinear-chaos"
+    ],
+    "note": "Just-in-time compiled integration of delay differential equations",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "sympy/sympy",
+    "domains": [
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "symbolic-math-physics"
+    ],
+    "note": "Computer algebra in Python with mechanics, quantum and units modules",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "sagemath/sage",
+    "domains": [
+      "stat-nonlinear"
+    ],
+    "subcategories": [
+      "symbolic-math-physics"
+    ],
+    "note": "Open-source mathematics system with differential geometry for relativity",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "PolymathicAI/walrus",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "physics-datasets-fm"
+    ],
+    "note": "Cross-domain foundation model for continuum dynamics",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "thuml/Transolver",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "pinn-neural-operators"
+    ],
+    "note": "Transformer solver for PDEs on general geometries",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "HaoZhongkai/GNOT",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "pinn-neural-operators"
+    ],
+    "note": "General neural operator transformer for irregular meshes",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "HaoZhongkai/DPOT",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "pinn-neural-operators",
+      "physics-datasets-fm"
+    ],
+    "note": "Auto-regressive denoising operator transformer for PDE pre-training",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "PredictiveIntelligenceLab/jaxpi",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "pinn-neural-operators"
+    ],
+    "note": "Physics-informed neural networks in JAX with tested best practices",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "PredictiveIntelligenceLab/cvit",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "pinn-neural-operators"
+    ],
+    "note": "Continuous vision transformer for operator learning",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "analysiscenter/pydens",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "pinn-neural-operators"
+    ],
+    "note": "Solves ODEs and PDEs with neural networks",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "justinalsing/pydelfi",
+    "domains": [
+      "ai4physics",
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "sbi-bayesian",
+      "cosmology"
+    ],
+    "note": "Density-estimation likelihood-free inference",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "maho3/ltu-ili",
+    "domains": [
+      "ai4physics",
+      "astro-cosmo"
+    ],
+    "subcategories": [
+      "sbi-bayesian",
+      "cosmology"
+    ],
+    "note": "Implicit likelihood inference pipelines for astrophysics",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "dso-org/deep-symbolic-optimization",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "symbolic-regression"
+    ],
+    "note": "Symbolic regression and optimization with deep reinforcement learning",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "pnkraemer/probdiffeq",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "differentiable-simulation",
+      "sbi-bayesian"
+    ],
+    "note": "Probabilistic solvers for differential equations in JAX",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "QuantClimate/GPJax",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "sbi-bayesian"
+    ],
+    "note": "Gaussian processes in JAX",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "rtqichen/torchdiffeq",
+    "domains": [
+      "ai4physics"
+    ],
+    "subcategories": [
+      "differentiable-simulation"
+    ],
+    "note": "Differentiable ODE solvers in PyTorch",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "dynamicslab/databook_python",
+    "domains": [
+      "stat-nonlinear",
+      "general-education"
+    ],
+    "subcategories": [
+      "nonlinear-chaos",
+      "edu-simulations"
+    ],
+    "note": "Code for the book Data-Driven Science and Engineering",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "yjhp1016/taichi_LBM3D",
+    "domains": [
+      "fluids-cfd"
+    ],
+    "subcategories": [
+      "lbm-particle-methods"
+    ],
+    "note": "3D multiphase lattice Boltzmann solver in Taichi",
+    "added": "2026-12-23"
+  },
+  {
+    "repo": "openPMD/openPMD-viewer",
+    "domains": [
+      "accelerator-beam",
+      "plasma-fusion"
+    ],
+    "subcategories": [
+      "laser-plasma-accel",
+      "pic-kinetic"
+    ],
+    "note": "Interactive viewer for openPMD particle and field data",
+    "added": "2026-12-23"
   }
 ]

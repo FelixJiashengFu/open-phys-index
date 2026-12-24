@@ -48,6 +48,7 @@ from normalizers import (  # noqa: E402
     normalize_license,
     normalize_url,
 )
+from seed_status import load_seed_aliases, with_aliases  # noqa: E402
 from taxonomy import (  # noqa: E402
     DOMAINS,
     DOMAIN_INDEX,
@@ -606,7 +607,9 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
 
     # Load GitHub & non-GitHub seeds maps (for seed signal verification and classification guarantees)
     gh_seeds_list = _load_json_list(DATA_DIR / "seeds.json")
-    gh_seeds_map = {str(s.get("repo") or "").lower(): s for s in gh_seeds_list if s.get("repo")}
+    gh_seeds_map = with_aliases(
+        {str(s.get("repo") or "").lower(): s for s in gh_seeds_list if s.get("repo")}, load_seed_aliases()
+    )
     for sk in gh_seeds_map:
         if sk in gh_records:
             gh_records[sk]["src_mask"] |= SOURCE_BIT["seed"]
