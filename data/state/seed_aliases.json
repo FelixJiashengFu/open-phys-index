@@ -1,0 +1,14 @@
+{
+  "ammarhakim/gkylzero": "gkeyllorg/gkeyll",
+  "gimli-org/gimli": "gimli-org/pygimli",
+  "meshpro/pygmsh": "nschloe/pygmsh",
+  "mikekatz04/bbhx": "lisa-analysis-tools/bbhx",
+  "mikekatz04/eryn": "lisa-analysis-tools/eryn",
+  "nextsimdg/nextsimdg": "nextsimhub/nextsimdg",
+  "nvidia/cudaqx": "nvidia/cudaq-qec",
+  "qiskit-community/qiskit-machine-learning": "stfc/qiskit-machine-learning",
+  "qiskit/qiskit-addon-sqd": "qiskit/qiskit-sqd",
+  "quantumgizmos/ldpc": "qec-codes/ldpc",
+  "radio-astro-tools/radio_beam": "radio-astro-tools/radio-beam",
+  "tlittenberg/ldasoft": "nsgs-analysis-center/glass"
+}
