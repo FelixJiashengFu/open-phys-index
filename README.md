@@ -7,10 +7,10 @@
 <h1>OpenPhysIndex</h1>
 
 <p><b>A weekly-updated, multi-platform atlas of open-source physics software: particle &amp; nuclear physics, astrophysics, gravitational waves, condensed matter, quantum computing, optics, plasma &amp; fusion, CFD, geophysics and AI4Physics</b><br>
-95,016 verified tools · 12 platforms · 29 discovery channels · 16 domains · 80 subfields · bilingual ZH+EN search under 60 ms</p>
+94,632 verified tools · 12 platforms · 29 discovery channels · 16 domains · 80 subfields · bilingual ZH+EN search under 60 ms</p>
 
 <p>
-  <a href="https://felixjiashengfu.github.io/open-phys-index/"><img alt="Live Web Atlas" src="https://img.shields.io/badge/live%20atlas-95%2C016%20tools-7c3aed?style=flat-square"></a>
+  <a href="https://felixjiashengfu.github.io/open-phys-index/"><img alt="Live Web Atlas" src="https://img.shields.io/badge/live%20atlas-94%2C632%20tools-7c3aed?style=flat-square"></a>
   <a href="#ecosystem-panorama-13-platforms"><img alt="platforms and channels" src="https://img.shields.io/badge/platforms-12%20%C2%B7%2029%20channels-0f766e?style=flat-square"></a>
   <a href="#16-physics-domains"><img alt="domains and subfields" src="https://img.shields.io/badge/domains-16%20%C2%B7%2080%20subfields-ea580c?style=flat-square"></a>
   <a href="docs/METHODOLOGY_AND_ARCHITECTURE.md"><img alt="20 methodology checks" src="https://img.shields.io/badge/methodology-20%20checks-15803d?style=flat-square"></a>
@@ -33,7 +33,7 @@
 
 <img src="docs/assets/hero-preview.svg" width="920" alt="Entry counts and shares for 16 physics fields, with a heatmap of the number of entries shared by each pair.">
 
-<sub>Panel A shows shares of all 95,016 entries. An entry can belong to several fields. Both axes in B use the field numbers from A. Slashes mark self-comparisons.</sub>
+<sub>Panel A shows shares of all 94,632 entries. An entry can belong to several fields. Both axes in B use the field numbers from A. Slashes mark self-comparisons.</sub>
 
 </div>
 
@@ -56,39 +56,40 @@ Specialised low-star GitHub repositories stay invisible to lists sorted by stars
 
 <table>
   <tr>
-    <td align="center" width="25%"><h3>95,016</h3><sub>Verified physics tools<br>82,375 GitHub · 12,641 beyond GitHub</sub></td>
+    <td align="center" width="25%"><h3>94,632</h3><sub>Verified physics tools<br>81,991 GitHub · 12,641 beyond GitHub</sub></td>
     <td align="center" width="25%"><h3>12 × 29</h3><sub>Populated platforms<br>× discovery channels</sub></td>
-    <td align="center" width="25%"><h3>46,110</h3><sub>Active niche gems (&lt;60★)<br>from a G = 0.9392 long tail</sub></td>
-    <td align="center" width="25%"><h3>&lt; 60 ms</h3><sub>Search latency gate (CI)<br>26.44 MB columnar index (1.77×)</sub></td>
+    <td align="center" width="25%"><h3>45,998</h3><sub>Active niche gems (&lt;60★)<br>from a G = 0.9234 long tail</sub></td>
+    <td align="center" width="25%"><h3>&lt; 60 ms</h3><sub>Search latency gate (CI)<br>26.33 MB columnar index (1.77×)</sub></td>
   </tr>
 </table>
 
 | What you want to do | Entry point | What it gives you |
 |---|---|---|
-| **Explore and filter all 95,016 tools** | [**Live Web Atlas**](https://felixjiashengfu.github.io/open-phys-index/) (`src/`) | Search with `lang:`, `license:`, `platform:`, `stars:>` and `-negation`; ZH↔EN synonyms such as 引力波 ↔ gravitational waves; 16 domains; 12 platforms; Lorenz and reliability analytics; CSV/JSON export |
-| **Read the 8-chapter math & architecture notes** | [`docs/METHODOLOGY_AND_ARCHITECTURE.md`](docs/METHODOLOGY_AND_ARCHITECTURE.md) | Derivations from the 29-bit provenance mask and Gini $`G=0.9392`$ to $`s^\star=2{,}153\star`$ saturation, with 20 checks |
-| **Query the compact index from code** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21-column dictionary/bitmask schema (`1.77×` smaller than keyed JSON) plus 550 curated [`desc_zh.json`](public/data/desc_zh.json) summaries |
+| **Explore and filter all 94,632 tools** | [**Live Web Atlas**](https://felixjiashengfu.github.io/open-phys-index/) (`src/`) | Search with `lang:`, `license:`, `platform:`, `stars:>` and `-negation`; ZH↔EN synonyms such as 引力波 ↔ gravitational waves; 16 domains; 12 platforms; Lorenz and reliability analytics; CSV/JSON export |
+| **Start from a task** | [**Guides tab**](https://felixjiashengfu.github.io/open-phys-index/?tab=guides) · [`docs/GUIDES.md`](docs/GUIDES.md) | 35 routes, such as fitting an exoplanet transit or decoding a surface code. Each lists a few tools in the order you use them |
+| **Read the 8-chapter math & architecture notes** | [`docs/METHODOLOGY_AND_ARCHITECTURE.md`](docs/METHODOLOGY_AND_ARCHITECTURE.md) | Derivations from the 29-bit provenance mask and Gini $`G=0.9234`$ to $`s^\star=2{,}153\star`$ saturation, with 20 checks |
+| **Query the compact index from code** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21-column dictionary/bitmask schema (`1.77×` smaller than keyed JSON) plus 811 curated [`desc_zh.json`](public/data/desc_zh.json) summaries |
 | **Suggest a missing physics tool or run a local sync** | [Submit issue](https://github.com/FelixJiashengFu/open-phys-index/issues/new?template=submit-repo.yml) · [`scripts/sync_refresh.py`](scripts/sync_refresh.py) | Submissions from any of the 12 forges or registries, plus a batched GraphQL refresh |
 
 Three engineering guarantees:
 
-1. **Physics homonyms are rejected.** Physics words collide with unrelated software: `electron` (desktop apps), `quarkus` (Java), `meson` (build system), `pulsar` (messaging), `quasar` (Vue), `telescope.nvim`, `particles.js`, KDE `plasma` and crypto `quantum` tokens. Every candidate passes [`score_physics_relevance`](scripts/taxonomy.py) with negative boundary guards. Trusted physics orgs and institutional forges take precedence. Unit tests and catalog gates check this.
-2. **Each tool appears once.** When a PyPI, conda, Spack, Zenodo, ASCL or HepForge record shares a GitHub slug, DOI or specific homepage with another record, `merge_all_platforms.py` folds it into the canonical card. Provenance bits, normalized licenses, install commands and peer-review flags carry over. The result has **zero duplicate `full_name` keys** across all 95,016 entries.
-3. **Counts add up and outputs are deterministic.** Platform, language and license partitions each sum to exactly $`95{,}016`$. `scripts/gen_visuals.py` writes byte-identical SVG figures on every run.
+1. **Physics homonyms are rejected.** Physics words collide with unrelated software: `electron` (desktop apps), `quarkus` (Java), `meson` (build system), `pulsar` (messaging), `quasar` (Vue), `telescope.nvim`, `particles.js`, KDE `plasma` and crypto `quantum` tokens. Even Pi-hole once got in as "a black hole for Internet advertisements". Every candidate passes [`score_physics_relevance`](scripts/taxonomy.py) with negative boundary guards. Trusted physics orgs and institutional forges take precedence. Unit tests and catalog gates check this.
+2. **Each tool appears once.** When a PyPI, conda, Spack, Zenodo, ASCL or HepForge record shares a GitHub slug, DOI or specific homepage with another record, `merge_all_platforms.py` folds it into the canonical card. Provenance bits, normalized licenses, install commands and peer-review flags carry over. The result has **zero duplicate `full_name` keys** across all 94,632 entries.
+3. **Counts add up and outputs are deterministic.** Platform, language and license partitions each sum to exactly $`94{,}632`$. `scripts/gen_visuals.py` writes byte-identical SVG figures on every run.
 
 ---
 
 ## Ecosystem Panorama (13 Platforms)
 
 <div align="center">
-<img src="docs/assets/ecosystem-panorama.svg" width="920" alt="Platform counts on a logarithmic scale, with the ten most common language and license labels. 13.3% of entries come from outside GitHub.">
+<img src="docs/assets/ecosystem-panorama.svg" width="920" alt="Platform counts on a logarithmic scale, with the ten most common language and license labels. 13.4% of entries come from outside GitHub.">
 </div>
 
 <!-- oci:sort-rows col=4 -->
 
 | # | Platform ID | Integrated sources & coverage | Tools | Share |
 |---:|---|---|---:|---:|
-| 0 | `github` | 270 strict topics, 104 README queries, 366 physics orgs, 20 awesome lists, JOSS, arXiv code links, crates.io, npm, 432 curated seeds | **82,375** | 86.7% |
+| 0 | `github` | 270 strict topics, 104 README queries, 544 physics orgs, 20 awesome lists, JOSS, arXiv code links, crates.io, npm, 693 curated seeds | **81,991** | 86.6% |
 | 1 | `swmath` | swMATH, the zbMATH Open software index for mathematical and computational physics | **4,487** | 4.7% |
 | 2 | `conda-pypi` | PyPI, conda-forge, Spack, Debian Science/Astro blends and other registries via ecosyste.ms | **2,284** | 2.4% |
 | 3 | `gitlab` | GitLab.com and institutional forges: `gitlab.cern.ch`, `git.ligo.org`, MPCDF, DESY, IN2P3, PSI, KIT, ESRF, DKRZ and NEMO, plus Bitbucket (`LALSuite`, `Gaudi`, `GADGET-4`, `Quantum ESPRESSO`) | **1,553** | 1.6% |
@@ -108,27 +109,27 @@ Three engineering guarantees:
 
 ## 16 Physics Domains
 
-Every entry carries a 16-bit domain bitmask (`domMask`) and a list of indices into the 80 subfields (`subIdxs`). Across the 95,016 entries there are **117,360** domain assignments in total, or **1.235 domains per tool**. The Shannon entropy is $`H = 3.702\text{ bits}`$, which is **92.6%** of $`\log_2 16`$:
+Every entry carries a 16-bit domain bitmask (`domMask`) and a list of indices into the 80 subfields (`subIdxs`). Across the 94,632 entries there are **116,963** domain assignments in total, or **1.236 domains per tool**. The Shannon entropy is $`H = 3.702\text{ bits}`$, which is **92.5%** of $`\log_2 16`$:
 
 <!-- oci:sort-rows col=5 -->
 
 | # | Domain ID | English & Chinese scope | Subfields | Indexed tools | Representative flagships |
 |---:|---|---|---:|---:|---|
-| 1 | `astro-cosmo` | Astrophysics & Cosmology · 天体物理与宇宙学 | 5 | **18,348** | `astropy`, `yt`, `REBOUND`, `CLASS`, `CAMB`, `MESA`, `GADGET-4` |
-| 2 | `general-education` | General Physics, Education & Curated Lists · 通用物理、教学与资源导航 | 5 | **14,545** | `VPython`, `PhET`, `ParaView`, `PyVista`, `Stellarium`, awesome lists |
-| 3 | `quantum-information` | Quantum Information & Computing · 量子信息与量子计算 | 5 | **12,154** | `Qiskit`, `Cirq`, `PennyLane`, `QuTiP`, `Stim`, `CUDA-Q`, `scqubits` |
-| 4 | `stat-nonlinear` | Statistical, Nonlinear & Mathematical Physics · 统计、非线性与数学物理 | 4 | **10,197** | `DynamicalSystems.jl`, `HOOMD-blue`, `ESPResSo`, `Cadabra`, `xAct`, `smol` |
-| 5 | `fluids-cfd` | Fluid Dynamics, Turbulence & CFD · 流体力学、湍流与 CFD | 5 | **9,916** | `OpenFOAM`, `SU2`, `Dedalus`, `Nek5000`, `PyFR`, `AMReX`, `Basilisk` |
-| 6 | `continuum-multiphysics` | Continuum Mechanics, FEM & Multiphysics · 连续介质、有限元与多物理场 | 5 | **8,639** | `FEniCSx`, `deal.II`, `MFEM`, `MOOSE`, `Firedrake`, `Gmsh`, `PETSc` |
+| 1 | `astro-cosmo` | Astrophysics & Cosmology · 天体物理与宇宙学 | 5 | **18,335** | `astropy`, `yt`, `REBOUND`, `CLASS`, `CAMB`, `MESA`, `GADGET-4` |
+| 2 | `general-education` | General Physics, Education & Curated Lists · 通用物理、教学与资源导航 | 5 | **14,437** | `VPython`, `PhET`, `ParaView`, `PyVista`, `Stellarium`, awesome lists |
+| 3 | `quantum-information` | Quantum Information & Computing · 量子信息与量子计算 | 5 | **12,104** | `Qiskit`, `Cirq`, `PennyLane`, `QuTiP`, `Stim`, `CUDA-Q`, `scqubits` |
+| 4 | `stat-nonlinear` | Statistical, Nonlinear & Mathematical Physics · 统计、非线性与数学物理 | 4 | **10,188** | `DynamicalSystems.jl`, `HOOMD-blue`, `ESPResSo`, `Cadabra`, `xAct`, `smol` |
+| 5 | `fluids-cfd` | Fluid Dynamics, Turbulence & CFD · 流体力学、湍流与 CFD | 5 | **9,856** | `OpenFOAM`, `SU2`, `Dedalus`, `Nek5000`, `PyFR`, `AMReX`, `Basilisk` |
+| 6 | `continuum-multiphysics` | Continuum Mechanics, FEM & Multiphysics · 连续介质、有限元与多物理场 | 5 | **8,633** | `FEniCSx`, `deal.II`, `MFEM`, `MOOSE`, `Firedrake`, `Gmsh`, `PETSc` |
 | 7 | `geo-space` | Geophysics, Space & Atmospheric Physics · 地球、空间与大气物理 | 5 | **8,124** | `ObsPy`, `SPECFEM3D`, `SimPEG`, `MetPy`, `SunPy`, `WRF`, `Oceananigans.jl` |
-| 8 | `hep-particle` | Particle & High-Energy Physics · 粒子物理与高能物理 | 7 | **6,760** | `ROOT`, `Geant4`, `uproot`, `awkward`, `MadGraph5_aMC@NLO`, `ACTS`, `pyhf` |
-| 9 | `optics-amo` | Optics, Photonics & AMO Physics · 光学、光子学与原子分子物理 | 6 | **6,363** | `Meep`, `Tidy3D`, `gdsfactory`, `ARC`, `ARTIQ`, `HCIPy`, `RADIS` |
-| 10 | `condensed-matter` | Condensed Matter & Many-Body Physics · 凝聚态与量子多体 | 5 | **5,012** | `ITensor`, `TeNPy`, `TRIQS`, `NetKet`, `Kwant`, `Quantum ESPRESSO`, `MuMax3` |
-| 11 | `ai4physics` | AI4Physics & Scientific ML · 物理 AI 与科学机器学习 | 6 | **4,949** | `DeepXDE`, `neuraloperator`, `PhysicsNeMo`, `PhiFlow`, `PySR`, `The Well` |
-| 12 | `gravitation-gw` | Gravitation, Relativity & Gravitational Waves · 引力、相对论与引力波 | 4 | **3,911** | `LALSuite`, `PyCBC`, `bilby`, `GWpy`, `Einstein Toolkit`, `SpECTRE` |
-| 13 | `instrumentation-data` | Instrumentation, DAQ & Data Analysis · 实验仪器、数据采集与分析 | 6 | **3,204** | `QCoDeS`, `Bluesky`, `EPICS`, `Mantid`, `pyFAI`, `lmfit`, `Pint` |
+| 8 | `hep-particle` | Particle & High-Energy Physics · 粒子物理与高能物理 | 7 | **6,715** | `ROOT`, `Geant4`, `uproot`, `awkward`, `MadGraph5_aMC@NLO`, `ACTS`, `pyhf` |
+| 9 | `optics-amo` | Optics, Photonics & AMO Physics · 光学、光子学与原子分子物理 | 6 | **6,348** | `Meep`, `Tidy3D`, `gdsfactory`, `ARC`, `ARTIQ`, `HCIPy`, `RADIS` |
+| 10 | `condensed-matter` | Condensed Matter & Many-Body Physics · 凝聚态与量子多体 | 5 | **4,981** | `ITensor`, `TeNPy`, `TRIQS`, `NetKet`, `Kwant`, `Quantum ESPRESSO`, `MuMax3` |
+| 11 | `ai4physics` | AI4Physics & Scientific ML · 物理 AI 与科学机器学习 | 6 | **4,942** | `DeepXDE`, `neuraloperator`, `PhysicsNeMo`, `PhiFlow`, `PySR`, `The Well` |
+| 12 | `gravitation-gw` | Gravitation, Relativity & Gravitational Waves · 引力、相对论与引力波 | 4 | **3,901** | `LALSuite`, `PyCBC`, `bilby`, `GWpy`, `Einstein Toolkit`, `SpECTRE` |
+| 13 | `instrumentation-data` | Instrumentation, DAQ & Data Analysis · 实验仪器、数据采集与分析 | 6 | **3,174** | `QCoDeS`, `Bluesky`, `EPICS`, `Mantid`, `pyFAI`, `lmfit`, `Pint` |
 | 14 | `nuclear-radiation` | Nuclear & Radiation Physics · 核物理与辐射输运 | 4 | **2,427** | `OpenMC`, `FLUKA`, `PHITS`, `EGSnrc`, `TOPAS`, `GATE`, `TALYS` |
-| 15 | `plasma-fusion` | Plasma Physics & Fusion · 等离子体物理与聚变 | 4 | **2,199** | `PlasmaPy`, `WarpX`, `Smilei`, `PIConGPU`, `SIMSOPT`, `DESC`, `GENE` |
+| 15 | `plasma-fusion` | Plasma Physics & Fusion · 等离子体物理与聚变 | 4 | **2,186** | `PlasmaPy`, `WarpX`, `Smilei`, `PIConGPU`, `SIMSOPT`, `DESC`, `GENE` |
 | 16 | `accelerator-beam` | Accelerator & Beam Physics · 加速器与束流物理 | 4 | **612** | `Xsuite`, `MAD-X`, `Bmad`, `OCELOT`, `ImpactX`, `elegant`, `SRW` |
 
 <!-- /oci:sort-rows -->
@@ -140,7 +141,7 @@ Every entry carries a 16-bit domain bitmask (`domMask`) and a list of indices in
 > **Full methodology**: [**`docs/METHODOLOGY_AND_ARCHITECTURE.md`**](docs/METHODOLOGY_AND_ARCHITECTURE.md) ([简体中文版](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md)) derives every ranking equation, trap guard, deduplication rule and client retrieval bound. [`scripts/verify_methodology.py`](scripts/verify_methodology.py) backs it with **20 automated checks**.
 
 <div align="center">
-<img src="docs/assets/analytics-math-panels.svg" width="920" alt="GitHub star concentration (Gini 0.9392), source counts, impact and recency scores. The top 1% of GitHub repositories account for 67.0% of stars.">
+<img src="docs/assets/analytics-math-panels.svg" width="920" alt="GitHub star concentration (Gini 0.9234), source counts, impact and recency scores. The top 1% of GitHub repositories account for 58.7% of stars.">
 </div>
 
 ### 1. Normalized quality score (`compute_quality_and_flags`)
@@ -161,13 +162,13 @@ GitHub impact saturates at $`s^{\star} = 10^{45/13.5} - 1 \approx 2{,}153.43`$ s
 
 ### 2. Star concentration (Gini $`G`$) and niche-gem detection
 
-Across all $`N = 82{,}375`$ GitHub physics repositories, ordered by stars, the Gini coefficient shows extreme skew:
+Across all $`N = 81{,}991`$ GitHub physics repositories, ordered by stars, the Gini coefficient shows extreme skew:
 
 ```math
-G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.9392 \qquad (\text{top }1\% = 67.0\%\text{ of stars},\;\; s < 60\text{ accounts for }95.5\%).
+G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.9234 \qquad (\text{top }1\% = 58.7\%\text{ of stars},\;\; s < 60\text{ accounts for }95.6\%).
 ```
 
-Sorting by stars alone hides specialised lab codes. OpenPhysIndex surfaces **46,110 active niche gems** (`48.5%` of the catalog) with this rule:
+Sorting by stars alone hides specialised lab codes. OpenPhysIndex surfaces **45,998 active niche gems** (`48.6%` of the catalog) with this rule:
 
 ```math
 \mathrm{IsNicheGem}(r) \iff \neg\mathrm{archived} \;\land\; s < 60 \;\land\; (\Delta t \le 365 \lor \mathrm{has\_release}) \;\land\; S_{\mathrm{rel}} \ge 35.
@@ -177,8 +178,8 @@ Sorting by stars alone hides specialised lab codes. OpenPhysIndex surfaces **46,
 
 Every record packs a 29-bit source mask $`\sigma_i`$:
 
-- **83,947 entries (`88.4%`)** are found by one channel alone ($`\operatorname{popcount}(\sigma_i)=1`$).
-- **11,069 entries (`11.6%`)** are confirmed by 2 to 10 independent channels: `8,568` by 2 channels, `1,665` by 3 and `836` by 4 or more.
+- **83,635 entries (`88.4%`)** are found by one channel alone ($`\operatorname{popcount}(\sigma_i)=1`$).
+- **10,997 entries (`11.6%`)** are confirmed by 2 to 10 independent channels: `8,514` by 2 channels, `1,648` by 3 and `835` by 4 or more.
 
 ---
 
@@ -196,7 +197,8 @@ Every record packs a 29-bit source mask $`\sigma_i`$:
 | [`scripts/merge_all_platforms.py`](scripts/merge_all_platforms.py) · [`normalizers.py`](scripts/normalizers.py) | Cross-platform slug/DOI/homepage deduplication, SPDX/language/URL normalization and the 21-column JSON builder |
 | [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | Schema, hygiene and benchmark gate, plus 20 mathematical, conservation and empirical checks |
 | [`scripts/gen_visuals.py`](scripts/gen_visuals.py) · [`render_docs.py`](scripts/render_docs.py) · [`check_math.mjs`](scripts/check_math.mjs) | Deterministic EN/ZH SVG figures (`docs/assets/`), README rendering from templates, MathJax and link linter |
-| [`data/`](data/) · [`public/data/`](public/data/) | 432 GitHub seeds, 118 non-GitHub seeds, 270 strict topics, `repos.json` (`26.44 MB`), `meta.json`, `desc_zh.json` (`550` curated ZH) |
+| [`scripts/seed_status.py`](scripts/seed_status.py) · [`render_guides.py`](scripts/render_guides.py) | Tracks seeds that wait for a sync or were renamed upstream; checks and renders the task routes |
+| [`data/`](data/) · [`public/data/`](public/data/) | 693 GitHub seeds, 118 non-GitHub seeds, 35 task routes (`guides.json`), 270 strict topics, `repos.json` (`26.33 MB`), `meta.json`, `desc_zh.json` (`811` curated ZH) |
 | [`src/`](src/) | React 19 + TypeScript + Tailwind v4 web atlas (particle-zoo hero, insights view, Lorenz and license analytics, structured and ZH↔EN synonym search); WebGL2 glass controls from [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) (MIT, see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)) |
 | [`.github/workflows/`](.github/workflows/) | [`ci.yml`](.github/workflows/ci.yml) (Python, MathJax, SVG and Vite checks) and [`weekly-sync.yml`](.github/workflows/weekly-sync.yml) (Monday `03:00 UTC` sync and Pages deploy) |
 
@@ -261,6 +263,9 @@ python3 scripts/verify_methodology.py
 
 # 3b. Every number in this README is rendered from docs/templates/*.tpl + public/data
 python3 scripts/render_docs.py --check
+
+# 3c. Task routes: every tool resolves, docs/GUIDES*.md are current
+python3 scripts/render_guides.py --check
 
 # 4. Deterministic SVG generation and MathJax/link validation
 python3 scripts/gen_visuals.py

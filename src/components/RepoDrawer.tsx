@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, Check, Copy, ExternalLink, GitFork, Star, Terminal, X } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, ExternalLink, GitFork, Link2, Star, Terminal, X } from 'lucide-react';
 import { getBilingualDescription } from '../data/bilingualDesc';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { safeGitCloneUrl, safeHttpUrl, safeInstallCmd } from '../data/safeUrl';
 import { findSimilarRepos } from '../data/searchEngine';
+import { useGuides } from '../hooks/useGuides';
 import { SOURCE_LABELS, t } from '../i18n/translations';
 import type { Lang, RepoRecord } from '../types/catalog';
 import { PlatformBadge } from './PlatformBadge';
@@ -16,6 +17,7 @@ interface RepoDrawerProps {
   lang: Lang;
   onClose: () => void;
   onInspect: (repo: RepoRecord) => void;
+  onOpenGuide: (guideId: string) => void;
   onSelectDomain: (domId: string) => void;
   onSelectPlatform?: (platformId: string) => void;
 }
@@ -26,6 +28,7 @@ export function RepoDrawer({
   lang,
   onClose,
   onInspect,
+  onOpenGuide,
   onSelectDomain,
   onSelectPlatform,
 }: RepoDrawerProps) {
@@ -33,6 +36,7 @@ export function RepoDrawer({
   const panelRef = useRef<HTMLDivElement>(null);
   const [copiedCmd, setCopiedCmd] = useState<string | null>(null);
   const isOpen = repo !== null;
+  const { guides } = useGuides(isOpen);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -119,6 +123,7 @@ export function RepoDrawer({
     }
   };
 
+  const inGuides = guides.filter((g) => g.steps.some((s) => s.tool.toLowerCase() === repo.fullNameLower));
   const matchedDomains = catalog.meta.domains.filter((_, i) => (repo.domMask & (1 << i)) !== 0);
   const matchedSources = catalog.meta.sources.filter((_, i) => (repo.srcMask & (1 << i)) !== 0);
   const repoHref = safeHttpUrl(repo.url);
@@ -220,6 +225,16 @@ export function RepoDrawer({
               <span>{t(lang, 'openHomepage')}</span>
             </a>
           )}
+
+          <button
+            type="button"
+            onClick={() => copy(window.location.href, 'link')}
+            className="press inline-flex items-center gap-1.5 h-10 px-4 rounded-full text-[13px] font-semibold border cursor-pointer hover:bg-[var(--accent-primary-soft)]"
+            style={{ borderColor: 'var(--border-default)', color: 'var(--text-primary)' }}
+          >
+            {copiedCmd === 'link' ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Link2 className="w-3.5 h-3.5" aria-hidden="true" />}
+            <span aria-live="polite">{copiedCmd === 'link' ? t(lang, 'copied') : t(lang, 'copyLink')}</span>
+          </button>
         </div>
 
         {/* Metrics */}
@@ -315,6 +330,26 @@ export function RepoDrawer({
                 </button>
               </div>
             ))}
+          </div>
+        )}
+
+        {/* Task routes that use this tool */}
+        {inGuides.length > 0 && (
+          <div>
+            <h3 className="eyebrow mb-2.5">{t(lang, 'guidesInRoutes')}</h3>
+            <div className="flex flex-wrap gap-1.5">
+              {inGuides.map((g) => (
+                <button
+                  key={g.id}
+                  type="button"
+                  onClick={() => onOpenGuide(g.id)}
+                  className="press px-3 py-1 rounded-full text-xs font-medium border cursor-pointer hover:bg-[var(--accent-primary-soft)]"
+                  style={{ borderColor: 'var(--border-strong)', color: 'var(--text-primary)' }}
+                >
+                  {lang === 'zh' ? g.title_zh : g.title_en}
+                </button>
+              ))}
+            </div>
           </div>
         )}
 

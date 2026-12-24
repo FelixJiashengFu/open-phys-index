@@ -3,8 +3,8 @@
 
 New entries in data/seeds.json normally reach the site on the next weekly sync, when
 sync_refresh.py hydrates every seed through GraphQL. This script does the same for just the seeds
-that the catalog lacks, so a seed added by hand shows up at once and verify_methodology.py check 20
-(100% seed recall) keeps passing.
+that the catalog lacks, so a seed added by hand shows up at once. It is optional: a new seed that carries
+an "added" date passes verify_methodology.py check 20 and waits for the next sync (see seed_status.py).
 
 For each missing seed it reads the repository from the GitHub REST search API, then scores,
 classifies and ranks it exactly as sync_refresh.py does (signals "seed" + "topic", marked newly
