@@ -12,6 +12,7 @@ import { SOURCE_LABELS, t } from '../i18n/translations';
 import type { Lang, RepoRecord } from '../types/catalog';
 import { PlatformBadge } from './PlatformBadge';
 import { RepoName } from './RepoRow';
+import { useLiveAnnouncer } from './LiveAnnouncer';
 
 interface RepoDrawerProps {
   repo: RepoRecord | null;
@@ -38,7 +39,9 @@ export function RepoDrawer({
 }: RepoDrawerProps) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const copyTimerRef = useRef<number | null>(null);
   const [copiedCmd, setCopiedCmd] = useState<string | null>(null);
+  const { announce } = useLiveAnnouncer();
   const isOpen = repo !== null;
   const { guides } = useGuides(isOpen);
 
@@ -51,9 +54,21 @@ export function RepoDrawer({
 
   useEffect(() => {
     if (!repo) return;
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = null;
+    }
     setCopiedCmd(null);
     panelRef.current?.scrollTo({ top: 0 });
   }, [repo?.id]);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const similar = useMemo(
     () => (repo && !isHydratingFull ? findSimilarRepos(catalog, repo, 6) : []),
@@ -98,9 +113,16 @@ export function RepoDrawer({
     try {
       await navigator.clipboard.writeText(text);
       setCopiedCmd(kind);
-      setTimeout(() => setCopiedCmd(null), 1500);
+      announce(t(lang, 'copySuccessAnnouncement', { cmd: text }), 'polite');
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        copyTimerRef.current = null;
+        setCopiedCmd(null);
+      }, 1500);
     } catch {
-      // ignore
+      announce(t(lang, 'copyErrorAnnouncement'), 'assertive');
     }
   };
 
@@ -296,7 +318,11 @@ export function RepoDrawer({
                 </div>
                 <button
                   type="button"
-                  aria-label={`${t(lang, 'copy')}: ${item.cmd}`}
+                  aria-label={
+                    copiedCmd === item.kind
+                      ? `${t(lang, 'copied')}: ${item.cmd}`
+                      : `${t(lang, 'copy')}: ${item.cmd}`
+                  }
                   onClick={() => copy(item.cmd, item.kind)}
                   className="press shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] cursor-pointer hover:bg-[var(--accent-primary-soft)]"
                   style={{ borderColor: 'var(--border-control)', color: 'var(--text-secondary)' }}
