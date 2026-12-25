@@ -469,6 +469,12 @@ HARD_BLOCKED_REPOS = {
     "photonstorm/phaser", "lens/lens", "lensapp/lens", "prismjs/prism", "adobe/react-spectrum",
     "quantumultx/quantumultx", "lasergrbl/lasergrbl", "luxonis/depthai", "home-assistant/core",
     "quarkusio/quarkus", "warpdotdev/warp", "eclipse/che", "eclipse-theia/theia",
+    # Popular repos that a topic, an arXiv link or one physics word let in, with no physics software inside
+    "hesreallyhim/awesome-claude-code", "developer-y/cs-video-courses", "thealgorithms/c", "thealgorithms/c-plus-plus",
+    "google-research/google-research", "terryyin/lizard", "nextflow-io/nextflow", "misakago/langcore-live2d-studio",
+    "facebookarchive/rebound", "facebookarchive/pop", "kylecorry31/trail-sense", "hongbo-miao/lab", "janosh/blog",
+    "quipnetwork/quip-solver", "s0xdk/ghostty-blackhole", "openintrostat/ims", "neokrasav4ik/aibrush",
+    "gigahidjrikaaa/engineering-books", "cheyanneshariat/overcite", "sahandha/eif", "gopala-kr/summary",
 }
 
 TRAP_KEYWORDS = [
@@ -748,11 +754,216 @@ BLOCKCHAIN_LANGUAGES = {"ligolang", "solidity", "vyper"}
 EDITOR_THEME_RE = re.compile(r"\b(colou?r[- ]themes?|editor[- ]themes?|vs ?code themes?|syntax themes?)\b")
 
 
+# Homonyms: a physics word used in another sense. Each rule holds
+#   reason, the physics words that have the other sense, wording that proves that sense, wording that vetoes it.
+# A repo is dropped only when the wording matches, the veto does not, and every physics hit it has is one of
+# those words. So "pi-hole: a black hole for Internet advertisements" goes, and a black-hole ray tracer stays.
+GENERIC_PHYS_HITS = {"physics", "physics-simulation", "physics-simulations", "physics-engine"}
+HOMONYM_RULES: list[tuple[str, str, str, str]] = [
+    (
+        "ad_blocking",
+        r"black[- ]holes?",
+        r"\b(advertis\w*|ad[- ]?block\w*|ad[- ]?lists?|adguard|pi-?hole|dns|sinkhole|null[- ]?rout\w*|bgp|rtbh|"
+        r"block-?lists?|hosts file|malware|spam|firewall)\b",
+        r"\b(merger\w*|accret\w*|kerr|schwarzschild|gravitational)\b",
+    ),
+    (
+        "desktop_eyecandy",
+        r"black[- ]holes?|dark[- ]matter",
+        r"\b(grub2?|wallpapers?|screensavers?|obsidian|second[- ]brain|discord|minecraft)\b",
+        r"\b(ray[- ]?trac\w*|relativistic\w*|geodesics?|kerr|schwarzschild|gravitational\w*|halo\w*|detect\w*)\b",
+    ),
+    (
+        "ui_animation",
+        r"friction|particle-physics",
+        r"\A(?=.*\b(react|vue(?:\.js)?|angular|flutter|swiftui|jetpack[- ]compose|ios|macos|android|user interfaces?|ui|css|"
+        r"javascript|js)\b)(?=.*\b(animations?|scroll\w*|fling|(?:range )?sliders?|layout|recyclerview|swipe\w*|easing|"
+        r"tween\w*)\b)",
+        r"\b(courses?|seminar|research|papers?|rigid|soft[- ]body|fluids?|pendulum|n-body|graphical user interface|robot\w*|"
+        r"newton\w*|solvers?|collisions?|equations?|gravity|orbit\w*|waves?|teaching|educat\w*|learn\w*|interactive simulations?|"
+        r"boids?|physics simulation(?! layout)|simulation engine|motion (?:demo|simulation)|molecular[- ]dynamics|gears?|"
+        r"simulates? the physics|physics/maths)\b",
+    ),
+    ("sip_capture", r"hep", r"\b(sip|voip|rtp|rtcp|homer|sipcapture|kamailio|opensips|captagent)\b", r"\b(lhc|cern|particle)\b"),
+    (
+        "agile_epics",
+        r"epics",
+        r"\b(jira|redux|rxjs|ngrx|agile|scrum|kanban|sprints?|user stories|backlog)\b",
+        r"\b(archiver|ioc|control systems?|beamlines?|sirius|synchrotron|channel access|pvaccess|accelerator)\b",
+    ),
+    ("payments", r"cmb", r"(支付|招商|银行|\b(?:wechat ?pay|alipay|e-?bank\w*)\b)", r"\b(cosmic|cosmolog\w*|planck)\b"),
+    (
+        "cfd_trading",
+        r"cfds?",
+        r"\b(trad(?:er|ers|ing)|trade cfds|forex|metatrader|mt[45]|ctrader|bitcoin|crypto finance|stock market|"
+        r"contracts? for difference|cloudflared?|cloudflare-detection|cumulative flow|investment)\b",
+        r"\b(fluids?|turbulen\w*|navier|euler|finite|mesh\w*|aerodynam\w*|openfoam|fluent|solvers?|lattice)\b",
+    ),
+    (
+        "js_build_tool",
+        r"neutrinos?",
+        r"\b(webpack\w*|eslint|babel|javascript projects?|neutrino-preset|neutrino-middleware|firefox)\b",
+        r"\b(oscillation\w*|detectors?|icecube|dune|physics|flavou?r)\b",
+    ),
+    ("benchmark_cli", r"hyperfine", r"\b(benchmark\w*)\b", r"\b(atom\w*|spectr\w*|splitting|qubits?|epr|nmr|coupling)\b"),
+    (
+        "web_framework",
+        r"tokamaks?|stellarators?",
+        r"\b(swiftui|swiftwasm|webassembly|web framework|dependency injection|jsx|api router)\b",
+        r"\b(plasma\w*|fusion|reactors?|simulat\w*|magnetic|equilibri\w*)\b",
+    ),
+    (
+        "speech_audio",
+        r"phonons?|acoustics",
+        r"\b(tts|text[- ]to[- ]speech|speaking style|voice conversion)\b",
+        r"\b(lattice|crystal\w*|thermal|room|wave\w*)\b",
+    ),
+    (
+        "tracing_optics",
+        r"optics",
+        r"\b(apollo|graphql|algebraic data types?|union-types|functional[- ]programming|profunctors?|sfp\+?|qsfp|transceivers?)\b",
+        r"\b(laser\w*|photon\w*|light|hologra\w*|diffract\w*|coherent|wavelengths?)\b",
+    ),
+    (
+        "chaos_engineering",
+        r"chaos[- ]theory|chaotic systems?",
+        r"\b(chaos[- ](?:engineering|monkey|testing)|fault injection|kubernetes|microservices?)\b",
+        r"\b(lorenz|attractors?|lyapunov|bifurcation\w*|fractals?|encrypt\w*|cryptograph\w*|random|graphics)\b",
+    ),
+    ("networking_plugin", r"turbulen(?:t|ce)", r"\b(networking plugin|naia\S*|webrtc|multiplayer)\b", r"\b(fluids?|cfd|flow)\b"),
+    ("meteor_js", r"astronomy", r"\b(meteor\.?js|model layer for meteor|mantra)\b", r"\b(telescopes?|stars?|sky|planets?)\b"),
+    (
+        "neural_tensor_net",
+        r"tensor[- ]networks?",
+        r"\b(neural[- ]tensor[- ](?:networks?|layer)|logic tensor networks?|sparse tensor network engine|"
+        r"graph similarity|stock (?:market )?prediction|knowledge base completion|recommender)\b",
+        r"\b(quantum|dmrg|mps|peps|matrix product|many-body|contraction)\b",
+    ),
+    ("vision_operator", r"neural operators?", r"\b(visual recognition|inverting the inherence of convolution)\b", r"\b(pdes?|differential)\b"),
+    (
+        "quant_finance",
+        r"symbolic[- ]regression|dynamical[- ]systems?|nonlinear[- ]dynamics",
+        r"\b(alpha factors?|formulaic alpha|technical factors?|stock factors?|quantitative (?:trading|finance)|dsge|"
+        r"heterogeneous agent models?)\b",
+        r"\b(physic\w*|chaos|chaotic|turbulen\w*)\b",
+    ),
+    (
+        "crypto_mining",
+        r"quantum[- ](?:comput\w*|algorithms?|annealing|resistant|information|mechanics|physics|networks?)|qubo|ising|qubits?",
+        r"\b(blockchain\w*|bitcoin|btc|ethereum|solana|web3|defi|nfts?|cryptocurrenc\w*|hard fork|mining stack|"
+        r"token(?:omics| sale)|smart contracts?|dao)\b",
+        r"\b(qiskit|cirq|pennylane|portfolio optimi\w*|quantum money|qkd|bb84|simulators?|circuits?|vqe|qaoa|grover\w*|annealers?)\b",
+    ),
+    (
+        "encrypted_storage",
+        r"quantum[- ](?:comput\w*|algorithms?|resistant|information)|qubits?",
+        r"\b(encrypted? (?:storage|messag\w*|data store|chat|files?|tunnel)|post-quantum encryption|"
+        r"encryption for sensitive data|strong encryption|password managers?)\b",
+        r"\b(qiskit|cirq|pennylane|qkd|bb84|shor\w*|grover\w*|circuits?|simulat\w*)\b",
+    ),
+    ("anime_avatar", r"", r"\b(live2d|vtubers?|mikumikudance|mmd)\b", r"\b(solvers?|equations?|research)\b"),
+    ("linux_desktop", r"", r"\b(wayland|hyprland|i3wm|dotfiles|linux[- ]desktop)\b", r"\b(solvers?|equations?|research|lab|teaching)\b"),
+]
+_HOMONYM_COMPILED = [
+    (reason, re.compile(words), re.compile(context, re.DOTALL), re.compile(veto))
+    for reason, words, context, veto in HOMONYM_RULES
+]
+
+
+def homonym_reason(repo: dict[str, Any]) -> str | None:
+    """Name the other sense when a physics homonym is the only physics evidence a repo has, else None."""
+    head_text = " ".join(
+        [str(repo.get("full_name") or ""), str(repo.get("description") or ""), " ".join(repo.get("topics") or [])]
+    ).lower()
+    specific: set[str] | None = None
+    for reason, words, context, veto in _HOMONYM_COMPILED:
+        if not context.search(head_text) or veto.search(head_text):
+            continue
+        if specific is None:  # only records with an off-topic context pay for the full physics scan
+            hits = {m.lower() for m in STRONG_PHYS_TERMS_RE.findall(_norm_text(repo))}
+            hits |= {str(t).lower() for t in (repo.get("topics") or [])} & STRICT_PHYS_TOPICS
+            if not hits:
+                return None
+            specific = hits - GENERIC_PHYS_HITS
+        # Bare "physics" says nothing about the sense, so only the animation, avatar and desktop rules act on it
+        if specific and words.pattern and all(words.fullmatch(h) for h in specific):
+            return reason
+        if not specific and reason in {"ui_animation", "anime_avatar", "linux_desktop"}:
+            return reason
+    return None
+
+
+# Physics organizations are crawled whole, so their upkeep repos come along: websites, logos, CI actions,
+# package recipes, container images, nightly builds. None of them is a tool. The rules need the repo name and,
+# where there is one, the description to agree, because names alone mislead (idaholab/LOGOS is an optimizer).
+HOUSEKEEPING_KEEP_STARS = 10  # recipes and images that people really install from stay
+_HK_SITE_NAME = re.compile(r"\.github\.(?:io|com)$|(?:^|[-_.])(?:website|web-?site|homepage|webpage|www)$")
+_HK_DOMAIN_NAME = re.compile(r"\.(?:org|com|net|io|dev|eu|ch|de|science)$")
+_HK_SITE_TEXT = re.compile(r"\b(?:web ?site|web ?pages?|home ?page|landing page|github pages|jekyll|hugo)\b")
+_HK_SITE_VETO = re.compile(  # a site that teaches, computes or serves data is a resource of its own
+    r"\b(?:tutorials?|lessons?|courses?|training|workshops?|schools?|lectures?|learn|introduction|(?:text ?)?books?|"
+    r"hand ?book|notes|review article|simulat\w*|interactive|calculators?|databases?|catalog(?:ue)?s?|data ?sets?|"
+    r"open data|data portal|viewer|visuali[sz]\w*|web ?apps?|explorer|benchmarks?|gallery|exercises|playground|"
+    r"demos?|tools?|toolkit|librar(?:y|ies)|documentation|docs|specification)\b"
+)
+_HK_BRAND_NAME = re.compile(r"(?:^|[-_.])(?:logos?|branding|artwork|governance|newsletters?|meetings?|minutes|blog|roadmap)$")
+_HK_BRAND_TEXT = re.compile(r"\b(?:logos?|branding|artwork|governance|newsletters?|meetings?|minutes|blog\w*|roadmap)\b")
+_HK_CI_NAME = re.compile(
+    r"pre-?commit|(?:^|[-_])(?:gh-|github-)?actions?$|^actions?[-_]|(?:^|[-_])(?:github-)?workflows?$|"
+    r"(?:^|[-_])ci(?:[-_]|$)|^setup-"
+)
+_HK_CI_TEXT = re.compile(
+    r"\b(?:github[- ]actions?|composite actions?|reusable workflows?|github workflows?|pre-?commit|"
+    r"continuous[- ]integration|ci/cd|ci (?:scripts?|config\w*|jobs?|workflows?|images?|pipelines?|tests?))\b"
+)
+_HK_PACK_NAME = re.compile(
+    r"feedstock$|^conda-|[-_]conda$|conda-?recipes?|^homebrew-|[-_]homebrew$|^spack-|[-_]spack(?:-repo)?$|"
+    r"(?:^|[-_])wheels$|[-_.]nightl(?:y|ies)|^nightly|[-_]debian$|[-_]rpms?$|\.pkg$"
+)
+_HK_PACK_TEXT = re.compile(
+    r"\b(?:recipes?|feedstock|conda-smithy|conda|homebrew|tap|formula[es]?|spack|wheels?|nightl(?:y|ies)|"
+    r"packages|packaging|debian|rpms?)\b"
+)
+_HK_IMAGE_NAME = re.compile(r"(?:^|[-_.])(?:docker\w*|containers?|singularity|apptainer|podman|devcontainers?)(?:[-_.]|$)")
+_HK_IMAGE_TEXT = re.compile(r"\b(?:docker\w*|containers?|containeri[sz]ed|singularity|apptainer|images?)\b")
+_HK_IMAGE_VETO = re.compile(r"\b(?:simulation|simulator|lessons?|tutorials?)\b")
+
+
+def housekeeping_reason(repo: dict[str, Any], phys_orgs: set[str]) -> str | None:
+    """Name the upkeep job of a physics organization's non-tool repo, else None.
+
+    Only repos of the whole-crawled organizations are judged: elsewhere a personal site or a container
+    had to show physics evidence of its own to get in. An organization's ``.github`` repo is never a tool.
+    """
+    owner, _, name = str(repo.get("full_name") or "").strip().lower().partition("/")
+    if name == ".github":
+        return "org_profile"
+    if owner not in phys_orgs:
+        return None
+    desc = str(repo.get("description") or "").strip().lower()
+    text = f"{desc} {' '.join(str(t) for t in repo.get('topics') or []).lower().replace('-', ' ')}"
+    if _HK_BRAND_NAME.search(name) and (not desc or _HK_BRAND_TEXT.search(text)):
+        return "community"
+    if _HK_CI_NAME.search(name) and _HK_CI_TEXT.search(text):
+        return "ci"
+    if _HK_SITE_NAME.search(name) or (_HK_DOMAIN_NAME.search(name) and _HK_SITE_TEXT.search(text)):
+        return None if _HK_SITE_VETO.search(f"{text} {re.sub(r'[-_.]', ' ', name)}") else "website"
+    if int(repo.get("stars") or 0) >= HOUSEKEEPING_KEEP_STARS:
+        return None
+    if _HK_PACK_NAME.search(name) and (not desc or _HK_PACK_TEXT.search(text)):
+        return "packaging"
+    if _HK_IMAGE_NAME.search(name) and (not desc or _HK_IMAGE_TEXT.search(text)) and not _HK_IMAGE_VETO.search(text):
+        return "container"
+    return None
+
+
 def off_topic_reason(repo: dict[str, Any], now: datetime | None = None) -> str | None:
-    """Reject reasons that hold whatever the physics wording: lures, smart contracts, editor themes.
+    """Reject reasons that hold whatever the physics wording: lures, homonyms, smart contracts, themes.
 
     These need no crawl signals, so the merge also applies them to carried-over records every week.
     """
+    if str(repo.get("full_name") or "").strip().lower() in HARD_BLOCKED_REPOS:
+        return "hard_blocked"
     lure = commercial_lure_reason(repo, now)
     if lure:
         return f"lure:{lure}"
@@ -765,6 +976,9 @@ def off_topic_reason(repo: dict[str, Any], now: datetime | None = None) -> str |
         phys = {m.lower() for m in STRONG_PHYS_TERMS_RE.findall(_norm_text(repo))}
         if len(phys) < 3:
             return "trap:editor_theme"
+    homonym = homonym_reason(repo)
+    if homonym:
+        return f"homonym:{homonym}"
     return None
 
 

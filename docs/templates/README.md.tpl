@@ -64,13 +64,14 @@ Specialised low-star GitHub repositories stay invisible to lists sorted by stars
 | What you want to do | Entry point | What it gives you |
 |---|---|---|
 | **Explore and filter all {{total}} tools** | [**Live Web Atlas**](https://felixjiashengfu.github.io/open-phys-index/) (`src/`) | Search with `lang:`, `license:`, `platform:`, `stars:>` and `-negation`; ZH↔EN synonyms such as 引力波 ↔ gravitational waves; {{domains_n}} domains; {{platforms_n}} platforms; Lorenz and reliability analytics; CSV/JSON export |
+| **Start from a task** | [**Guides tab**](https://felixjiashengfu.github.io/open-phys-index/?tab=guides) · [`docs/GUIDES.md`](docs/GUIDES.md) | {{guides_n}} routes, such as fitting an exoplanet transit or decoding a surface code. Each lists a few tools in the order you use them |
 | **Read the 8-chapter math & architecture notes** | [`docs/METHODOLOGY_AND_ARCHITECTURE.md`](docs/METHODOLOGY_AND_ARCHITECTURE.md) | Derivations from the {{sources_n}}-bit provenance mask and Gini $`G={{gini}}`$ to $`s^\star=2{,}153\star`$ saturation, with 20 checks |
 | **Query the compact index from code** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | {{fields_n}}-column dictionary/bitmask schema (`{{compression}}×` smaller than keyed JSON) plus {{desc_zh_n}} curated [`desc_zh.json`](public/data/desc_zh.json) summaries |
 | **Suggest a missing physics tool or run a local sync** | [Submit issue](https://github.com/FelixJiashengFu/open-phys-index/issues/new?template=submit-repo.yml) · [`scripts/sync_refresh.py`](scripts/sync_refresh.py) | Submissions from any of the {{platforms_n}} forges or registries, plus a batched GraphQL refresh |
 
 Three engineering guarantees:
 
-1. **Physics homonyms are rejected.** Physics words collide with unrelated software: `electron` (desktop apps), `quarkus` (Java), `meson` (build system), `pulsar` (messaging), `quasar` (Vue), `telescope.nvim`, `particles.js`, KDE `plasma` and crypto `quantum` tokens. Every candidate passes [`score_physics_relevance`](scripts/taxonomy.py) with negative boundary guards. Trusted physics orgs and institutional forges take precedence. Unit tests and catalog gates check this.
+1. **Physics homonyms are rejected.** Physics words collide with unrelated software: `electron` (desktop apps), `quarkus` (Java), `meson` (build system), `pulsar` (messaging), `quasar` (Vue), `telescope.nvim`, `particles.js`, KDE `plasma` and crypto `quantum` tokens. Even Pi-hole once got in as "a black hole for Internet advertisements". Every candidate passes [`score_physics_relevance`](scripts/taxonomy.py) with negative boundary guards. Trusted physics orgs and institutional forges take precedence. Unit tests and catalog gates check this.
 2. **Each tool appears once.** When a PyPI, conda, Spack, Zenodo, ASCL or HepForge record shares a GitHub slug, DOI or specific homepage with another record, `merge_all_platforms.py` folds it into the canonical card. Provenance bits, normalized licenses, install commands and peer-review flags carry over. The result has **zero duplicate `full_name` keys** across all {{total}} entries.
 3. **Counts add up and outputs are deterministic.** Platform, language and license partitions each sum to exactly $`{{total_tex}}`$. `scripts/gen_visuals.py` writes byte-identical SVG figures on every run.
 
@@ -194,7 +195,8 @@ Every record packs a {{sources_n}}-bit source mask $`\sigma_i`$:
 | [`scripts/merge_all_platforms.py`](scripts/merge_all_platforms.py) · [`normalizers.py`](scripts/normalizers.py) | Cross-platform slug/DOI/homepage deduplication, SPDX/language/URL normalization and the {{fields_n}}-column JSON builder |
 | [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | Schema, hygiene and benchmark gate, plus 20 mathematical, conservation and empirical checks |
 | [`scripts/gen_visuals.py`](scripts/gen_visuals.py) · [`render_docs.py`](scripts/render_docs.py) · [`check_math.mjs`](scripts/check_math.mjs) | Deterministic EN/ZH SVG figures (`docs/assets/`), README rendering from templates, MathJax and link linter |
-| [`data/`](data/) · [`public/data/`](public/data/) | {{seeds_gh_n}} GitHub seeds, {{seeds_ngh_n}} non-GitHub seeds, {{topics_n}} strict topics, `repos.json` (`{{repos_mb}} MB`), `meta.json`, `desc_zh.json` (`{{desc_zh_n}}` curated ZH) |
+| [`scripts/seed_status.py`](scripts/seed_status.py) · [`render_guides.py`](scripts/render_guides.py) | Tracks seeds that wait for a sync or were renamed upstream; checks and renders the task routes |
+| [`data/`](data/) · [`public/data/`](public/data/) | {{seeds_gh_n}} GitHub seeds, {{seeds_ngh_n}} non-GitHub seeds, {{guides_n}} task routes (`guides.json`), {{topics_n}} strict topics, `repos.json` (`{{repos_mb}} MB`), `meta.json`, `desc_zh.json` (`{{desc_zh_n}}` curated ZH) |
 | [`src/`](src/) | React 19 + TypeScript + Tailwind v4 web atlas (particle-zoo hero, insights view, Lorenz and license analytics, structured and ZH↔EN synonym search); WebGL2 glass controls from [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) (MIT, see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)) |
 | [`.github/workflows/`](.github/workflows/) | [`ci.yml`](.github/workflows/ci.yml) (Python, MathJax, SVG and Vite checks) and [`weekly-sync.yml`](.github/workflows/weekly-sync.yml) (Monday `03:00 UTC` sync and Pages deploy) |
 
@@ -259,6 +261,9 @@ python3 scripts/verify_methodology.py
 
 # 3b. Every number in this README is rendered from docs/templates/*.tpl + public/data
 python3 scripts/render_docs.py --check
+
+# 3c. Task routes: every tool resolves, docs/GUIDES*.md are current
+python3 scripts/render_guides.py --check
 
 # 4. Deterministic SVG generation and MathJax/link validation
 python3 scripts/gen_visuals.py

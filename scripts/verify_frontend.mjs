@@ -113,6 +113,10 @@ for (const [q, slug] of [
   ['meep', 'nanocomp/meep'],
   ['plasmapy', 'plasmapy/plasmapy'],
   ['deepxde', 'lululxvi/deepxde'],
+  ['lammps', 'lammps/lammps'],
+  ['openfast', 'openfast/openfast'],
+  ['fipy', 'usnistgov/fipy'],
+  ['tigre', 'cern/tigre'],
 ]) {
   const { hits } = runQuery(`q="${q}"`, { q });
   if (!hits.slice(0, 10).some((r) => r.fullNameLower === slug)) {
@@ -291,6 +295,24 @@ for (const [bq, termRe, suspect] of boundaryChecks) {
 }
 
 // 10c. Commercial-software lures and smart-contract repos stay out of the catalog
+// Popular repos that share one word with physics must not come back
+const homonyms = [
+  'pi-hole/pi-hole', 'pmndrs/react-spring', 'sharkdp/hyperfine', 'neutrinojs/neutrino', 'tokamakui/tokamak',
+  'helei112g/payment', 'irontec/sngrep', 'jagi/meteor-astronomy', 'hesreallyhim/awesome-claude-code',
+].filter((n) => catalog.repoByNameLower.has(n));
+if (homonyms.length > 0) fail(`Homonym repos are back in the catalog: ${homonyms.join(', ')}`);
+
+// Task routes: most tools must open in the drawer, the rest are seeds waiting for a sync
+const guides = JSON.parse(fs.readFileSync(new URL('../data/guides.json', import.meta.url), 'utf8'));
+const guideTools = guides.flatMap((g) => g.steps.map((st) => st.tool.toLowerCase()));
+const guideHits = guideTools.filter((n) => catalog.repoByNameLower.has(n)).length;
+console.log(`  [guides] ${guides.length} routes, ${guideHits}/${guideTools.length} steps resolve in the catalog`);
+// A tool whose project was renamed must open under its new name, not read as waiting for a sync
+const seedAliases = JSON.parse(fs.readFileSync(new URL('../data/state/seed_aliases.json', import.meta.url), 'utf8'));
+const lostAliases = Object.entries(seedAliases).filter(([o, n]) => catalog.repoByNameLower.has(n) && !catalog.repoByNameLower.has(o));
+if (lostAliases.length > 0) fail(`Renamed seeds do not resolve: ${lostAliases.map(([o]) => o).join(', ')}`);
+if (guideHits / guideTools.length < 0.75) fail(`Only ${guideHits} of ${guideTools.length} guide steps resolve in the catalog`);
+
 const offTopicLangs = catalog.repos.filter((r) => r.langLower === 'ligolang' || r.langLower === 'solidity');
 if (offTopicLangs.length > 0) {
   fail(`${offTopicLangs.length} smart-contract repos (LigoLANG/Solidity) are in the catalog, e.g. ${offTopicLangs[0].fullName}`);

@@ -7,10 +7,10 @@
 <h1>OpenPhysIndex · 全球多平台开源物理软件图谱</h1>
 
 <p><b>每周自动更新的开源物理软件全景图谱：粒子与核物理、天体物理、引力波、凝聚态、量子计算、光学、等离子体与聚变、计算流体、地球物理与 AI4Physics</b><br>
-94,987 个已核验工具 · 12 大平台 · 29 条发现通道 · 16 大物理学科 · 80 个子方向 · 中英双语检索（单次查询 &lt; 60 ms）</p>
+99,204 个已核验工具 · 12 大平台 · 29 条发现通道 · 16 大物理学科 · 80 个子方向 · 中英双语检索（单次查询 &lt; 60 ms）</p>
 
 <p>
-  <a href="https://felixjiashengfu.github.io/open-phys-index/"><img alt="在线图谱 94,987 工具" src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E5%9B%BE%E8%B0%B1-94%2C987%20%E5%B7%A5%E5%85%B7-7c3aed?style=flat-square"></a>
+  <a href="https://felixjiashengfu.github.io/open-phys-index/"><img alt="在线图谱 99,204 工具" src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E5%9B%BE%E8%B0%B1-99%2C204%20%E5%B7%A5%E5%85%B7-7c3aed?style=flat-square"></a>
   <a href="#生态全景13-大代码与科研平台"><img alt="平台与通道" src="https://img.shields.io/badge/%E8%A6%86%E7%9B%96%E5%B9%B3%E5%8F%B0-12%20%C2%B7%2029%20%E9%80%9A%E9%81%93-0f766e?style=flat-square"></a>
   <a href="#16-大物理学科"><img alt="学科与子方向" src="https://img.shields.io/badge/%E7%89%A9%E7%90%86%E5%AD%A6%E7%A7%91-16%20%C2%B7%2080%20%E5%AD%90%E6%96%B9%E5%90%91-ea580c?style=flat-square"></a>
   <a href="docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md"><img alt="20 项数理核验" src="https://img.shields.io/badge/%E6%95%B0%E7%90%86%E6%A0%B8%E9%AA%8C-20%20%E9%A1%B9-15803d?style=flat-square"></a>
@@ -33,7 +33,7 @@
 
 <img src="docs/assets/hero-preview.zh.svg" width="920" alt="各学科的收录量和学科交集。条形图列出 16 个学科的数量与占比，热图显示每对学科共有的条目数。">
 
-<sub>图 A 的占比以全库 94,987 条记录为分母，同一条记录可归入多个学科。图 B 的行列沿用图 A 的学科编号，斜线表示同一学科。</sub>
+<sub>图 A 的占比以全库 99,204 条记录为分母，同一条记录可归入多个学科。图 B 的行列沿用图 A 的学科编号，斜线表示同一学科。</sub>
 
 </div>
 
@@ -56,49 +56,50 @@
 
 <table>
   <tr>
-    <td align="center" width="25%"><h3>94,987</h3><sub>已核验物理工具<br>82,346 个 GitHub · 12,641 个 GitHub 之外</sub></td>
+    <td align="center" width="25%"><h3>99,204</h3><sub>已核验物理工具<br>86,431 个 GitHub · 12,773 个 GitHub 之外</sub></td>
     <td align="center" width="25%"><h3>12 × 29</h3><sub>有收录的平台<br>× 发现通道</sub></td>
-    <td align="center" width="25%"><h3>46,104</h3><sub>活跃小众宝藏（&lt;60★）<br>来自 G = 0.9391 的长尾</sub></td>
-    <td align="center" width="25%"><h3>&lt; 60 ms</h3><sub>CI 检索延迟门槛<br>26.43 MB 列式索引（1.77×）</sub></td>
+    <td align="center" width="25%"><h3>48,582</h3><sub>活跃小众宝藏（&lt;60★）<br>来自 G = 0.9287 的长尾</sub></td>
+    <td align="center" width="25%"><h3>&lt; 60 ms</h3><sub>CI 检索延迟门槛<br>27.34 MB 列式索引（1.77×）</sub></td>
   </tr>
 </table>
 
 | 你想做什么 | 入口 | 能得到什么 |
 |---|---|---|
-| **交互式浏览并筛选全部 94,987 个工具** | [**在线网页图谱**](https://felixjiashengfu.github.io/open-phys-index/)（`src/`） | 支持 `lang:`、`license:`、`platform:`、`stars:>`、`-排除词`；中英同义词（如 引力波 ↔ gravitational waves）；16 大学科、12 个平台；洛伦兹曲线与可靠性分析；CSV/JSON 导出 |
-| **阅读 8 章数理与架构说明** | [`docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md`](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md) | 从 29 位来源掩码、基尼系数 $`G=0.9391`$ 到 $`s^\star=2{,}153\star`$ 饱和点的推导，附 20 项核验 |
-| **在代码中查询紧凑索引** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21 列字典/位掩码结构（比键值 JSON 小 `1.77×`），外加 521 条人工撰写的 [`desc_zh.json`](public/data/desc_zh.json) 中文简介 |
+| **交互式浏览并筛选全部 99,204 个工具** | [**在线网页图谱**](https://felixjiashengfu.github.io/open-phys-index/)（`src/`） | 支持 `lang:`、`license:`、`platform:`、`stars:>`、`-排除词`；中英同义词（如 引力波 ↔ gravitational waves）；16 大学科、12 个平台；洛伦兹曲线与可靠性分析；CSV/JSON 导出 |
+| **从研究任务出发** | [**任务路线**](https://felixjiashengfu.github.io/open-phys-index/?tab=guides) · [`docs/GUIDES.zh-CN.md`](docs/GUIDES.zh-CN.md) | 35 条路线，例如拟合系外行星凌星、给表面码译码；每条按使用顺序列出几个工具 |
+| **阅读 8 章数理与架构说明** | [`docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md`](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md) | 从 29 位来源掩码、基尼系数 $`G=0.9287`$ 到 $`s^\star=2{,}153\star`$ 饱和点的推导，附 20 项核验 |
+| **在代码中查询紧凑索引** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21 列字典/位掩码结构（比键值 JSON 小 `1.77×`），外加 821 条人工撰写的 [`desc_zh.json`](public/data/desc_zh.json) 中文简介 |
 | **推荐遗漏的物理工具或本地同步** | [提交 Issue](https://github.com/FelixJiashengFu/open-phys-index/issues/new?template=submit-repo.yml) · [`scripts/sync_refresh.py`](scripts/sync_refresh.py) | 接受来自 12 个代码平台或注册表的推荐，并支持批量 GraphQL 刷新 |
 
 三项工程保证：
 
-1. **拒绝物理同名词误收**：物理词汇常与无关软件撞名，如 `electron`（桌面应用框架）、`quarkus`（Java）、`meson`（构建系统）、`pulsar`（消息队列）、`quasar`（Vue）、`telescope.nvim`、`particles.js`、KDE `plasma` 以及加密货币里的 `quantum`。每个候选都要经过 [`score_physics_relevance`](scripts/taxonomy.py) 的负边界守卫；可信物理组织与研究机构代码平台优先。单元测试与目录门禁会检查这一点。
-2. **每个工具只出现一次**：当 PyPI、conda、Spack、Zenodo、ASCL 或 HepForge 记录与其他记录共享 GitHub 仓库名、DOI 或专属主页时，`merge_all_platforms.py` 把它并入同一张卡片，来源位、规范化许可证、安装命令与同行评审标记一并保留。全部 94,987 条记录中 **`full_name` 重复数为零**。
-3. **数量守恒、输出确定**：平台、语言、许可证三种划分各自精确加总为 $`94{,}987`$；`scripts/gen_visuals.py` 每次运行都生成逐字节相同的 SVG 图。
+1. **拒绝物理同名词误收**：物理词汇常与无关软件撞名，如 `electron`（桌面应用框架）、`quarkus`（Java）、`meson`（构建系统）、`pulsar`（消息队列）、`quasar`（Vue）、`telescope.nvim`、`particles.js`、KDE `plasma` 以及加密货币里的 `quantum`。就连 Pi-hole 也曾凭一句“互联网广告的黑洞”混进黑洞物理。每个候选都要经过 [`score_physics_relevance`](scripts/taxonomy.py) 的负边界守卫；可信物理组织与研究机构代码平台优先。单元测试与目录门禁会检查这一点。
+2. **每个工具只出现一次**：当 PyPI、conda、Spack、Zenodo、ASCL 或 HepForge 记录与其他记录共享 GitHub 仓库名、DOI 或专属主页时，`merge_all_platforms.py` 把它并入同一张卡片，来源位、规范化许可证、安装命令与同行评审标记一并保留。全部 99,204 条记录中 **`full_name` 重复数为零**。
+3. **数量守恒、输出确定**：平台、语言、许可证三种划分各自精确加总为 $`99{,}204`$；`scripts/gen_visuals.py` 每次运行都生成逐字节相同的 SVG 图。
 
 ---
 
 ## 生态全景（13 大代码与科研平台）
 
 <div align="center">
-<img src="docs/assets/ecosystem-panorama.zh.svg" width="920" alt="各平台收录量（对数刻度），以及最常见的十种语言和许可证标注。13.3% 的条目来自 GitHub 之外。">
+<img src="docs/assets/ecosystem-panorama.zh.svg" width="920" alt="各平台收录量（对数刻度），以及最常见的十种语言和许可证标注。12.9% 的条目来自 GitHub 之外。">
 </div>
 
 <!-- oci:sort-rows col=4 -->
 
 | # | 平台 ID | 集成来源与覆盖范围 | 工具数 | 占比 |
 |---:|---|---|---:|---:|
-| 0 | `github` | 270 个严格话题、104 条 README 查询、366 个物理组织、20 个 awesome 清单、JOSS、arXiv 代码链接、crates.io、npm、403 个人工种子 | **82,346** | 86.7% |
-| 1 | `swmath` | swMATH（zbMATH Open 软件索引）：数学物理与计算物理软件 | **4,487** | 4.7% |
-| 2 | `conda-pypi` | 经 ecosyste.ms 汇总的 PyPI、conda-forge、Spack、Debian Science/Astro 等软件包仓库 | **2,284** | 2.4% |
+| 0 | `github` | 270 个严格话题、104 条 README 查询、544 个物理组织、20 个 awesome 清单、JOSS、arXiv 代码链接、crates.io、npm、693 个人工种子 | **86,431** | 87.1% |
+| 1 | `swmath` | swMATH（zbMATH Open 软件索引）：数学物理与计算物理软件 | **4,490** | 4.5% |
+| 2 | `conda-pypi` | 经 ecosyste.ms 汇总的 PyPI、conda-forge、Spack、Debian Science/Astro 等软件包仓库 | **2,345** | 2.4% |
 | 3 | `gitlab` | GitLab.com 与研究机构代码平台：`gitlab.cern.ch`、`git.ligo.org`、MPCDF、DESY、IN2P3、PSI、KIT、ESRF、DKRZ、NEMO，以及 Bitbucket（`LALSuite`、`Gaudi`、`GADGET-4`、`Quantum ESPRESSO`） | **1,553** | 1.6% |
-| 4 | `ascl` | 天体物理源代码库 (ASCL)：天文与天体物理代码的权威登记库 | **1,254** | 1.3% |
-| 5 | `zenodo` | Zenodo 与 Figshare 上带 DOI 的科研软件存档 | **1,103** | 1.2% |
-| 6 | `sourceforge` | 经典开源物理桌面与高性能计算工具（`Elk`、`XMDS2`、`Gerris`、`JaxoDraw`、`REDUCE`） | **839** | 0.9% |
-| 7 | `huggingface` | 物理基础模型、模拟数据集（`The Well`、PDE 基准）与交互 Spaces | **399** | 0.4% |
-| 8 | `physics-dir` | 物理软件目录：HEP 软件基金会 (HSF)、Astropy 附属包、Qiskit 生态与 Research Software Directory | **243** | 0.3% |
-| 9 | `hepforge` | HepForge 粒子物理托管平台：事例产生器、圈积分库、新物理质谱与暗物质代码（`Herwig`、`WHIZARD`、`SARAH`、`EvtGen`、`GiBUU`） | **240** | 0.3% |
-| 10 | `julia-matlab` | Julia General 注册表（`Oceananigans.jl`、`ITensors.jl`、`Trixi.jl`）与 MATLAB File Exchange | **181** | 0.2% |
+| 4 | `ascl` | 天体物理源代码库 (ASCL)：天文与天体物理代码的权威登记库 | **1,257** | 1.3% |
+| 5 | `zenodo` | Zenodo 与 Figshare 上带 DOI 的科研软件存档 | **1,103** | 1.1% |
+| 6 | `sourceforge` | 经典开源物理桌面与高性能计算工具（`Elk`、`XMDS2`、`Gerris`、`JaxoDraw`、`REDUCE`） | **839** | 0.8% |
+| 7 | `huggingface` | 物理基础模型、模拟数据集（`The Well`、PDE 基准）与交互 Spaces | **429** | 0.4% |
+| 8 | `physics-dir` | 物理软件目录：HEP 软件基金会 (HSF)、Astropy 附属包、Qiskit 生态与 Research Software Directory | **243** | 0.2% |
+| 9 | `hepforge` | HepForge 粒子物理托管平台：事例产生器、圈积分库、新物理质谱与暗物质代码（`Herwig`、`WHIZARD`、`SARAH`、`EvtGen`、`GiBUU`） | **240** | 0.2% |
+| 10 | `julia-matlab` | Julia General 注册表（`Oceananigans.jl`、`ITensors.jl`、`Trixi.jl`）与 MATLAB File Exchange | **216** | 0.2% |
 | 11 | `academic-web` | 课题组与合作组独立网站（`FLUKA`、`PHITS`、`SRIM`、`GENE`、`CASA`、`HEASoft`、`Einstein Toolkit`、`OOMMF`） | **58** | 0.1% |
 | 12 | `journals` | 经 OpenAlex 收录的同行评审软件期刊（`Computer Physics Communications`、`SoftwareX`、`JOSS`、`SciPost Physics Codebases`）。可选：需设置 `OPENALEX_API_KEY` | **0** | 0.0% |
 
@@ -108,28 +109,28 @@
 
 ## 16 大物理学科
 
-每条记录带有 16 位学科位掩码（`domMask`）以及指向 80 个子方向的索引列表（`subIdxs`）。全库 94,987 条记录共有 **117,323** 次学科归属，平均每个工具 **1.235** 个学科；香农熵 $`H = 3.702\text{ bits}`$，达到 $`\log_2 16`$ 的 **92.5%**：
+每条记录带有 16 位学科位掩码（`domMask`）以及指向 80 个子方向的索引列表（`subIdxs`）。全库 99,204 条记录共有 **122,020** 次学科归属，平均每个工具 **1.230** 个学科；香农熵 $`H = 3.694\text{ bits}`$，达到 $`\log_2 16`$ 的 **92.4%**：
 
 <!-- oci:sort-rows col=5 -->
 
 | # | 学科 ID | 中英文范围 | 子方向 | 收录工具 | 代表性旗舰项目 |
 |---:|---|---|---:|---:|---|
-| 1 | `astro-cosmo` | 天体物理与宇宙学 · Astrophysics & Cosmology | 5 | **18,348** | `astropy`、`yt`、`REBOUND`、`CLASS`、`CAMB`、`MESA`、`GADGET-4` |
-| 2 | `general-education` | 通用物理、教学与资源导航 · General Physics & Education | 5 | **14,545** | `VPython`、`PhET`、`ParaView`、`PyVista`、`Stellarium`、awesome 清单 |
-| 3 | `quantum-information` | 量子信息与量子计算 · Quantum Information & Computing | 5 | **12,154** | `Qiskit`、`Cirq`、`PennyLane`、`QuTiP`、`Stim`、`CUDA-Q`、`scqubits` |
-| 4 | `stat-nonlinear` | 统计、非线性与数学物理 · Statistical, Nonlinear & Math Physics | 4 | **10,196** | `DynamicalSystems.jl`、`HOOMD-blue`、`ESPResSo`、`Cadabra`、`xAct`、`smol` |
-| 5 | `fluids-cfd` | 流体力学、湍流与 CFD · Fluid Dynamics & CFD | 5 | **9,914** | `OpenFOAM`、`SU2`、`Dedalus`、`Nek5000`、`PyFR`、`AMReX`、`Basilisk` |
-| 6 | `continuum-multiphysics` | 连续介质、有限元与多物理场 · Continuum, FEM & Multiphysics | 5 | **8,634** | `FEniCSx`、`deal.II`、`MFEM`、`MOOSE`、`Firedrake`、`Gmsh`、`PETSc` |
-| 7 | `geo-space` | 地球、空间与大气物理 · Geophysics, Space & Atmosphere | 5 | **8,116** | `ObsPy`、`SPECFEM3D`、`SimPEG`、`MetPy`、`SunPy`、`WRF`、`Oceananigans.jl` |
-| 8 | `hep-particle` | 粒子物理与高能物理 · Particle & High-Energy Physics | 7 | **6,758** | `ROOT`、`Geant4`、`uproot`、`awkward`、`MadGraph5_aMC@NLO`、`ACTS`、`pyhf` |
-| 9 | `optics-amo` | 光学、光子学与原子分子物理 · Optics, Photonics & AMO | 6 | **6,363** | `Meep`、`Tidy3D`、`gdsfactory`、`ARC`、`ARTIQ`、`HCIPy`、`RADIS` |
-| 10 | `condensed-matter` | 凝聚态与量子多体 · Condensed Matter & Many-Body | 5 | **5,009** | `ITensor`、`TeNPy`、`TRIQS`、`NetKet`、`Kwant`、`Quantum ESPRESSO`、`MuMax3` |
-| 11 | `ai4physics` | 物理 AI 与科学机器学习 · AI4Physics & Scientific ML | 6 | **4,949** | `DeepXDE`、`neuraloperator`、`PhysicsNeMo`、`PhiFlow`、`PySR`、`The Well` |
-| 12 | `gravitation-gw` | 引力、相对论与引力波 · Gravitation, Relativity & GW | 4 | **3,911** | `LALSuite`、`PyCBC`、`bilby`、`GWpy`、`Einstein Toolkit`、`SpECTRE` |
-| 13 | `instrumentation-data` | 实验仪器、数据采集与分析 · Instrumentation, DAQ & Data | 6 | **3,194** | `QCoDeS`、`Bluesky`、`EPICS`、`Mantid`、`pyFAI`、`lmfit`、`Pint` |
-| 14 | `nuclear-radiation` | 核物理与辐射输运 · Nuclear & Radiation Physics | 4 | **2,425** | `OpenMC`、`FLUKA`、`PHITS`、`EGSnrc`、`TOPAS`、`GATE`、`TALYS` |
-| 15 | `plasma-fusion` | 等离子体物理与聚变 · Plasma Physics & Fusion | 4 | **2,197** | `PlasmaPy`、`WarpX`、`Smilei`、`PIConGPU`、`SIMSOPT`、`DESC`、`GENE` |
-| 16 | `accelerator-beam` | 加速器与束流物理 · Accelerator & Beam Physics | 4 | **610** | `Xsuite`、`MAD-X`、`Bmad`、`OCELOT`、`ImpactX`、`elegant`、`SRW` |
+| 1 | `astro-cosmo` | 天体物理与宇宙学 · Astrophysics & Cosmology | 5 | **18,685** | `astropy`、`yt`、`REBOUND`、`CLASS`、`CAMB`、`MESA`、`GADGET-4` |
+| 2 | `general-education` | 通用物理、教学与资源导航 · General Physics & Education | 5 | **16,983** | `VPython`、`PhET`、`ParaView`、`PyVista`、`Stellarium`、awesome 清单 |
+| 3 | `quantum-information` | 量子信息与量子计算 · Quantum Information & Computing | 5 | **12,277** | `Qiskit`、`Cirq`、`PennyLane`、`QuTiP`、`Stim`、`CUDA-Q`、`scqubits` |
+| 4 | `stat-nonlinear` | 统计、非线性与数学物理 · Statistical, Nonlinear & Math Physics | 4 | **10,361** | `DynamicalSystems.jl`、`HOOMD-blue`、`ESPResSo`、`Cadabra`、`xAct`、`smol` |
+| 5 | `fluids-cfd` | 流体力学、湍流与 CFD · Fluid Dynamics & CFD | 5 | **10,037** | `OpenFOAM`、`SU2`、`Dedalus`、`Nek5000`、`PyFR`、`AMReX`、`Basilisk` |
+| 6 | `continuum-multiphysics` | 连续介质、有限元与多物理场 · Continuum, FEM & Multiphysics | 5 | **8,901** | `FEniCSx`、`deal.II`、`MFEM`、`MOOSE`、`Firedrake`、`Gmsh`、`PETSc` |
+| 7 | `geo-space` | 地球、空间与大气物理 · Geophysics, Space & Atmosphere | 5 | **8,317** | `ObsPy`、`SPECFEM3D`、`SimPEG`、`MetPy`、`SunPy`、`WRF`、`Oceananigans.jl` |
+| 8 | `hep-particle` | 粒子物理与高能物理 · Particle & High-Energy Physics | 7 | **6,920** | `ROOT`、`Geant4`、`uproot`、`awkward`、`MadGraph5_aMC@NLO`、`ACTS`、`pyhf` |
+| 9 | `optics-amo` | 光学、光子学与原子分子物理 · Optics, Photonics & AMO | 6 | **6,535** | `Meep`、`Tidy3D`、`gdsfactory`、`ARC`、`ARTIQ`、`HCIPy`、`RADIS` |
+| 10 | `ai4physics` | 物理 AI 与科学机器学习 · AI4Physics & Scientific ML | 6 | **5,100** | `DeepXDE`、`neuraloperator`、`PhysicsNeMo`、`PhiFlow`、`PySR`、`The Well` |
+| 11 | `condensed-matter` | 凝聚态与量子多体 · Condensed Matter & Many-Body | 5 | **5,058** | `ITensor`、`TeNPy`、`TRIQS`、`NetKet`、`Kwant`、`Quantum ESPRESSO`、`MuMax3` |
+| 12 | `gravitation-gw` | 引力、相对论与引力波 · Gravitation, Relativity & GW | 4 | **4,000** | `LALSuite`、`PyCBC`、`bilby`、`GWpy`、`Einstein Toolkit`、`SpECTRE` |
+| 13 | `instrumentation-data` | 实验仪器、数据采集与分析 · Instrumentation, DAQ & Data | 6 | **3,431** | `QCoDeS`、`Bluesky`、`EPICS`、`Mantid`、`pyFAI`、`lmfit`、`Pint` |
+| 14 | `nuclear-radiation` | 核物理与辐射输运 · Nuclear & Radiation Physics | 4 | **2,481** | `OpenMC`、`FLUKA`、`PHITS`、`EGSnrc`、`TOPAS`、`GATE`、`TALYS` |
+| 15 | `plasma-fusion` | 等离子体物理与聚变 · Plasma Physics & Fusion | 4 | **2,226** | `PlasmaPy`、`WarpX`、`Smilei`、`PIConGPU`、`SIMSOPT`、`DESC`、`GENE` |
+| 16 | `accelerator-beam` | 加速器与束流物理 · Accelerator & Beam Physics | 4 | **708** | `Xsuite`、`MAD-X`、`Bmad`、`OCELOT`、`ImpactX`、`elegant`、`SRW` |
 
 <!-- /oci:sort-rows -->
 
@@ -140,7 +141,7 @@
 > **完整方法论**：[**`docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md`**](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md)（[English](docs/METHODOLOGY_AND_ARCHITECTURE.md)）推导了全部排序公式、同名陷阱守卫、去重规则与前端检索复杂度上界，并由 [`scripts/verify_methodology.py`](scripts/verify_methodology.py) 的 **20 项自动核验**支撑。
 
 <div align="center">
-<img src="docs/assets/analytics-math-panels.zh.svg" width="920" alt="GitHub 星标集中度（基尼系数 0.9391）、来源数量、影响力与活跃度得分。前 1% 的 GitHub 仓库占全部星标的 67.1%。">
+<img src="docs/assets/analytics-math-panels.zh.svg" width="920" alt="GitHub 星标集中度（基尼系数 0.9287）、来源数量、影响力与活跃度得分。前 1% 的 GitHub 仓库占全部星标的 60.8%。">
 </div>
 
 ### 1. 归一化综合质量评分（`compute_quality_and_flags`）
@@ -161,13 +162,13 @@ GitHub 影响力在 $`s^{\star} = 10^{45/13.5} - 1 \approx 2{,}153.43`$ 星处�
 
 ### 2. 星标集中度（基尼系数 $`G`$）与小众宝藏识别
 
-把全部 $`N = 82{,}346`$ 个 GitHub 物理仓库按星标排序，基尼系数显示出极强的偏斜：
+把全部 $`N = 86{,}431`$ 个 GitHub 物理仓库按星标排序，基尼系数显示出极强的偏斜：
 
 ```math
-G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.9391 \qquad (\text{top }1\% = 67.1\%\text{ of stars},\;\; s < 60\text{ accounts for }95.5\%).
+G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.9287 \qquad (\text{top }1\% = 60.8\%\text{ of stars},\;\; s < 60\text{ accounts for }95.5\%).
 ```
 
-只按星标排序会埋没专业课题组代码。OpenPhysIndex 用下面的规则找出 **46,104 个活跃小众宝藏**（占全库 `48.5%`）：
+只按星标排序会埋没专业课题组代码。OpenPhysIndex 用下面的规则找出 **48,582 个活跃小众宝藏**（占全库 `49.0%`）：
 
 ```math
 \mathrm{IsNicheGem}(r) \iff \neg\mathrm{archived} \;\land\; s < 60 \;\land\; (\Delta t \le 365 \lor \mathrm{has\_release}) \;\land\; S_{\mathrm{rel}} \ge 35.
@@ -177,8 +178,8 @@ G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.9391
 
 每条记录带有 29 位来源掩码 $`\sigma_i`$：
 
-- **83,947 条（`88.4%`）** 只被一个通道发现（$`\operatorname{popcount}(\sigma_i)=1`$）。
-- **11,040 条（`11.6%`）** 被 2 至 10 个独立通道交叉确认：2 个通道 `8,539` 条、3 个通道 `1,665` 条、4 个及以上 `836` 条。
+- **87,702 条（`88.4%`）** 只被一个通道发现（$`\operatorname{popcount}(\sigma_i)=1`$）。
+- **11,502 条（`11.6%`）** 被 2 至 10 个独立通道交叉确认：2 个通道 `8,890` 条、3 个通道 `1,731` 条、4 个及以上 `881` 条。
 
 ---
 
@@ -196,7 +197,8 @@ G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.9391
 | [`scripts/merge_all_platforms.py`](scripts/merge_all_platforms.py) · [`normalizers.py`](scripts/normalizers.py) | 跨平台仓库名/DOI/主页去重，SPDX/语言/URL 规范化，生成 21 列 JSON |
 | [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | 结构、规范度与基准门禁，以及 20 项数学、守恒与实证核验 |
 | [`scripts/gen_visuals.py`](scripts/gen_visuals.py) · [`render_docs.py`](scripts/render_docs.py) · [`check_math.mjs`](scripts/check_math.mjs) | 确定性中英文 SVG 图（`docs/assets/`）、从模板渲染 README、MathJax 与链接检查 |
-| [`data/`](data/) · [`public/data/`](public/data/) | 403 个 GitHub 种子、118 个非 GitHub 种子、270 个严格话题、`repos.json`（`26.43 MB`）、`meta.json`、`desc_zh.json`（`521` 条人工中文简介） |
+| [`scripts/seed_status.py`](scripts/seed_status.py) · [`render_guides.py`](scripts/render_guides.py) | 跟踪等待同步或已在上游改名的种子；校验并渲染任务路线 |
+| [`data/`](data/) · [`public/data/`](public/data/) | 693 个 GitHub 种子、118 个非 GitHub 种子、35 条任务路线（`guides.json`）、270 个严格话题、`repos.json`（`27.34 MB`）、`meta.json`、`desc_zh.json`（`821` 条人工中文简介） |
 | [`src/`](src/) | React 19 + TypeScript + Tailwind v4 网页图谱（粒子动物园首屏、洞察视图、洛伦兹曲线与许可证分析、结构化与中英同义词检索）；WebGL2 玻璃控件来自 [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass)（MIT，见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)） |
 | [`.github/workflows/`](.github/workflows/) | [`ci.yml`](.github/workflows/ci.yml)（Python、MathJax、SVG 与 Vite 校验）和 [`weekly-sync.yml`](.github/workflows/weekly-sync.yml)（每周一 `03:00 UTC` 同步并部署 Pages） |
 
@@ -261,6 +263,9 @@ python3 scripts/verify_methodology.py
 
 # 3b. 本 README 中的所有数字都由 docs/templates/*.tpl + public/data 渲染
 python3 scripts/render_docs.py --check
+
+# 3c. 任务路线：每个工具都能对应到目录，docs/GUIDES*.md 为最新
+python3 scripts/render_guides.py --check
 
 # 4. 确定性 SVG 生成与 MathJax/链接检查
 python3 scripts/gen_visuals.py

@@ -29,6 +29,9 @@ jobs:
       - name: Verify README & methodology numbers match the live catalog
         run: python scripts/render_docs.py --check
 
+      - name: Verify task routes resolve and docs/GUIDES*.md are current
+        run: python scripts/render_guides.py --check
+
       - name: Verify deterministic SVG figure generation & XML validity
         run: |
           python scripts/gen_visuals.py
@@ -51,7 +54,7 @@ jobs:
         run: npm ci
 
       - name: Validate MathJax syntax, table pipes, widths & links
-        run: node scripts/check_math.mjs README.md README.zh-CN.md docs/METHODOLOGY_AND_ARCHITECTURE.md docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md
+        run: node scripts/check_math.mjs README.md README.zh-CN.md docs/METHODOLOGY_AND_ARCHITECTURE.md docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md docs/GUIDES.md docs/GUIDES.zh-CN.md
 
   frontend-build-and-perf:
     runs-on: ubuntu-latest

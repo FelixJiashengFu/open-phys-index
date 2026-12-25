@@ -48,6 +48,7 @@ from normalizers import (  # noqa: E402
     normalize_license,
     normalize_url,
 )
+from seed_status import load_seed_aliases, with_aliases  # noqa: E402
 from taxonomy import (  # noqa: E402
     DOMAINS,
     DOMAIN_INDEX,
@@ -62,6 +63,7 @@ from taxonomy import (  # noqa: E402
     days_since,
     normalize_platform,
     normalize_source,
+    housekeeping_reason,
     off_topic_reason,
     score_physics_relevance,
 )
@@ -457,9 +459,12 @@ def _reclassify_existing_record(
 
 
 def purge_off_topic(
-    records: dict[str, dict[str, Any]], seeds: set[str], now: datetime | None = None
+    records: dict[str, dict[str, Any]],
+    seeds: set[str],
+    now: datetime | None = None,
+    phys_orgs: set[str] | None = None,
 ) -> tuple[dict[str, dict[str, Any]], dict[str, str]]:
-    """Drop commercial-software lures and other off-topic records on every run, not only on --reclassify.
+    """Drop commercial-software lures, other off-topic records and organization upkeep repos on every run.
 
     A weekly run carries last week's catalog forward without re-auditing it, so a lure that slipped
     in before the guard existed would otherwise stay until the next full rebuild. Seeds are kept.
@@ -468,18 +473,18 @@ def purge_off_topic(
     dropped: dict[str, str] = {}
     for key, rec in records.items():
         if key not in seeds:
-            reason = off_topic_reason(
-                {
-                    "full_name": rec.get("full_name"),
-                    "description": rec.get("desc"),
-                    "topics": rec.get("topics"),
-                    "language": rec.get("language"),
-                    "stars": rec.get("stars"),
-                    "forks": rec.get("forks"),
-                    "created_at": rec.get("created_date"),
-                },
-                now,
-            )
+            repo = {
+                "full_name": rec.get("full_name"),
+                "description": rec.get("desc"),
+                "topics": rec.get("topics"),
+                "language": rec.get("language"),
+                "stars": rec.get("stars"),
+                "forks": rec.get("forks"),
+                "created_at": rec.get("created_date"),
+            }
+            reason = off_topic_reason(repo, now)
+            if not reason and (upkeep := housekeeping_reason(repo, phys_orgs or set())):
+                reason = f"housekeeping:{upkeep}"
             if reason:
                 dropped[key] = reason
                 continue
@@ -590,7 +595,9 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
 
     # Load GitHub & non-GitHub seeds maps (for seed signal verification and classification guarantees)
     gh_seeds_list = _load_json_list(DATA_DIR / "seeds.json")
-    gh_seeds_map = {str(s.get("repo") or "").lower(): s for s in gh_seeds_list if s.get("repo")}
+    gh_seeds_map = with_aliases(
+        {str(s.get("repo") or "").lower(): s for s in gh_seeds_list if s.get("repo")}, load_seed_aliases()
+    )
     for sk in gh_seeds_map:
         if sk in gh_records:
             gh_records[sk]["src_mask"] |= SOURCE_BIT["seed"]
@@ -645,7 +652,7 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
 
     # Commercial-software lures (bought stars, cracked-installer bait) and smart contracts go on every run
     before_lure_purge = gh_records
-    gh_records, lure_dropped = purge_off_topic(gh_records, set(gh_seeds_map), now)
+    gh_records, lure_dropped = purge_off_topic(gh_records, set(gh_seeds_map), now, phys_orgs)
     if lure_dropped:
         filtered_out += len(lure_dropped)
         for k, reason_key in sorted(lure_dropped.items()):
@@ -653,7 +660,7 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
             gone = before_lure_purge[k]
             dropped_gh_samples.append((int(gone.get("stars") or 0), str(gone.get("full_name") or k), reason_key))
         dropped_gh_samples.sort(key=lambda x: (-x[0], x[1].lower()))
-        print(f"[OffTopic] Dropped {len(lure_dropped)} lure / smart-contract / theme repos")
+        print(f"[OffTopic] Dropped {len(lure_dropped)} lure / smart-contract / theme / organization-upkeep repos")
 
     # Owner-flood cap: one account mass-producing near-zero-star repos must not swamp the long tail
     gh_records, flood_dropped = cap_owner_floods(gh_records, phys_orgs, set(gh_seeds_map))
