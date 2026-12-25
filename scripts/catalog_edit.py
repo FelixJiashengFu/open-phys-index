@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from http_utils import write_json_atomic
-from merge_all_platforms import build_top_rows_shard
+from merge_all_platforms import build_top_rows_shard, compute_insights_analytics
 from taxonomy import DOMAINS, PLATFORMS, SOURCES, SUBCATEGORY_INDEX
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -92,6 +92,20 @@ def finalize_catalog(
             s["count"] = sub_counts[SUBCATEGORY_INDEX[s["id"]]]
     for p_meta, count in zip(meta["platforms"], plat_counts):
         p_meta["count"] = count
+    insights_records = [
+        {
+            "stars": int(r[F["stars"]] or 0),
+            "language": langs[int(r[F["langIdx"]])] if 0 <= int(r[F["langIdx"]] or 0) < len(langs) else "Other",
+            "license": lics[int(r[F["licIdx"]])] if int(r[F["licIdx"]] or 0) > 0 and int(r[F["licIdx"]] or 0) < len(lics) else "",
+            "pushed_days": int(r[F["pushedDays"]]) if r[F["pushedDays"]] is not None else 9999,
+            "flags": int(r[F["flags"]] or 0),
+            "src_mask": int(r[F["srcMask"]] or 0),
+            "homepage": str(r[F["homepage"]] or ""),
+            "quality": float(r[F["quality"]] or 0.0),
+            "platform_idx": int(r[F["platformIdx"]] or 0) if "platformIdx" in F else 0,
+        }
+        for r in kept
+    ]
     meta.update(
         {
             "total_repos": len(kept),
@@ -103,6 +117,7 @@ def finalize_catalog(
             "languages": [{"name": l, "count": lang_counts[l]} for l in lang_list],
             "licenses": [{"name": l or "Unspecified", "count": lic_counts.get(l, 0)} for l in lic_list],
             "channel_stats": channel_stats,
+            "insights": compute_insights_analytics(insights_records),
         }
     )
 
