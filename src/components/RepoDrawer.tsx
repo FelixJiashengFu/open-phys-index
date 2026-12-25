@@ -123,7 +123,7 @@ export function RepoDrawer({
     }
   };
 
-  const inGuides = guides.filter((g) => g.steps.some((s) => s.tool.toLowerCase() === repo.fullNameLower));
+  const inGuides = guides.filter((g) => g.steps.some((s) => catalog.repoByNameLower.get(s.tool.toLowerCase()) === repo));
   const matchedDomains = catalog.meta.domains.filter((_, i) => (repo.domMask & (1 << i)) !== 0);
   const matchedSources = catalog.meta.sources.filter((_, i) => (repo.srcMask & (1 << i)) !== 0);
   const repoHref = safeHttpUrl(repo.url);

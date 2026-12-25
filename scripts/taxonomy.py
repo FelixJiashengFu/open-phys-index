@@ -893,6 +893,70 @@ def homonym_reason(repo: dict[str, Any]) -> str | None:
     return None
 
 
+# Physics organizations are crawled whole, so their upkeep repos come along: websites, logos, CI actions,
+# package recipes, container images, nightly builds. None of them is a tool. The rules need the repo name and,
+# where there is one, the description to agree, because names alone mislead (idaholab/LOGOS is an optimizer).
+HOUSEKEEPING_KEEP_STARS = 10  # recipes and images that people really install from stay
+_HK_SITE_NAME = re.compile(r"\.github\.(?:io|com)$|(?:^|[-_.])(?:website|web-?site|homepage|webpage|www)$")
+_HK_DOMAIN_NAME = re.compile(r"\.(?:org|com|net|io|dev|eu|ch|de|science)$")
+_HK_SITE_TEXT = re.compile(r"\b(?:web ?site|web ?pages?|home ?page|landing page|github pages|jekyll|hugo)\b")
+_HK_SITE_VETO = re.compile(  # a site that teaches, computes or serves data is a resource of its own
+    r"\b(?:tutorials?|lessons?|courses?|training|workshops?|schools?|lectures?|learn|introduction|(?:text ?)?books?|"
+    r"hand ?book|notes|review article|simulat\w*|interactive|calculators?|databases?|catalog(?:ue)?s?|data ?sets?|"
+    r"open data|data portal|viewer|visuali[sz]\w*|web ?apps?|explorer|benchmarks?|gallery|exercises|playground|"
+    r"demos?|tools?|toolkit|librar(?:y|ies)|documentation|docs|specification)\b"
+)
+_HK_BRAND_NAME = re.compile(r"(?:^|[-_.])(?:logos?|branding|artwork|governance|newsletters?|meetings?|minutes|blog|roadmap)$")
+_HK_BRAND_TEXT = re.compile(r"\b(?:logos?|branding|artwork|governance|newsletters?|meetings?|minutes|blog\w*|roadmap)\b")
+_HK_CI_NAME = re.compile(
+    r"pre-?commit|(?:^|[-_])(?:gh-|github-)?actions?$|^actions?[-_]|(?:^|[-_])(?:github-)?workflows?$|"
+    r"(?:^|[-_])ci(?:[-_]|$)|^setup-"
+)
+_HK_CI_TEXT = re.compile(
+    r"\b(?:github[- ]actions?|composite actions?|reusable workflows?|github workflows?|pre-?commit|"
+    r"continuous[- ]integration|ci/cd|ci (?:scripts?|config\w*|jobs?|workflows?|images?|pipelines?|tests?))\b"
+)
+_HK_PACK_NAME = re.compile(
+    r"feedstock$|^conda-|[-_]conda$|conda-?recipes?|^homebrew-|[-_]homebrew$|^spack-|[-_]spack(?:-repo)?$|"
+    r"(?:^|[-_])wheels$|[-_.]nightl(?:y|ies)|^nightly|[-_]debian$|[-_]rpms?$|\.pkg$"
+)
+_HK_PACK_TEXT = re.compile(
+    r"\b(?:recipes?|feedstock|conda-smithy|conda|homebrew|tap|formula[es]?|spack|wheels?|nightl(?:y|ies)|"
+    r"packages|packaging|debian|rpms?)\b"
+)
+_HK_IMAGE_NAME = re.compile(r"(?:^|[-_.])(?:docker\w*|containers?|singularity|apptainer|podman|devcontainers?)(?:[-_.]|$)")
+_HK_IMAGE_TEXT = re.compile(r"\b(?:docker\w*|containers?|containeri[sz]ed|singularity|apptainer|images?)\b")
+_HK_IMAGE_VETO = re.compile(r"\b(?:simulation|simulator|lessons?|tutorials?)\b")
+
+
+def housekeeping_reason(repo: dict[str, Any], phys_orgs: set[str]) -> str | None:
+    """Name the upkeep job of a physics organization's non-tool repo, else None.
+
+    Only repos of the whole-crawled organizations are judged: elsewhere a personal site or a container
+    had to show physics evidence of its own to get in. An organization's ``.github`` repo is never a tool.
+    """
+    owner, _, name = str(repo.get("full_name") or "").strip().lower().partition("/")
+    if name == ".github":
+        return "org_profile"
+    if owner not in phys_orgs:
+        return None
+    desc = str(repo.get("description") or "").strip().lower()
+    text = f"{desc} {' '.join(str(t) for t in repo.get('topics') or []).lower().replace('-', ' ')}"
+    if _HK_BRAND_NAME.search(name) and (not desc or _HK_BRAND_TEXT.search(text)):
+        return "community"
+    if _HK_CI_NAME.search(name) and _HK_CI_TEXT.search(text):
+        return "ci"
+    if _HK_SITE_NAME.search(name) or (_HK_DOMAIN_NAME.search(name) and _HK_SITE_TEXT.search(text)):
+        return None if _HK_SITE_VETO.search(f"{text} {re.sub(r'[-_.]', ' ', name)}") else "website"
+    if int(repo.get("stars") or 0) >= HOUSEKEEPING_KEEP_STARS:
+        return None
+    if _HK_PACK_NAME.search(name) and (not desc or _HK_PACK_TEXT.search(text)):
+        return "packaging"
+    if _HK_IMAGE_NAME.search(name) and (not desc or _HK_IMAGE_TEXT.search(text)) and not _HK_IMAGE_VETO.search(text):
+        return "container"
+    return None
+
+
 def off_topic_reason(repo: dict[str, Any], now: datetime | None = None) -> str | None:
     """Reject reasons that hold whatever the physics wording: lures, homonyms, smart contracts, themes.
 

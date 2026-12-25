@@ -1,3 +1,4 @@
+import seedAliases from '../../data/state/seed_aliases.json';
 import { safeHttpUrl, safeInstallCmd } from './safeUrl';
 import type {
   CatalogMeta,
@@ -322,6 +323,11 @@ export function hydrateCatalog(
 
   const repoByNameLower = new Map<string, RepoRecord>();
   for (const r of repos) repoByNameLower.set(r.fullNameLower, r);
+  // Task routes and shared ?repo= links may still use the name a project had before it moved
+  for (const [oldName, newName] of Object.entries(seedAliases as Record<string, string>)) {
+    const moved = repoByNameLower.get(newName);
+    if (moved && !repoByNameLower.has(oldName)) repoByNameLower.set(oldName, moved);
+  }
 
   // Records with CJK or other wide characters get their own chunks so the rest stays one-byte in V8
   const { chunks: searchText, loc: searchTextLoc } = buildSearchChunks(recordText);
