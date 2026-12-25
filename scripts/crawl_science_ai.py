@@ -38,6 +38,7 @@ from ext_common import (  # noqa: E402
     make_record,
     run_connectors,
 )
+from http_utils import validate_url  # noqa: E402
 
 DEFAULT_OUT = CACHE_DIR / "ext_science_ai.json"
 
@@ -205,7 +206,16 @@ def crawl_qiskit(mode: str) -> list[dict[str, Any]]:
         if not str(f.get("name", "")).endswith(".toml"):
             continue
         try:
-            d = tomllib.loads(http_get_text(f["download_url"], accept="text/plain", min_interval=0.05))
+            download_url = str(f.get("download_url") or "")
+            validate_url(download_url, allow_http=False, allowed_hosts={"raw.githubusercontent.com"})
+            d = tomllib.loads(
+                http_get_text(
+                    download_url,
+                    accept="text/plain",
+                    min_interval=0.05,
+                    allowed_hosts={"raw.githubusercontent.com"},
+                )
+            )
         except Exception:
             continue
         gh = d.get("github") or {}

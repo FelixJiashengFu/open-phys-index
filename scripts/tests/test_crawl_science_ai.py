@@ -65,6 +65,29 @@ class CrawlScienceTests(unittest.TestCase):
         self.assertTrue(csa.is_physicsy("Gyrokinetic turbulence code for tokamak plasmas"))
         self.assertFalse(csa.is_physicsy("Accounting spreadsheet helper"))
 
+    def test_crawl_qiskit_rejects_untrusted_download_url(self):
+        listing = [
+            {"name": "evil_http.toml", "download_url": "http://raw.githubusercontent.com/Qiskit/ecosystem/main/a.toml"},
+            {"name": "evil_host.toml", "download_url": "https://evil.example.org/a.toml"},
+            {"name": "evil_file.toml", "download_url": "file:///etc/passwd"},
+            {"name": "good.toml", "download_url": "https://raw.githubusercontent.com/Qiskit/ecosystem/main/good.toml"},
+        ]
+        good_toml = 'name = "qiskit-good"\nurl = "https://github.com/Qiskit/qiskit-good"\ndescription = "Quantum circuit simulator"\n'
+        fetched: list[str] = []
+
+        def fake_get_text(url, **kwargs):
+            fetched.append(url)
+            return good_toml
+
+        with mock.patch.object(csa, "http_get_json", return_value=listing), mock.patch.object(
+            csa, "http_get_text", side_effect=fake_get_text
+        ), mock.patch("socket.getaddrinfo", return_value=[(2, 1, 6, "", ("185.199.108.133", 443))]):
+            recs = csa.crawl_qiskit("weekly")
+
+        self.assertEqual(fetched, ["https://raw.githubusercontent.com/Qiskit/ecosystem/main/good.toml"])
+        self.assertEqual(len(recs), 1)
+        self.assertEqual(recs[0]["id"], "qiskit:qiskit-good")
+
 
 if __name__ == "__main__":
     unittest.main()
