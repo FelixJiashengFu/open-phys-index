@@ -42,6 +42,15 @@ export function isValidInsightsAnalytics(value: unknown): value is InsightsAnaly
   return true;
 }
 
+const FAST_SAFE_URL_RE =
+  /^https?:\/\/(?:[A-Za-z0-9-]+\.)+[A-Za-z][A-Za-z0-9-]*(?:[/?#][^\s"'`{}\[\]\\\x00-\x1f\x7f]*)?$/;
+
+function isSafeHttpUrlFast(raw: string): boolean {
+  if (!raw) return false;
+  if (FAST_SAFE_URL_RE.test(raw)) return true;
+  return Boolean(safeHttpUrl(raw));
+}
+
 export function computeInsightsAnalytics(repos: RepoRecord[]): InsightsAnalytics {
   const cached = analyticsCache.get(repos);
   if (cached) return cached;
@@ -79,7 +88,7 @@ export function computeInsightsAnalytics(repos: RepoRecord[]): InsightsAnalytics
 
     if (r.license && r.license !== 'Unspecified') licensedCount++;
     if (r.language && r.language !== 'Other') identifiedLangCount++;
-    if (r.homepage && safeHttpUrl(r.homepage)) validHomepageCount++;
+    if (r.homepage && isSafeHttpUrlFast(r.homepage)) validHomepageCount++;
     const m = r.srcMask;
     if (m !== 0 && (m & (m - 1)) !== 0) multiChannelCount++;
     if (r.pushedDays <= 365) active365Count++;

@@ -427,33 +427,35 @@ export function FilterSidebar({
 
       {/* Mobile Drawer */}
       {mobileOpen &&
-        createPortal(
-          <div
-            id="mobile-filter-drawer"
-            role="dialog"
-            aria-modal="true"
-            aria-label={t(lang, 'filtersBtn')}
-            className="fixed inset-0 z-50 lg:hidden flex"
-          >
+        (() => {
+          const drawer = (
             <div
-              className="fixed inset-0 bg-black/45"
-              onClick={onCloseMobile}
-              aria-hidden="true"
-            />
-            <div
-              ref={mobilePanelRef}
-              tabIndex={-1}
-              className="relative w-72 max-w-[85vw] h-full p-4 overflow-y-auto scroll-py-3 border-r z-10 rounded-r-3xl"
-              style={{
-                backgroundColor: 'var(--bg-surface)',
-                borderColor: 'var(--border-default)',
-              }}
+              id="mobile-filter-drawer"
+              role="dialog"
+              aria-modal="true"
+              aria-label={t(lang, 'filtersBtn')}
+              className="fixed inset-0 z-50 lg:hidden flex"
             >
-              {renderContent(true)}
+              <div
+                className="fixed inset-0 bg-black/45"
+                onClick={onCloseMobile}
+                aria-hidden="true"
+              />
+              <div
+                ref={mobilePanelRef}
+                tabIndex={-1}
+                className="relative w-72 max-w-[85vw] h-full p-4 overflow-y-auto scroll-py-3 border-r z-10 rounded-r-3xl"
+                style={{
+                  backgroundColor: 'var(--bg-surface)',
+                  borderColor: 'var(--border-default)',
+                }}
+              >
+                {renderContent(true)}
+              </div>
             </div>
-          </div>,
-          document.body
-        )}
+          );
+          return typeof document !== 'undefined' ? createPortal(drawer, document.body) : drawer;
+        })()}
     </>
   );
 }

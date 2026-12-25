@@ -1,5 +1,5 @@
 import type { FilterState, RepoRecord } from '../types/catalog';
-import type { LoadedCatalog, SearchLabels, SearchTextChunk } from './loadCatalog';
+import type { LoadedCatalog, SearchTextChunk } from './loadCatalog';
 import { safeHttpUrl } from './safeUrl';
 
 const SYSTEMS_LANGS = new Set(['rust', 'julia', 'c++', 'c', 'zig', 'fortran']);

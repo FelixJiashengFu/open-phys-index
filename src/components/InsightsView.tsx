@@ -271,7 +271,7 @@ export function InsightsView({
   onFilterSource,
   onFilterLicense,
 }: InsightsViewProps) {
-  const { meta, platforms } = catalog;
+  const { meta, platforms, repos } = catalog;
   const activePlatforms = [...platforms].filter((p) => p.count > 0).sort((a, b) => b.count - a.count);
   const maxPlat = Math.max(1, ...activePlatforms.map((p) => p.count));
   const maxDom = Math.max(1, ...meta.domains.map((d) => d.count));

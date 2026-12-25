@@ -333,12 +333,12 @@ describe('Catalog UI performance optimizations', () => {
       onFilterLicense: vi.fn(),
     };
 
-    // First mount computes analytics
+    // First mount computes analytics via the zero-allocation typed-array path (no filter/map copies)
     act(() => {
       root.render(<InsightsView {...props} />);
     });
-    expect(filterSpy).toHaveBeenCalledTimes(1);
-    expect(mapSpy).toHaveBeenCalledTimes(1);
+    expect(filterSpy).toHaveBeenCalledTimes(0);
+    expect(mapSpy).toHaveBeenCalledTimes(0);
     const firstAnalytics = getCatalogAnalytics(catalog);
 
     // Unmount and remount with the same catalog reference
