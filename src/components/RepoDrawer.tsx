@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom';
 import { ArrowUpRight, Check, Copy, ExternalLink, GitFork, Link2, Star, Terminal, X } from 'lucide-react';
 import { useModalDialog } from '../hooks/useModalDialog';
 import { MetricCounter } from './MetricValue';
-import { getBilingualDescription } from '../data/bilingualDesc';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { safeGitCloneUrl, safeHttpUrl, safeInstallCmd } from '../data/safeUrl';
@@ -11,6 +10,7 @@ import { findSimilarRepos } from '../data/searchEngine';
 import { useGuides } from '../hooks/useGuides';
 import { SOURCE_LABELS, t } from '../i18n/translations';
 import type { Lang, RepoRecord } from '../types/catalog';
+import { BilingualDescription } from './BilingualDescription';
 import { PlatformBadge } from './PlatformBadge';
 import { RepoName } from './RepoRow';
 import { useLiveAnnouncer } from './LiveAnnouncer';
@@ -131,9 +131,6 @@ export function RepoDrawer({
   const matchedDomains = catalog.meta.domains.filter((_, i) => (repo.domMask & (1 << i)) !== 0);
   const matchedSources = catalog.meta.sources.filter((_, i) => (repo.srcMask & (1 << i)) !== 0);
   const showHomepage = Boolean(homepageHref) && homepageHref.replace(/\/$/, '') !== repoHref.replace(/\/$/, '');
-  const bi = getBilingualDescription(repo, catalog, catalog.descZhMap);
-  const primaryDesc = lang === 'zh' ? bi.zh || bi.en : bi.en || bi.zh;
-  const secondaryDesc = lang === 'zh' ? (bi.en && bi.en !== primaryDesc ? bi.en : '') : bi.zh && bi.zh !== primaryDesc ? bi.zh : '';
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label={repo.fullName}>
@@ -171,22 +168,17 @@ export function RepoDrawer({
                 />
               )}
             </div>
-            <div className="mt-2 space-y-1.5">
-              <p className="text-sm leading-relaxed break-words [overflow-wrap:anywhere]" style={{ color: 'var(--text-primary)' }}>
-                {primaryDesc || t(lang, 'noDescription')}
-              </p>
-              {secondaryDesc && (
-                <p
-                  className="text-xs leading-relaxed break-words [overflow-wrap:anywhere] flex items-baseline gap-1.5"
-                  style={{ color: 'var(--text-muted)' }}
-                >
-                  <span className="px-1 py-px rounded text-[9px] font-mono-num shrink-0 border" style={{ borderColor: 'var(--border-default)' }}>
-                    {lang === 'zh' ? 'EN' : '中'}
-                  </span>
-                  <span>{secondaryDesc}</span>
-                </p>
-              )}
-            </div>
+            <BilingualDescription
+              repo={repo}
+              catalog={catalog}
+              lang={lang}
+              bilingualDesc
+              emptyFallback={t(lang, 'noDescription')}
+              className="mt-2 space-y-1.5"
+              primaryClassName="text-sm leading-relaxed break-words [overflow-wrap:anywhere]"
+              secondaryClassName="text-xs leading-relaxed break-words [overflow-wrap:anywhere] flex items-baseline gap-1.5"
+              badgeStyle={{ borderColor: 'var(--border-default)' }}
+            />
           </div>
           <button
             ref={closeBtnRef}
@@ -248,14 +240,14 @@ export function RepoDrawer({
           {!repo.isNonGithub ? (
             <>
               <div className="min-w-0">
-                <div style={{ color: 'var(--text-muted)' }}>Stars</div>
+                <div style={{ color: 'var(--text-muted)' }}>{t(lang, 'starsLabel')}</div>
                 <div className="mt-0.5 font-semibold flex items-center gap-1">
                   <Star className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-amber)' }} aria-hidden="true" />
                   {repo.stars.toLocaleString()}
                 </div>
               </div>
               <div className="min-w-0">
-                <div style={{ color: 'var(--text-muted)' }}>Forks</div>
+                <div style={{ color: 'var(--text-muted)' }}>{t(lang, 'forksLabel')}</div>
                 <div className="mt-0.5 font-semibold flex items-center gap-1">
                   <GitFork className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   {repo.forks.toLocaleString()}
@@ -271,7 +263,7 @@ export function RepoDrawer({
               <div className="min-w-0">
                 {repo.stars > 0 ? (
                   <>
-                    <div style={{ color: 'var(--text-muted)' }}>Stars</div>
+                    <div style={{ color: 'var(--text-muted)' }}>{t(lang, 'starsLabel')}</div>
                     <div className="mt-0.5 font-semibold flex items-center gap-1">
                       <Star className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-amber)' }} aria-hidden="true" />
                       {repo.stars.toLocaleString()}
@@ -292,11 +284,11 @@ export function RepoDrawer({
             </>
           )}
           <div className="min-w-0">
-            <div style={{ color: 'var(--text-muted)' }}>Language</div>
+            <div style={{ color: 'var(--text-muted)' }}>{t(lang, 'languageLabel')}</div>
             <div className="mt-0.5 font-semibold truncate">{repo.language}</div>
           </div>
           <div className="min-w-0">
-            <div style={{ color: 'var(--text-muted)' }}>License</div>
+            <div style={{ color: 'var(--text-muted)' }}>{t(lang, 'licenseLabel')}</div>
             <div className="mt-0.5 font-semibold truncate">{repo.license || '—'}</div>
           </div>
         </div>
