@@ -307,6 +307,10 @@ const guides = JSON.parse(fs.readFileSync(new URL('../data/guides.json', import.
 const guideTools = guides.flatMap((g) => g.steps.map((st) => st.tool.toLowerCase()));
 const guideHits = guideTools.filter((n) => catalog.repoByNameLower.has(n)).length;
 console.log(`  [guides] ${guides.length} routes, ${guideHits}/${guideTools.length} steps resolve in the catalog`);
+// A tool whose project was renamed must open under its new name, not read as waiting for a sync
+const seedAliases = JSON.parse(fs.readFileSync(new URL('../data/state/seed_aliases.json', import.meta.url), 'utf8'));
+const lostAliases = Object.entries(seedAliases).filter(([o, n]) => catalog.repoByNameLower.has(n) && !catalog.repoByNameLower.has(o));
+if (lostAliases.length > 0) fail(`Renamed seeds do not resolve: ${lostAliases.map(([o]) => o).join(', ')}`);
 if (guideHits / guideTools.length < 0.75) fail(`Only ${guideHits} of ${guideTools.length} guide steps resolve in the catalog`);
 
 const offTopicLangs = catalog.repos.filter((r) => r.langLower === 'ligolang' || r.langLower === 'solidity');

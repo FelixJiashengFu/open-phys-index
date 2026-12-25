@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Remove off-topic records from the published catalog in place, without a re-crawl.
 
-merge_all_platforms.py now drops commercial-software lures, smart-contract repos and editor themes
-on every run (see taxonomy.off_topic_reason). This script applies the same rule to the catalog that is
+merge_all_platforms.py now drops commercial-software lures, smart-contract repos, editor themes and
+organization upkeep repos on every run (see taxonomy.off_topic_reason and housekeeping_reason). This script applies the same rule to the catalog that is
 already published, so a fix to the guard reaches the site without waiting for the next sync and
 without a merge run whose crawl caches are not present.
 
@@ -26,7 +26,7 @@ PUBLIC_DATA = ROOT / "public" / "data"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from catalog_edit import finalize_catalog, load  # noqa: E402
-from taxonomy import off_topic_reason  # noqa: E402
+from taxonomy import housekeeping_reason, off_topic_reason  # noqa: E402
 
 
 def main() -> None:
@@ -42,24 +42,26 @@ def main() -> None:
     now = datetime.fromisoformat(meta["generated_at"].replace("Z", "+00:00"))
     seeds = {str(s.get("repo") or "").lower() for s in load(ROOT / "data" / "seeds.json")}
 
+    phys_orgs = {str(o).lower() for o in load(ROOT / "data" / "sources_config.json").get("phys_orgs") or []}
+
     kept: list[list[Any]] = []
     dropped: list[tuple[str, int, str]] = []
     for row in repos["rows"]:
         name = row[F["fullName"]]
         reason = None
         if row[F["platformIdx"]] == 0 and name.lower() not in seeds:
-            reason = off_topic_reason(
-                {
-                    "full_name": name,
-                    "description": row[F["desc"]],
-                    "topics": row[F["topics"]],
-                    "language": langs[row[F["langIdx"]]],
-                    "stars": row[F["stars"]],
-                    "forks": row[F["forks"]],
-                    "created_at": row[F["createdDate"]],
-                },
-                now,
-            )
+            repo = {
+                "full_name": name,
+                "description": row[F["desc"]],
+                "topics": row[F["topics"]],
+                "language": langs[row[F["langIdx"]]],
+                "stars": row[F["stars"]],
+                "forks": row[F["forks"]],
+                "created_at": row[F["createdDate"]],
+            }
+            reason = off_topic_reason(repo, now)
+            if not reason and (upkeep := housekeeping_reason(repo, phys_orgs)):
+                reason = f"housekeeping:{upkeep}"
         if reason:
             dropped.append((name, int(row[F["stars"]]), reason))
         else:
