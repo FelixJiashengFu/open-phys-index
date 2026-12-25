@@ -241,6 +241,27 @@ interface InsightsViewProps {
   onFilterLicense?: (licName: string) => void;
 }
 
+export interface CatalogAnalytics {
+  gini: number;
+  top1Share: number;
+  nichePct: number;
+  lorenzPts: [number, number][];
+  bins: number[];
+  maxBin: number;
+  meanQ: number;
+  medianQ: number;
+  licensedPct: number;
+  identifiedLangPct: number;
+  validHomepagePct: number;
+  multiChannelPct: number;
+  beyondGithubPct: number;
+  active365Pct: number;
+}
+
+export function getCatalogAnalytics(catalog: LoadedCatalog): CatalogAnalytics {
+  return resolveInsightsAnalytics(catalog.meta, catalog.repos);
+}
+
 export function InsightsView({
   catalog,
   lang,
@@ -250,7 +271,7 @@ export function InsightsView({
   onFilterSource,
   onFilterLicense,
 }: InsightsViewProps) {
-  const { meta, platforms, repos } = catalog;
+  const { meta, platforms } = catalog;
   const activePlatforms = [...platforms].filter((p) => p.count > 0).sort((a, b) => b.count - a.count);
   const maxPlat = Math.max(1, ...activePlatforms.map((p) => p.count));
   const maxDom = Math.max(1, ...meta.domains.map((d) => d.count));
@@ -264,10 +285,7 @@ export function InsightsView({
     .slice(0, 15);
   const maxSrc = Math.max(1, ...activeSources.map((s) => meta.channel_stats?.[s] || 0));
 
-  const analytics = useMemo(
-    () => resolveInsightsAnalytics(meta, repos),
-    [meta, repos]
-  );
+  const analytics = useMemo(() => getCatalogAnalytics(catalog), [catalog]);
 
   // SVG coordinate helpers for Lorenz chart (viewBox 0 0 360 180)
   const lorenzPath = useMemo(() => {

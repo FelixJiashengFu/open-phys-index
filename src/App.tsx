@@ -65,11 +65,17 @@ function AppContent() {
   const [searchController] = useState(createInputController);
   const searchAnchorRef = useRef<HTMLDivElement>(null);
   const isModalOpen = mobileFiltersOpen || inspectedRepo !== null;
+  const [searchResetVersion, setSearchResetVersion] = useState(0);
 
-  const openSearch = () => {
+  const handleResetFilters = useCallback(() => {
+    setSearchResetVersion((v) => v + 1);
+    resetFilters();
+  }, [resetFilters]);
+
+  const openSearch = useCallback(() => {
     searchAnchorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     searchController.focus();
-  };
+  }, [searchController]);
 
   // Ctrl/Cmd+K focuses the hero search when no modal drawer is open
   useEffect(() => {
@@ -85,7 +91,7 @@ function AppContent() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [isModalOpen, searchController]);
+  }, [isModalOpen, openSearch]);
   const [pendingExport, setPendingExport] = useState<'csv' | 'json' | null>(null);
   const [pendingJumpRepo, setPendingJumpRepo] = useState<string | null>(null);
 
@@ -142,11 +148,56 @@ function AppContent() {
 
   const waitingForFullCatalog = isHydratingFull && !isDefaultLandingQuery;
 
+  const {
+    q: filterQ,
+    domain: filterDomain,
+    sub: filterSub,
+    platform: filterPlatform,
+    preset: filterPreset,
+    lang: filterLang,
+    stars: filterStars,
+    freshness: filterFreshness,
+    hideArchived: filterHideArchived,
+    source: filterSource,
+    license: filterLicense,
+    sort: filterSort,
+  } = filters;
+
   const filteredRepos = useMemo(() => {
-    if (!catalog) return [];
-    if (waitingForFullCatalog) return [];
-    return filterAndSortRepos(catalog, filters);
-  }, [catalog, filters, waitingForFullCatalog]);
+    if (!catalog || waitingForFullCatalog) return [];
+    return filterAndSortRepos(catalog, {
+      q: filterQ,
+      domain: filterDomain,
+      sub: filterSub,
+      platform: filterPlatform,
+      preset: filterPreset,
+      lang: filterLang,
+      stars: filterStars,
+      freshness: filterFreshness,
+      hideArchived: filterHideArchived,
+      source: filterSource,
+      license: filterLicense,
+      sort: filterSort,
+      viewMode: 'list',
+      page: 1,
+      pageSize: 30,
+    });
+  }, [
+    catalog,
+    waitingForFullCatalog,
+    filterQ,
+    filterDomain,
+    filterSub,
+    filterPlatform,
+    filterPreset,
+    filterLang,
+    filterStars,
+    filterFreshness,
+    filterHideArchived,
+    filterSource,
+    filterLicense,
+    filterSort,
+  ]);
 
   const displayTotalMatches =
     isHydratingFull && isDefaultLandingQuery && catalog
@@ -278,7 +329,7 @@ function AppContent() {
 
   const goHome = () => {
     setActiveTab('catalog');
-    resetFilters();
+    handleResetFilters();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -326,6 +377,7 @@ function AppContent() {
             onChangeTab={setActiveTab}
             query={filters.q}
             onQueryChange={(q) => updateFilters({ q })}
+            resetVersion={searchResetVersion}
             searchController={searchController}
             searchAnchorRef={searchAnchorRef}
             onSelectNiche={() => {
@@ -359,7 +411,7 @@ function AppContent() {
                   lang={lang}
                   version={APP_VERSION}
                   onUpdate={(patch) => updateFilters(patch)}
-                  onReset={resetFilters}
+                  onReset={handleResetFilters}
                   mobileOpen={mobileFiltersOpen}
                   onCloseMobile={() => setMobileFiltersOpen(false)}
                 />
@@ -386,7 +438,7 @@ function AppContent() {
                   {waitingForFullCatalog ? (
                     <HydratingListView lang={lang} />
                   ) : pageSlice.length === 0 ? (
-                    <EmptyView lang={lang} onReset={resetFilters} />
+                    <EmptyView lang={lang} onReset={handleResetFilters} />
                   ) : filters.viewMode === 'list' ? (
                     <div className="space-y-3">
                       {pageSlice.map((repo) => (
