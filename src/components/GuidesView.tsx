@@ -10,6 +10,7 @@ import { RepoName } from './RepoRow';
 interface GuidesViewProps {
   catalog: LoadedCatalog;
   lang: Lang;
+  isHydratingFull?: boolean;
   activeGuideId: string;
   onSelectGuide: (id: string) => void;
   onInspect: (repo: RepoRecord) => void;
@@ -22,6 +23,7 @@ function GuideDetail({
   guide,
   catalog,
   lang,
+  isHydratingFull = false,
   onBack,
   onInspect,
   onFilterDomain,
@@ -29,6 +31,7 @@ function GuideDetail({
   guide: Guide;
   catalog: LoadedCatalog;
   lang: Lang;
+  isHydratingFull?: boolean;
   onBack: () => void;
   onInspect: (repo: RepoRecord) => void;
   onFilterDomain: (domainId: string) => void;
@@ -148,7 +151,9 @@ function GuideDetail({
                       ? [`★ ${repo.stars.toLocaleString()}`, repo.language !== 'Other' && repo.language, repo.license]
                           .filter(Boolean)
                           .join(' · ')
-                      : t(lang, 'guidesPendingTool')}
+                      : isHydratingFull
+                        ? ''
+                        : t(lang, 'guidesPendingTool')}
                   </span>
                 </div>
               </div>
@@ -160,7 +165,7 @@ function GuideDetail({
   );
 }
 
-export function GuidesView({ catalog, lang, activeGuideId, onSelectGuide, onInspect, onFilterDomain }: GuidesViewProps) {
+export function GuidesView({ catalog, lang, isHydratingFull = false, activeGuideId, onSelectGuide, onInspect, onFilterDomain }: GuidesViewProps) {
   const { guides, failed, retry } = useGuides();
   const topRef = useRef<HTMLDivElement>(null);
   const chosen = guides.find((g) => g.id === activeGuideId);
@@ -244,6 +249,7 @@ export function GuidesView({ catalog, lang, activeGuideId, onSelectGuide, onInsp
               guide={shown}
               catalog={catalog}
               lang={lang}
+              isHydratingFull={isHydratingFull}
               onBack={() => select('')}
               onInspect={onInspect}
               onFilterDomain={onFilterDomain}
