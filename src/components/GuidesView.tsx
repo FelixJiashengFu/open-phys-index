@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, Check, Link2 } from 'lucide-react';
 import type { LoadedCatalog } from '../data/loadCatalog';
+import { safeHttpUrl } from '../data/safeUrl';
 import { useGuides } from '../hooks/useGuides';
 import { t } from '../i18n/translations';
 import type { Guide, Lang, RepoRecord } from '../types/catalog';
@@ -137,7 +138,7 @@ function GuideDetail({
                     </span>
                   )}
                   <a
-                    href={repo?.url || `https://github.com/${step.tool}`}
+                    href={safeHttpUrl(repo?.url) || `https://github.com/${step.tool}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={t(lang, 'guidesOpenTool', { tool: step.tool })}
