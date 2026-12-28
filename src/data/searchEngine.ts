@@ -1,4 +1,4 @@
-import type { FilterState, RepoRecord } from '../types/catalog';
+import type { FilterState, RepoRecord, SortKey } from '../types/catalog';
 import type { LoadedCatalog, SearchTextChunk } from './loadCatalog';
 import { safeHttpUrl } from './safeUrl';
 
@@ -404,6 +404,86 @@ function anyVariantIn(label: string, variants: string[]): boolean {
 // Narrow to candidate records once they are under 1/6 of the catalog: per-record tests beat a full scan there
 const NARROW_SCAN_RATIO = 6;
 
+const SORT_CACHE_THRESHOLD = 1024;
+type CachedSortKey = Exclude<SortKey, 'quality'>;
+const sortOrderCache = new WeakMap<LoadedCatalog, Partial<Record<CachedSortKey, Int32Array>>>();
+let sortMaskScratch = new Uint8Array(0);
+function getSortMaskBuffer(len: number): Uint8Array {
+  if (sortMaskScratch.length < len) sortMaskScratch = new Uint8Array(len);
+  return sortMaskScratch;
+}
+
+function compareRecords(a: RepoRecord, b: RepoRecord, sort: CachedSortKey): number {
+  if (sort === 'stars') {
+    return b.stars - a.stars || b.quality - a.quality;
+  }
+  if (sort === 'pushed') {
+    return a.pushedDays - b.pushedDays || b.stars - a.stars;
+  }
+  if (sort === 'rising') {
+    return b.starsDelta - a.starsDelta || a.pushedDays - b.pushedDays || b.stars - a.stars;
+  }
+  if (sort === 'created') {
+    return b.createdDateNum - a.createdDateNum || b.stars - a.stars;
+  }
+  if (sort === 'name') {
+    // Plain code-unit order: localeCompare costs ~100+ ms on large catalogs
+    return a.fullNameLower < b.fullNameLower ? -1 : a.fullNameLower > b.fullNameLower ? 1 : 0;
+  }
+  return 0;
+}
+
+function getSortedOrder(catalog: LoadedCatalog, sort: CachedSortKey): Int32Array {
+  let byMode = sortOrderCache.get(catalog);
+  const cached = byMode?.[sort];
+  if (cached) return cached;
+  const list = catalog.repos;
+  const order = new Int32Array(list.length);
+  for (let i = 0; i < list.length; i++) order[i] = i;
+  order.sort((a, b) => compareRecords(list[a], list[b], sort) || a - b);
+  if (!byMode) {
+    byMode = {};
+    sortOrderCache.set(catalog, byMode);
+  }
+  byMode[sort] = order;
+  return order;
+}
+
+function emitSortedFromIds(catalog: LoadedCatalog, ids: Int32Array, count: number, sort: CachedSortKey): RepoRecord[] {
+  const list = catalog.repos;
+  const order = getSortedOrder(catalog, sort);
+  const out: RepoRecord[] = new Array(count);
+  if (count === list.length) {
+    for (let i = 0; i < order.length; i++) out[i] = list[order[i]];
+    return out;
+  }
+  const mask = getSortMaskBuffer(list.length);
+  mask.fill(0, 0, list.length);
+  for (let i = 0; i < count; i++) mask[ids[i]] = 1;
+  for (let i = 0, k = 0; i < order.length; i++) {
+    const id = order[i];
+    if (mask[id]) out[k++] = list[id];
+  }
+  return out;
+}
+
+function sortWithCachedOrder(catalog: LoadedCatalog, out: RepoRecord[], sort: CachedSortKey): RepoRecord[] {
+  const list = catalog.repos;
+  const order = getSortedOrder(catalog, sort);
+  if (out.length === list.length) {
+    for (let i = 0; i < order.length; i++) out[i] = list[order[i]];
+    return out;
+  }
+  const mask = getSortMaskBuffer(list.length);
+  mask.fill(0, 0, list.length);
+  for (let i = 0; i < out.length; i++) mask[out[i].id] = 1;
+  for (let i = 0, k = 0; i < order.length; i++) {
+    const id = order[i];
+    if (mask[id]) out[k++] = list[id];
+  }
+  return out;
+}
+
 let candidateScratch = new Int32Array(0);
 function getCandidateBuffer(len: number): Int32Array {
   if (candidateScratch.length < len) candidateScratch = new Int32Array(len);
@@ -698,6 +778,12 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
 
   if (termGroupCount === 0 && negCount === 0) {
     if (!hasMetaFilter) {
+      if (filters.sort !== 'quality' && list.length > SORT_CACHE_THRESHOLD) {
+        const order = getSortedOrder(catalog, filters.sort);
+        const sorted: RepoRecord[] = new Array(list.length);
+        for (let i = 0; i < order.length; i++) sorted[i] = list[order[i]];
+        return sorted;
+      }
       for (let i = 0; i < list.length; i++) out.push(list[i]);
     } else {
       const buf = getCandidateBuffer(list.length);
@@ -706,6 +792,9 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
         langFilterIdx, langFilterStr, pq.opLang, licFilter, pq.opLicense, hasStarOp, pq.starsMin, pq.starsMax,
         preset, starsBucket, maxPushed,
       );
+      if (filters.sort !== 'quality' && n > SORT_CACHE_THRESHOLD) {
+        return emitSortedFromIds(catalog, buf, n, filters.sort);
+      }
       for (let i = 0; i < n; i++) out.push(list[buf[i]]);
     }
   } else {
@@ -883,17 +972,12 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
       if (diff !== 0) return diff;
       return b.quality - a.quality || b.stars - a.stars;
     });
-  } else if (filters.sort === 'stars') {
-    out.sort((a, b) => b.stars - a.stars || b.quality - a.quality);
-  } else if (filters.sort === 'pushed') {
-    out.sort((a, b) => a.pushedDays - b.pushedDays || b.stars - a.stars);
-  } else if (filters.sort === 'rising') {
-    out.sort((a, b) => b.starsDelta - a.starsDelta || a.pushedDays - b.pushedDays || b.stars - a.stars);
-  } else if (filters.sort === 'created') {
-    out.sort((a, b) => b.createdDateNum - a.createdDateNum || b.stars - a.stars);
-  } else if (filters.sort === 'name') {
-    // Plain code-unit order: localeCompare costs ~100+ ms on large catalogs
-    out.sort((a, b) => (a.fullNameLower < b.fullNameLower ? -1 : a.fullNameLower > b.fullNameLower ? 1 : 0));
+  } else {
+    const sort = filters.sort;
+    if (out.length > SORT_CACHE_THRESHOLD) {
+      return sortWithCachedOrder(catalog, out, sort);
+    }
+    out.sort((a, b) => compareRecords(a, b, sort));
   }
 
   return out;
