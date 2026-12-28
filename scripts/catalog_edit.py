@@ -179,7 +179,11 @@ def finalize_catalog(
 
     write_json_atomic(PUBLIC_DATA / "meta.json", meta, compact=True)
     write_json_atomic(PUBLIC_DATA / "repos.json", {**repos, "rows": kept}, compact=True)
-    write_json_atomic(PUBLIC_DATA / "repos_top.json", build_top_rows_shard(kept, repos["fields"]), compact=True)
+    write_json_atomic(
+        PUBLIC_DATA / "repos_top.json",
+        build_top_rows_shard(kept, repos["fields"], generated_at=meta.get("generated_at", ""), translations=desc_zh),
+        compact=True,
+    )
     write_json_atomic(PUBLIC_DATA / "weekly_changelog.json", changelog, indent=2)
     if desc_zh != desc_zh_all or list(desc_zh) != list(desc_zh_all):
         write_json_atomic(PUBLIC_DATA / "desc_zh.json", desc_zh, indent=2)
