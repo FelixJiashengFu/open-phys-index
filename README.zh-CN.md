@@ -59,7 +59,7 @@
     <td align="center" width="25%"><h3>99,204</h3><sub>已核验物理工具<br>86,431 个 GitHub · 12,773 个 GitHub 之外</sub></td>
     <td align="center" width="25%"><h3>12 × 29</h3><sub>有收录的平台<br>× 发现通道</sub></td>
     <td align="center" width="25%"><h3>48,582</h3><sub>活跃小众宝藏（&lt;60★）<br>来自 G = 0.9287 的长尾</sub></td>
-    <td align="center" width="25%"><h3>&lt; 60 ms</h3><sub>CI 检索延迟门槛<br>27.34 MB 列式索引（1.77×）</sub></td>
+    <td align="center" width="25%"><h3>&lt; 60 ms</h3><sub>CI 检索延迟门槛<br>23.92 MB 列式索引（1.92×）</sub></td>
   </tr>
 </table>
 
@@ -68,7 +68,7 @@
 | **交互式浏览并筛选全部 99,204 个工具** | [**在线网页图谱**](https://felixjiashengfu.github.io/open-phys-index/)（`src/`） | 支持 `lang:`、`license:`、`platform:`、`stars:>`、`-排除词`；中英同义词（如 引力波 ↔ gravitational waves）；16 大学科、12 个平台；洛伦兹曲线与可靠性分析；CSV/JSON 导出 |
 | **从研究任务出发** | [**任务路线**](https://felixjiashengfu.github.io/open-phys-index/?tab=guides) · [`docs/GUIDES.zh-CN.md`](docs/GUIDES.zh-CN.md) | 35 条路线，例如拟合系外行星凌星、给表面码译码；每条按使用顺序列出几个工具 |
 | **阅读 8 章数理与架构说明** | [`docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md`](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md) | 从 29 位来源掩码、基尼系数 $`G=0.9287`$ 到 $`s^\star=2{,}153\star`$ 饱和点的推导，附 20 项核验 |
-| **在代码中查询紧凑索引** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21 列字典/位掩码结构（比键值 JSON 小 `1.77×`），外加 821 条人工撰写的 [`desc_zh.json`](public/data/desc_zh.json) 中文简介 |
+| **在代码中查询紧凑索引** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21 列字典/位掩码结构（比键值 JSON 小 `1.92×`），外加 821 条人工撰写的 [`desc_zh.json`](public/data/desc_zh.json) 中文简介 |
 | **推荐遗漏的物理工具或本地同步** | [提交 Issue](https://github.com/FelixJiashengFu/open-phys-index/issues/new?template=submit-repo.yml) · [`scripts/sync_refresh.py`](scripts/sync_refresh.py) | 接受来自 12 个代码平台或注册表的推荐，并支持批量 GraphQL 刷新 |
 
 三项工程保证：
@@ -198,7 +198,7 @@ G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.9287
 | [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | 结构、规范度与基准门禁，以及 20 项数学、守恒与实证核验 |
 | [`scripts/gen_visuals.py`](scripts/gen_visuals.py) · [`render_docs.py`](scripts/render_docs.py) · [`check_math.mjs`](scripts/check_math.mjs) | 确定性中英文 SVG 图（`docs/assets/`）、从模板渲染 README、MathJax 与链接检查 |
 | [`scripts/seed_status.py`](scripts/seed_status.py) · [`render_guides.py`](scripts/render_guides.py) | 跟踪等待同步或已在上游改名的种子；校验并渲染任务路线 |
-| [`data/`](data/) · [`public/data/`](public/data/) | 693 个 GitHub 种子、118 个非 GitHub 种子、35 条任务路线（`guides.json`）、270 个严格话题、`repos.json`（`27.34 MB`）、`meta.json`、`desc_zh.json`（`821` 条人工中文简介） |
+| [`data/`](data/) · [`public/data/`](public/data/) | 693 个 GitHub 种子、118 个非 GitHub 种子、35 条任务路线（`guides.json`）、270 个严格话题、`repos.json`（`23.92 MB`）、`meta.json`、`desc_zh.json`（`821` 条人工中文简介） |
 | [`src/`](src/) | React 19 + TypeScript + Tailwind v4 网页图谱（粒子动物园首屏、洞察视图、洛伦兹曲线与许可证分析、结构化与中英同义词检索）；WebGL2 玻璃控件来自 [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass)（MIT，见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)） |
 | [`.github/workflows/`](.github/workflows/) | [`ci.yml`](.github/workflows/ci.yml)（Python、MathJax、SVG 与 Vite 校验）和 [`weekly-sync.yml`](.github/workflows/weekly-sync.yml)（每周一 `03:00 UTC` 同步并部署 Pages） |
 
