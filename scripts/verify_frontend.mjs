@@ -191,9 +191,11 @@ if (!Array.isArray(meta.platforms) || meta.platforms.length < 10) {
 if (populatedPlatforms.length < 10) {
   fail(`Expected >= 10 populated platforms, found ${populatedPlatforms.length}`);
 }
-const missingMeta = catalog.repos.filter((r) => !r.searchMetaLower || r.searchMetaLower.trim().length === 0).length;
-if (missingMeta > 0) {
-  fail(`${missingMeta} entries are missing pre-lowercased searchMetaLower`);
+if (!Array.isArray(catalog.searchText) || catalog.searchText.length === 0 || catalog.searchLabels?.domains?.length !== meta.domains.length) {
+  fail('Catalog is missing hydrated searchText or searchLabels');
+}
+if ('searchMetaLower' in catalog.repos[0]) {
+  fail('Hydrated RepoRecord still allocates unused searchMetaLower');
 }
 const missingUrl = catalog.repos.filter((r) => !r.url || !r.url.startsWith('http')).length;
 if (missingUrl > 0) {
@@ -378,10 +380,29 @@ const boundaryChecks = [
   ['jet', /(^|[^a-z0-9])jets?([^a-z0-9]|$)/, (r) => r.langLower === 'jetbrains mps'],
   ['引力波', /(^|[^a-z0-9])(ligo|gravitational)/, (r) => /oligo/.test(r.descLower + r.fullNameLower)],
 ];
+function repoMatchesLabelOrCuratedZh(r, q) {
+  const curatedZh = catalog.descZhMap[r.fullNameLower];
+  if (curatedZh && curatedZh.toLowerCase().includes(q)) return true;
+  const { domains, subs, platforms, registrySources, langs } = catalog.searchLabels;
+  const effDomMask = r.domMask !== 0 ? r.domMask : 1 << r.primaryDomIdx;
+  for (let di = 0; di < domains.length; di++) {
+    if ((effDomMask & (1 << di)) !== 0 && domains[di].includes(q)) return true;
+  }
+  for (let k = 0; k < r.subIdxs.length; k++) {
+    const s = subs[r.subIdxs[k]];
+    if (s && s.includes(q)) return true;
+  }
+  if ((platforms[r.platformIdx] || '').includes(q)) return true;
+  for (let i = 0; i < registrySources.length; i++) {
+    if ((r.srcMask & registrySources[i].bit) !== 0 && registrySources[i].token.includes(q)) return true;
+  }
+  if ((langs[r.langIdx] || '').includes(q)) return true;
+  return false;
+}
 for (const [bq, termRe, suspect] of boundaryChecks) {
   const { hits: bHits } = runQuery(`boundary="${bq}"`, { q: bq, hideArchived: false });
   const leaked = bHits.filter(
-    (r) => suspect(r) && !termRe.test(`${r.descLower} ${r.fullNameLower} ${r.topicsLower}`) && !r.searchMetaLower.includes(bq)
+    (r) => suspect(r) && !termRe.test(`${r.descLower} ${r.fullNameLower} ${r.topicsLower}`) && !repoMatchesLabelOrCuratedZh(r, bq)
   );
   if (leaked.length > 0) {
     fail(`Query "${bq}" matched ${leaked.length} repos only through a word fragment, e.g. ${leaked[0].fullName}`);
