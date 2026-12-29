@@ -82,7 +82,7 @@ function GuideDetail({
       </p>
 
       <div className="mt-4 flex flex-wrap gap-2">
-        <button type="button" onClick={copyLink} className={pill} style={{ borderColor: 'var(--border-default)' }}>
+        <button type="button" onClick={copyLink} className={pill} style={{ borderColor: 'var(--border-control)' }}>
           {copied ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Link2 className="w-3.5 h-3.5" aria-hidden="true" />}
           <span aria-live="polite">{copied ? t(lang, 'copied') : t(lang, 'copyLink')}</span>
         </button>
@@ -91,7 +91,7 @@ function GuideDetail({
             type="button"
             onClick={() => onFilterDomain(domain.id)}
             className={pill}
-            style={{ borderColor: 'var(--border-default)' }}
+            style={{ borderColor: 'var(--border-control)' }}
           >
             <DomainIcon name={domain.icon} className="w-3.5 h-3.5 shrink-0" />
             <span>{t(lang, 'guidesAllInDomain', { domain: pick(lang, domain.name_zh, domain.name_en) })}</span>

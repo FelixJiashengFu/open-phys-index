@@ -225,7 +225,7 @@ export function RepoDrawer({
             type="button"
             onClick={() => copy(window.location.href, 'link')}
             className="press inline-flex items-center gap-1.5 h-10 px-4 rounded-full text-[13px] font-semibold border cursor-pointer hover:bg-[var(--accent-primary-soft)]"
-            style={{ borderColor: 'var(--border-default)', color: 'var(--text-primary)' }}
+            style={{ borderColor: 'var(--border-control)', color: 'var(--text-primary)' }}
           >
             {copiedCmd === 'link' ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Link2 className="w-3.5 h-3.5" aria-hidden="true" />}
             <span aria-live="polite">{copiedCmd === 'link' ? t(lang, 'copied') : t(lang, 'copyLink')}</span>
