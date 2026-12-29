@@ -533,12 +533,13 @@ def crawl_openalex(mode: str) -> list[dict[str, Any]]:
     key = os.environ.get("OPENALEX_API_KEY", "").strip()
     if not key:
         raise RuntimeError("OPENALEX_API_KEY not set; skipping OpenAlex journals connector")
-    key_q = "&api_key=" + urllib.parse.quote(key)
+    auth = {"Authorization": f"Bearer {key}"}
     out: dict[str, dict[str, Any]] = {}
     per_source_pages = 1 if mode == "weekly" else 4
     for sname in OPENALEX_SOURCES:
         srcs = http_get_json(
-            "https://api.openalex.org/sources?search=" + urllib.parse.quote(sname) + "&select=id,display_name,works_count" + key_q,
+            "https://api.openalex.org/sources?search=" + urllib.parse.quote(sname) + "&select=id,display_name,works_count",
+            headers=auth,
             min_interval=1.0,
         )
         cands = [s for s in (srcs.get("results") or []) if str(s.get("display_name", "")).lower() == sname.lower()]
@@ -550,9 +551,9 @@ def crawl_openalex(mode: str) -> list[dict[str, Any]]:
             url = (
                 f"https://api.openalex.org/works?filter=primary_location.source.id:{sid},type:article"
                 "&sort=cited_by_count:desc&per_page=200&cursor=" + urllib.parse.quote(cursor)
-                + "&select=id,doi,title,publication_date,cited_by_count,abstract_inverted_index" + key_q
+                + "&select=id,doi,title,publication_date,cited_by_count,abstract_inverted_index"
             )
-            d = http_get_json(url, min_interval=1.0)
+            d = http_get_json(url, headers=auth, min_interval=1.0)
             for w in d.get("results") or []:
                 title = clean_html(w.get("title"), 160)
                 if not title:
