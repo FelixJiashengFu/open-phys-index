@@ -6,6 +6,7 @@ import { useGuides } from '../hooks/useGuides';
 import { t } from '../i18n/translations';
 import type { Guide, Lang, RepoRecord } from '../types/catalog';
 import { DomainIcon } from './DomainIcon';
+import { MetricCounter } from './MetricValue';
 import { RepoName } from './RepoRow';
 
 interface GuidesViewProps {
@@ -74,9 +75,9 @@ function GuideDetail({
         {t(lang, 'guidesBack')}
       </button>
 
-      <h2 id="guide-title" ref={headingRef} tabIndex={-1} className="font-display outline-none text-[1.7rem] sm:text-[2.1rem] leading-tight">
+      <h3 id="guide-title" ref={headingRef} tabIndex={-1} className="font-display outline-none text-[1.7rem] sm:text-[2.1rem] leading-tight">
         {pick(lang, guide.title_zh, guide.title_en)}
-      </h2>
+      </h3>
       <p className="mt-2 max-w-2xl text-[15px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
         {pick(lang, guide.goal_zh, guide.goal_en)}
       </p>
@@ -148,13 +149,27 @@ function GuideDetail({
                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </a>
                   <span className="font-mono-num text-[12px]" style={{ color: 'var(--text-muted)' }}>
-                    {repo
-                      ? [`★ ${repo.stars.toLocaleString()}`, repo.language !== 'Other' && repo.language, repo.license]
-                          .filter(Boolean)
-                          .join(' · ')
-                      : isHydratingFull
-                        ? ''
-                        : t(lang, 'guidesPendingTool')}
+                    {repo ? (
+                      <>
+                        <MetricCounter metric="stars" value={repo.stars} lang={lang} display="glyph" />
+                        {repo.language && repo.language !== 'Other' && (
+                          <>
+                            <span aria-hidden="true"> · </span>
+                            <span>{repo.language}</span>
+                          </>
+                        )}
+                        {repo.license && (
+                          <>
+                            <span aria-hidden="true"> · </span>
+                            <span>{repo.license}</span>
+                          </>
+                        )}
+                      </>
+                    ) : isHydratingFull ? (
+                      ''
+                    ) : (
+                      t(lang, 'guidesPendingTool')
+                    )}
                   </span>
                 </div>
               </div>
@@ -169,12 +184,32 @@ function GuideDetail({
 export function GuidesView({ catalog, lang, isHydratingFull = false, activeGuideId, onSelectGuide, onInspect, onFilterDomain }: GuidesViewProps) {
   const { guides, failed, retry } = useGuides();
   const topRef = useRef<HTMLDivElement>(null);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(min-width: 1024px)').matches
+      : false,
+  );
   const chosen = guides.find((g) => g.id === activeGuideId);
   // Wide screens show a route beside the list from the start; phones open on the list
   const shown = chosen ?? guides[0];
   const groups = catalog.meta.domains
     .map((d) => ({ domain: d, items: guides.filter((g) => g.domain === d.id) }))
     .filter((g) => g.items.length > 0);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const update = (event?: MediaQueryListEvent) => {
+      setIsDesktop(event ? event.matches : mq.matches);
+    };
+    update();
+    if (typeof mq.addEventListener === 'function') {
+      mq.addEventListener('change', update);
+      return () => mq.removeEventListener('change', update);
+    }
+    mq.addListener(update);
+    return () => mq.removeListener(update);
+  }, []);
 
   // A shared link to one route opens on the route, not on the page header above it
   const linked = useRef(Boolean(activeGuideId));
@@ -192,7 +227,7 @@ export function GuidesView({ catalog, lang, isHydratingFull = false, activeGuide
   return (
     <div ref={topRef} className="relative max-w-[1360px] mx-auto px-4 sm:px-8 py-10 scroll-mt-16">
       <div className={chosen ? 'hidden lg:block' : ''}>
-        <h1 className="font-display text-3xl sm:text-[2.75rem] leading-tight">{t(lang, 'guidesTitle')}</h1>
+        <h2 className="font-display text-3xl sm:text-[2.75rem] leading-tight">{t(lang, 'guidesTitle')}</h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
           {t(lang, 'guidesSubtitle', { n: guides.length || 35 })}
         </p>
@@ -229,7 +264,7 @@ export function GuidesView({ catalog, lang, isHydratingFull = false, activeGuide
                         <button
                           type="button"
                           onClick={() => select(g.id)}
-                          aria-current={chosen && current ? 'true' : undefined}
+                          aria-current={(chosen || isDesktop) && current ? 'true' : undefined}
                           className={`press w-full rounded-xl px-3 py-2.5 lg:py-2 -mx-3 text-left text-[15px] lg:text-[14px] font-medium leading-snug cursor-pointer hover:bg-[var(--accent-primary-soft)] ${
                             current ? 'lg:bg-[var(--accent-primary-soft)]' : ''
                           }`}
