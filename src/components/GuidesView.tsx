@@ -200,7 +200,7 @@ export function GuidesView({ catalog, lang, isHydratingFull = false, activeGuide
 
       {failed && (
         <div className="mt-8 text-sm" style={{ color: 'var(--text-secondary)' }}>
-          <p>{t(lang, 'guidesLoadError')}</p>
+          <p role="alert">{t(lang, 'guidesLoadError')}</p>
           <button
             type="button"
             onClick={retry}
