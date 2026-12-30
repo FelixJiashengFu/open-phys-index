@@ -2,7 +2,25 @@
 
 All notable releases and catalog milestones of **OpenPhysIndex** are documented here.
 
-## [Unreleased]
+## [v1.1.0] — 2026-12-29
+
+### Frontend startup & bundle performance
+- **Frequency-sorted `topicsVocab` dictionary** (#34 — `public/data/repos.json`, `scripts/merge_all_platforms.py`, `scripts/catalog_edit.py`, `scripts/prune_off_topic.py`, `scripts/crawl_github_phys.py`, `src/data/catalogHydration.ts`): encodes column 13 (`topics`) as integer indices into a deduplicated, frequency-sorted `topicsVocab` table while keeping `public/data/repos_top.json` self-contained with raw strings, shrinking raw `repos.json` from `27.34 MiB` to `23.92 MiB` (`1.92×` columnar compression).
+- **Chunked Web Worker catalog hydration** (#35 — `src/data/catalogWorker.ts`, `src/data/catalogHydration.ts`, `src/data/loadCatalog.ts`): offloads `repos.json` fetch, `JSON.parse`, and hydration to a dedicated module worker streaming 1,000-row batches and transferable `searchText` chunks (with `topicsVocab` decoding and metadata parity checks), falling back automatically to time-sliced hydration when `Worker` is unavailable.
+- **Parallel boot & lazy weekly changelog** (#36 — `public/data/repos_top.json`, `src/data/loadCatalog.ts`, `src/hooks/useCatalog.ts`, `src/App.tsx`): embeds `generated_at` and top-200 Chinese descriptions (`descZhMap`) directly into `repos_top.json`, starts `meta.json`, `repos_top.json`, `repos.json`, and `desc_zh.json` in parallel, and fetches `weekly_changelog.json` on demand when the Weekly tab opens.
+- **Lazy-loaded secondary views** (#37 — `src/App.tsx`, `src/components/WeeklyView.tsx`, `src/components/PanelErrorBoundary.tsx`, `src/components/lazyWithRetry.tsx`): split `WeeklyView` out of `InsightsView` and lazy-load `InsightsView`, `WeeklyView`, `GuidesView`, and `RepoDrawer` with retryable error boundaries (verified by `scripts/verify_lazy_views.mjs`).
+- **Faster sorting, related tools & leaner hydration** (#29, #30, #31 — `src/data/searchEngine.ts`, `src/data/catalogHydration.ts`, `src/types/catalog.ts`): added domain/subfield posting lists with bounded top-K insertion in `findSimilarRepos`, lazy per-catalog `Int32Array` pre-sorted index caches for broad non-quality sorts (`stars`, `pushed`, `rising`, `created`, `name`), and removed unused per-row `searchMetaLower` strings.
+
+### Crawler speed & reliability
+- **Stdlib HTTP keep-alive pool & parallel external crawlers** (#32 — `scripts/http_utils.py`, `scripts/ext_common.py`, `scripts/crawl_forges_pkgs.py`, `.github/workflows/weekly-sync.yml`): added thread-local keep-alive connection pooling with single reconnect on stale sockets, thread-safe host pacing, concurrent institutional GitLab crawling, and parallel execution of `crawl_science_ai.py`, `crawl_forges_pkgs.py`, and `crawl_ecosystems_ext.py` during weekly syncs.
+- **Concurrent GitHub hydration & discovery** (#33 — `scripts/crawl_github_phys.py`): raised default GraphQL hydration batches from 40 to 80 with automatic split-and-retry, added thread-safe `CrawlerState` locking and shared adaptive rate-limit backoff, discovery deadline support, and bounded worker pools for discovery and hydration.
+- **OpenAlex header authentication** (#38 — `scripts/crawl_science_ai.py`): sends `OPENALEX_API_KEY` via the `Authorization: Bearer` header instead of the URL query string.
+
+### Security & accessibility
+- **Strict install-command templates** (#42 — `scripts/normalizers.py`, `src/data/safeUrl.ts`): replaced prefix-only allowlists with synchronized full-string anchored regex templates per ecosystem to block CLI argument and inline R/Julia injection in copyable install commands.
+- **Guides & Weekly accessibility semantics** (#41 — `src/components/GuidesView.tsx`, `src/components/WeeklyView.tsx`): fixed heading hierarchy (`<h1>` → `<h2>` → `<h3>`), switched guide step star counts to `MetricCounter` with `aria-hidden` separators and localized `.sr-only` units, and tracked `(min-width: 1024px)` for accurate `aria-current`.
+- **Body-portaled live announcer & error alert** (#40 — `src/components/LiveAnnouncer.tsx`, `src/components/GuidesView.tsx`): portaled `role="status"` and `role="alert"` live regions to `document.body` so announcements remain audible while modal dialogs mark `#root` `inert`, and added `role="alert"` to `GuidesView` load errors.
+- **Control border contrast** (#39 — `src/components/GuidesView.tsx`, `src/components/RepoDrawer.tsx`): adopted `var(--border-control)` on copy-link and domain-filter buttons for WCAG 2.2 SC 1.4.11 non-text contrast.
 
 ### Guides
 - New Guides tab with 35 task routes across all 16 domains, from "read LHC data and set a limit" to "decode a surface code". Each route lists 4 to 8 tools in the order you use them, with one line per step in Chinese and English. The routes live in `data/guides.json`, and `scripts/render_guides.py` renders them to `docs/GUIDES.md` and `docs/GUIDES.zh-CN.md`. CI fails when a tool does not resolve.
