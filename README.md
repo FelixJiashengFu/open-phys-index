@@ -59,7 +59,7 @@ Specialised low-star GitHub repositories stay invisible to lists sorted by stars
     <td align="center" width="25%"><h3>99,204</h3><sub>Verified physics tools<br>86,431 GitHub · 12,773 beyond GitHub</sub></td>
     <td align="center" width="25%"><h3>12 × 29</h3><sub>Populated platforms<br>× discovery channels</sub></td>
     <td align="center" width="25%"><h3>48,582</h3><sub>Active niche gems (&lt;60★)<br>from a G = 0.9287 long tail</sub></td>
-    <td align="center" width="25%"><h3>&lt; 60 ms</h3><sub>Search latency gate (CI)<br>27.34 MB columnar index (1.77×)</sub></td>
+    <td align="center" width="25%"><h3>&lt; 60 ms</h3><sub>Search latency gate (CI)<br>23.92 MB columnar index (1.92×)</sub></td>
   </tr>
 </table>
 
@@ -68,7 +68,7 @@ Specialised low-star GitHub repositories stay invisible to lists sorted by stars
 | **Explore and filter all 99,204 tools** | [**Live Web Atlas**](https://felixjiashengfu.github.io/open-phys-index/) (`src/`) | Search with `lang:`, `license:`, `platform:`, `stars:>` and `-negation`; ZH↔EN synonyms such as 引力波 ↔ gravitational waves; 16 domains; 12 platforms; Lorenz and reliability analytics; CSV/JSON export |
 | **Start from a task** | [**Guides tab**](https://felixjiashengfu.github.io/open-phys-index/?tab=guides) · [`docs/GUIDES.md`](docs/GUIDES.md) | 35 routes, such as fitting an exoplanet transit or decoding a surface code. Each lists a few tools in the order you use them |
 | **Read the 8-chapter math & architecture notes** | [`docs/METHODOLOGY_AND_ARCHITECTURE.md`](docs/METHODOLOGY_AND_ARCHITECTURE.md) | Derivations from the 29-bit provenance mask and Gini $`G=0.9287`$ to $`s^\star=2{,}153\star`$ saturation, with 20 checks |
-| **Query the compact index from code** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21-column dictionary/bitmask schema (`1.77×` smaller than keyed JSON) plus 821 curated [`desc_zh.json`](public/data/desc_zh.json) summaries |
+| **Query the compact index from code** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21-column dictionary/bitmask schema (`1.92×` smaller than keyed JSON) plus 821 curated [`desc_zh.json`](public/data/desc_zh.json) summaries |
 | **Suggest a missing physics tool or run a local sync** | [Submit issue](https://github.com/FelixJiashengFu/open-phys-index/issues/new?template=submit-repo.yml) · [`scripts/sync_refresh.py`](scripts/sync_refresh.py) | Submissions from any of the 12 forges or registries, plus a batched GraphQL refresh |
 
 Three engineering guarantees:
@@ -198,7 +198,7 @@ Every record packs a 29-bit source mask $`\sigma_i`$:
 | [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | Schema, hygiene and benchmark gate, plus 20 mathematical, conservation and empirical checks |
 | [`scripts/gen_visuals.py`](scripts/gen_visuals.py) · [`render_docs.py`](scripts/render_docs.py) · [`check_math.mjs`](scripts/check_math.mjs) | Deterministic EN/ZH SVG figures (`docs/assets/`), README rendering from templates, MathJax and link linter |
 | [`scripts/seed_status.py`](scripts/seed_status.py) · [`render_guides.py`](scripts/render_guides.py) | Tracks seeds that wait for a sync or were renamed upstream; checks and renders the task routes |
-| [`data/`](data/) · [`public/data/`](public/data/) | 693 GitHub seeds, 118 non-GitHub seeds, 35 task routes (`guides.json`), 270 strict topics, `repos.json` (`27.34 MB`), `meta.json`, `desc_zh.json` (`821` curated ZH) |
+| [`data/`](data/) · [`public/data/`](public/data/) | 693 GitHub seeds, 118 non-GitHub seeds, 35 task routes (`guides.json`), 270 strict topics, `repos.json` (`23.92 MB`), `meta.json`, `desc_zh.json` (`821` curated ZH) |
 | [`src/`](src/) | React 19 + TypeScript + Tailwind v4 web atlas (particle-zoo hero, insights view, Lorenz and license analytics, structured and ZH↔EN synonym search); WebGL2 glass controls from [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) (MIT, see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)) |
 | [`.github/workflows/`](.github/workflows/) | [`ci.yml`](.github/workflows/ci.yml) (Python, MathJax, SVG and Vite checks) and [`weekly-sync.yml`](.github/workflows/weekly-sync.yml) (Monday `03:00 UTC` sync and Pages deploy) |
 

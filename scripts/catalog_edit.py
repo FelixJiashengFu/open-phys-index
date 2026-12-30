@@ -14,7 +14,12 @@ from pathlib import Path
 from typing import Any
 
 from http_utils import write_json_atomic
-from merge_all_platforms import build_top_rows_shard, compute_insights_analytics
+from merge_all_platforms import (
+    build_top_rows_shard,
+    compute_insights_analytics,
+    decode_row_topics,
+    encode_topics_for_repos_json,
+)
 from taxonomy import DOMAINS, PLATFORMS, SOURCES, SUBCATEGORY_INDEX
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -177,9 +182,22 @@ def finalize_catalog(
     for k, v in (history_updates or {}).items():
         history.setdefault(k.lower(), v)
 
+    existing_topics_vocab = repos.get("topicsVocab") if isinstance(repos.get("topicsVocab"), list) else None
+    topics_col = F["topics"]
+    raw_topic_rows: list[list[Any]] = []
+    for row in kept:
+        decoded_row = list(row)
+        decoded_row[topics_col] = decode_row_topics(row[topics_col], existing_topics_vocab)
+        raw_topic_rows.append(decoded_row)
+    topics_vocab, indexed_rows = encode_topics_for_repos_json(raw_topic_rows, topics_col=topics_col)
+
     write_json_atomic(PUBLIC_DATA / "meta.json", meta, compact=True)
-    write_json_atomic(PUBLIC_DATA / "repos.json", {**repos, "rows": kept}, compact=True)
-    write_json_atomic(PUBLIC_DATA / "repos_top.json", build_top_rows_shard(kept, repos["fields"]), compact=True)
+    write_json_atomic(
+        PUBLIC_DATA / "repos.json",
+        {**repos, "topicsVocab": topics_vocab, "rows": indexed_rows},
+        compact=True,
+    )
+    write_json_atomic(PUBLIC_DATA / "repos_top.json", build_top_rows_shard(raw_topic_rows, repos["fields"]), compact=True)
     write_json_atomic(PUBLIC_DATA / "weekly_changelog.json", changelog, indent=2)
     if desc_zh != desc_zh_all or list(desc_zh) != list(desc_zh_all):
         write_json_atomic(PUBLIC_DATA / "desc_zh.json", desc_zh, indent=2)

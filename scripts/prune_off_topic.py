@@ -26,6 +26,7 @@ PUBLIC_DATA = ROOT / "public" / "data"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from catalog_edit import finalize_catalog, load  # noqa: E402
+from merge_all_platforms import decode_row_topics  # noqa: E402
 from taxonomy import housekeeping_reason, off_topic_reason  # noqa: E402
 
 
@@ -44,6 +45,7 @@ def main() -> None:
 
     phys_orgs = {str(o).lower() for o in load(ROOT / "data" / "sources_config.json").get("phys_orgs") or []}
 
+    topics_vocab = repos.get("topicsVocab") if isinstance(repos.get("topicsVocab"), list) else None
     kept: list[list[Any]] = []
     dropped: list[tuple[str, int, str]] = []
     for row in repos["rows"]:
@@ -53,7 +55,7 @@ def main() -> None:
             repo = {
                 "full_name": name,
                 "description": row[F["desc"]],
-                "topics": row[F["topics"]],
+                "topics": decode_row_topics(row[F["topics"]], topics_vocab),
                 "language": langs[row[F["langIdx"]]],
                 "stars": row[F["stars"]],
                 "forks": row[F["forks"]],
