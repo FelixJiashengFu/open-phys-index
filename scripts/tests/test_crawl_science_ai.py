@@ -1,11 +1,19 @@
+import io
+import json
 import sys
 import unittest
+import urllib.parse
 from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import crawl_science_ai as csa  # noqa: E402
+import ext_common  # noqa: E402
+
+
+class _FakeResponse(io.BytesIO):
+    headers: dict[str, str] = {}
 
 
 class CrawlScienceTests(unittest.TestCase):
@@ -45,6 +53,47 @@ class CrawlScienceTests(unittest.TestCase):
         with mock.patch.dict("os.environ", {"OPENALEX_API_KEY": ""}):
             with self.assertRaises(RuntimeError):
                 csa.crawl_openalex("weekly")
+
+    def test_openalex_sends_api_key_in_authorization_header(self):
+        secret = "INERT_TEST_KEY+1/="
+        captured = []
+
+        def fake_urlopen(req, **kwargs):
+            captured.append(req)
+            parsed = urllib.parse.urlparse(req.full_url)
+            if parsed.path.endswith("/sources"):
+                qs = urllib.parse.parse_qs(parsed.query)
+                sname = qs.get("search", [""])[0]
+                payload = {"results": [{"id": "https://openalex.org/S123", "display_name": sname, "works_count": 1}]}
+            else:
+                payload = {
+                    "results": [
+                        {
+                            "id": "https://openalex.org/W1",
+                            "doi": "https://doi.org/10.1016/j.cpc.2025.0001",
+                            "title": "Test physics simulation code",
+                            "publication_date": "2025-01-01",
+                            "cited_by_count": 5,
+                            "abstract_inverted_index": {"A": [0], "simulation": [1], "code.": [2]},
+                        }
+                    ],
+                    "meta": {"next_cursor": None},
+                }
+            return _FakeResponse(json.dumps(payload).encode("utf-8"))
+
+        with mock.patch.dict("os.environ", {"OPENALEX_API_KEY": secret}), mock.patch.object(
+            ext_common, "safe_urlopen", side_effect=fake_urlopen
+        ), mock.patch.object(ext_common, "_pace"):
+            recs = csa.crawl_openalex("weekly")
+
+        self.assertGreaterEqual(len(recs), 1)
+        self.assertGreaterEqual(len(captured), 2 * len(csa.OPENALEX_SOURCES))
+        for req in captured:
+            qs = urllib.parse.parse_qs(urllib.parse.urlparse(req.full_url).query)
+            self.assertNotIn("api_key", qs)
+            self.assertNotIn(secret, req.full_url)
+            self.assertNotIn(urllib.parse.quote(secret), req.full_url)
+            self.assertEqual(req.get_header("Authorization"), f"Bearer {secret}")
 
     def test_huggingface_drops_quantized_chat_reuploads(self):
         items = [
