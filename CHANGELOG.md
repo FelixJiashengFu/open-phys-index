@@ -2,6 +2,12 @@
 
 All notable releases and catalog milestones of **OpenPhysIndex** are documented here.
 
+## [Unreleased]
+
+### Sync & deploy
+- One license spelled two ways (`ecl-2.0` from a registry, `ECL-2.0` from GitHub) now merges under its more common spelling. The Dec 28 weekly sync stopped on this, so its catalog was never published.
+- A push to `main` deploys the site again. GitHub skipped the deploy job whenever the crawl was skipped.
+
 ## [v1.1.0] — 2026-12-29
 
 ### Frontend startup & bundle performance

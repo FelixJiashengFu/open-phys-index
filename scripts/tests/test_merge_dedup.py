@@ -152,7 +152,22 @@ class MergeDedupTests(unittest.TestCase):
                         "license": "BSD-3-Clause",
                         "homepage": "https://plasmatool-phys.org/docs",
                         "topics": ["plasma-physics", "fusion"],
-                    }
+                    },
+                    # One license in two spellings that no alias table covers
+                    *(
+                        {
+                            "id": f"gitlab:custom/picsolver{i}",
+                            "full_name": f"gitlab:custom/picsolver{i}",
+                            "platform": "gitlab",
+                            "source": "gitlab",
+                            "url": f"https://gitlab.com/custom/picsolver{i}",
+                            "description": "Particle-in-cell plasma simulation code for tokamak and laser plasma physics",
+                            "language": "C++",
+                            "license": lic,
+                            "topics": ["plasma-physics"],
+                        }
+                        for i, lic in enumerate(("ecl-2.0", "ECL-2.0", "ECL-2.0"))
+                    ),
                 ]),
                 encoding="utf-8",
             )
@@ -205,6 +220,7 @@ class MergeDedupTests(unittest.TestCase):
             # Canonical license & language checks + qutip enriched with pypi install_cmd
             lic_names = [x["name"] for x in out_meta["licenses"]]
             self.assertEqual(len(lic_names), len({x.lower() for x in lic_names}), f"Duplicate license case: {lic_names}")
+            self.assertEqual({x["name"]: x["count"] for x in out_meta["licenses"]}.get("ECL-2.0"), 3)
             lang_names = [x["name"] for x in out_meta["languages"]]
             self.assertNotIn("FORTRAN", lang_names)
             self.assertIn("Fortran", lang_names)
