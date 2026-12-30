@@ -121,7 +121,7 @@ const DEFAULT_GITHUB_PLATFORM: PlatformMeta = {
   count: 0,
 };
 
-// Generic GitHub discovery channels excluded from keyword searchMetaLower to avoid noisy hits
+// Generic GitHub discovery channels excluded from keyword searchLabels to avoid noisy hits
 const GENERIC_SOURCES = new Set(['topic', 'readme', 'org', 'seed', 'awesome']);
 
 /** Parse a 10-char YYYY-MM-DD date into a sortable YYYYMMDD integer (0 for empty/malformed). */
@@ -193,23 +193,6 @@ export function hydrateCatalog(
     `${p.id} ${p.name_zh} ${p.name_en}`.toLowerCase()
   );
 
-  // Pre-build mask -> lowercase metadata caches for ultra-fast hydration
-  const domMetaCache = new Map<number, string>();
-  const getDomainMetaLower = (mask: number, fallbackIdx: number): string => {
-    const effectiveMask = mask !== 0 ? mask : 1 << fallbackIdx;
-    const cached = domMetaCache.get(effectiveMask);
-    if (cached !== undefined) return cached;
-    const parts: string[] = [];
-    for (let di = 0; di < domainSearchStrings.length; di++) {
-      if ((effectiveMask & (1 << di)) !== 0) {
-        parts.push(domainSearchStrings[di]);
-      }
-    }
-    const joined = parts.join(' ');
-    domMetaCache.set(effectiveMask, joined);
-    return joined;
-  };
-
   const registrySourceIndices: { bit: number; token: string }[] = [];
   for (let si = 0; si < meta.sources.length; si++) {
     const srcId = meta.sources[si].toLowerCase();
@@ -217,21 +200,6 @@ export function hydrateCatalog(
       registrySourceIndices.push({ bit: 1 << si, token: srcId });
     }
   }
-  const srcMetaCache = new Map<number, string>();
-  const getRegistrySourcesLower = (mask: number): string => {
-    const cached = srcMetaCache.get(mask);
-    if (cached !== undefined) return cached;
-    const parts: string[] = [];
-    for (let i = 0; i < registrySourceIndices.length; i++) {
-      const entry = registrySourceIndices[i];
-      if ((mask & entry.bit) !== 0) {
-        parts.push(entry.token);
-      }
-    }
-    const joined = parts.join(' ');
-    srcMetaCache.set(mask, joined);
-    return joined;
-  };
 
   const recordText: string[] = new Array(raw.rows.length);
   const repos: RepoRecord[] = raw.rows.map((row, idx) => {
@@ -272,37 +240,11 @@ export function hydrateCatalog(
     const license = licIdx > 0 ? licNames[licIdx] || '' : '';
     const licenseLower = licIdx > 0 ? licNamesLower[licIdx] || '' : '';
 
-    const domMeta = getDomainMetaLower(domMask, primaryDomIdx);
-    const platMeta = platformSearchStrings[platformIdx] || '';
-    const srcMeta = getRegistrySourcesLower(srcMask);
-    let searchMetaLower = domMeta;
-    if (subIdxs.length > 0) {
-      let subMeta = '';
-      for (let k = 0; k < subIdxs.length; k++) {
-        const sStr = subSearchStrings[subIdxs[k]];
-        if (sStr) subMeta = subMeta ? `${subMeta} ${sStr}` : sStr;
-      }
-      if (subMeta) {
-        searchMetaLower = searchMetaLower ? `${searchMetaLower} ${subMeta}` : subMeta;
-      }
-    }
-    if (platMeta) {
-      searchMetaLower = searchMetaLower ? `${searchMetaLower} ${platMeta}` : platMeta;
-    }
-    if (srcMeta) {
-      searchMetaLower = searchMetaLower ? `${searchMetaLower} ${srcMeta}` : srcMeta;
-    }
-    if (langLower) {
-      searchMetaLower = searchMetaLower ? `${searchMetaLower} ${langLower}` : langLower;
-    }
     const fullNameLower = fullName.toLowerCase();
     const descLower = desc.toLowerCase();
     const topicsLower = topics.join(' ').toLowerCase();
     const curatedZh = descZhMap[fullNameLower];
     const curatedZhLower = curatedZh ? curatedZh.toLowerCase() : '';
-    if (curatedZhLower) {
-      searchMetaLower = searchMetaLower ? `${searchMetaLower} ${curatedZhLower}` : curatedZhLower;
-    }
     recordText[idx] = curatedZhLower
       ? `${fullNameLower} ${descLower} ${topicsLower} ${curatedZhLower}`
       : `${fullNameLower} ${descLower} ${topicsLower}`;
@@ -337,7 +279,6 @@ export function hydrateCatalog(
       srcMask,
       topics,
       topicsLower,
-      searchMetaLower,
       homepage,
       releaseTag,
       starsDelta,
