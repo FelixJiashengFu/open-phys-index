@@ -1284,11 +1284,22 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
         low: sorted(votes.items(), key=lambda kv: (-kv[1], kv[0]))[0][0] for low, votes in casing_votes.items()
     }
 
+    # Registries and GitHub can spell one license two ways (ecl-2.0, ECL-2.0): the more common spelling wins
+    lic_votes: dict[str, dict[str, int]] = {}
+    for r in verified_records:
+        lic = r["license"] or ""
+        spellings = lic_votes.setdefault(lic.lower(), {})
+        spellings[lic] = spellings.get(lic, 0) + 1
+    canonical_lic = {
+        low: sorted(votes.items(), key=lambda kv: (-kv[1], kv[0]))[0][0] for low, votes in lic_votes.items()
+    }
+
     for r in verified_records:
         lang = canonical_casing[(r["language"] or "Other").lower()]
         r["language"] = lang
         lang_counts[lang] = lang_counts.get(lang, 0) + 1
-        lic = r["license"] or ""
+        lic = canonical_lic[(r["license"] or "").lower()]
+        r["license"] = lic
         lic_counts[lic] = lic_counts.get(lic, 0) + 1
         for di in range(len(DOMAINS)):
             if r["dom_mask"] & (1 << di):
