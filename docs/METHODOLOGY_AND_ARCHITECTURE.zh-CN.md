@@ -44,10 +44,10 @@ OpenPhysIndex 是一个确定性的物理软件发现、去重与检索系统，
 c_i = \operatorname{popcount}(\sigma_i) \ge 1.
 ```
 
-当前目录共有 **99,204** 个已核验工具：GitHub 上 **86,431** 个，GitHub 之外 **12,773** 个。捕获-再捕获重数 $`c_i`$ 衡量各通道的互补程度：
+当前目录共有 **101,354** 个已核验工具：GitHub 上 **88,431** 个，GitHub 之外 **12,923** 个。捕获-再捕获重数 $`c_i`$ 衡量各通道的互补程度：
 
-- **87,702 个工具（`88.4%`）** 只被单一通道发现（$`c_i = 1`$），少了这个通道就会漏掉。例如只登记在 ASCL 的天体物理代码、HepForge 上的事例产生器、`git.ligo.org` 上的分析管线。
-- **11,502 个工具（`11.6%`）** 被两个或更多通道确认：$`c_i=2`$ 的 8,890 个，$`c_i=3`$ 的 1,731 个，$`c_i \ge 4`$ 的 881 个。
+- **89,622 个工具（`88.4%`）** 只被单一通道发现（$`c_i = 1`$），少了这个通道就会漏掉。例如只登记在 ASCL 的天体物理代码、HepForge 上的事例产生器、`git.ligo.org` 上的分析管线。
+- **11,732 个工具（`11.6%`）** 被两个或更多通道确认：$`c_i=2`$ 的 9,078 个，$`c_i=3`$ 的 1,763 个，$`c_i \ge 4`$ 的 891 个。
 
 外部爬虫找到的 GitHub 链接还会回流给 GitHub 爬虫（`channel_external_links`）。因此被 ASCL、PyPI、Zenodo 或 HepForge 链接的 GitHub 仓库，会在其规范卡片上保留这些来源位。
 
@@ -91,15 +91,15 @@ m_i^{\mathrm{dom}} = \sum_{d \in D_i} 2^d \neq 0,
 \bigl(m_i^{\mathrm{dom}} \mathbin{\&} 2^{d_i^\star}\bigr) \neq 0.
 ```
 
-全部 **99,204** 条记录与 **80 个子方向**中，学科归属总数为 $`\sum_{d} N_d = 122{,}020`$，即平均每个工具 **1.230** 个学科。记学科占比 $`p_d = N_d / \sum_{k} N_k`$，香农熵为：
+全部 **101,354** 条记录与 **80 个子方向**中，学科归属总数为 $`\sum_{d} N_d = 124{,}823`$，即平均每个工具 **1.232** 个学科。记学科占比 $`p_d = N_d / \sum_{k} N_k`$，香农熵为：
 
 ```math
-H(D) = -\sum_{d} p_d \log_2 p_d = 3.694\text{ bits}
+H(D) = -\sum_{d} p_d \log_2 p_d = 3.693\text{ bits}
 \qquad
-\left(\frac{H(D)}{\log_2 16} = 92.4\%\text{ of maximum uniformity}\right).
+\left(\frac{H(D)}{\log_2 16} = 92.3\%\text{ of maximum uniformity}\right).
 ```
 
-归一化熵达到 $`92.4\%`$，说明各学科覆盖均衡：从粒子、核与加速器物理，到天体物理、引力、凝聚态、量子信息、光学、等离子体、流体、连续介质、地球物理、统计物理、物理 AI、实验仪器，再到教学资源。
+归一化熵达到 $`92.3\%`$，说明各学科覆盖均衡：从粒子、核与加速器物理，到天体物理、引力、凝聚态、量子信息、光学、等离子体、流体、连续介质、地球物理、统计物理、物理 AI、实验仪器，再到教学资源。
 
 ---
 
@@ -141,19 +141,19 @@ R(365) = \frac{22}{e} \approx 8.093.
 - **来源分 $`P_{\mathrm{prov}} \in [0, 13]`$**：$`\min(13.0, S_{\mathrm{rel}} / 10.0)`$。
 - **归档扣分**：`is_archived` 为真时扣 `18.0` 分，第 4 项核验检查该值是否精确。
 
-全部 99,204 条记录的质量分范围为 $`[1.0, 99.0]`$，中位数 **33.9**，均值 **34.30**。
+全部 101,354 条记录的质量分范围为 $`[1.0, 99.0]`$，中位数 **34.2**，均值 **34.48**。
 
 ---
 
 ## 5. 星标长尾集中度（洛伦兹曲线、基尼系数）与小众宝藏
 
-把 GitHub 仓库按星标从小到大排列为 $`s_{(1)} \le s_{(2)} \le \dots \le s_{(N)}`$（$`N = 86{,}431`$），基尼系数为：
+把 GitHub 仓库按星标从小到大排列为 $`s_{(1)} \le s_{(2)} \le \dots \le s_{(N)}`$（$`N = 88{,}431`$），基尼系数为：
 
 ```math
-G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.9287.
+G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.9317.
 ```
 
-分布极度偏斜（$`G = 0.9287`$）：**前 1% 的仓库拥有 60.8% 的星标**，而 **95.5% 的 GitHub 物理仓库不足 60 星**。因此 OpenPhysIndex 设有**小众宝藏**识别（`flags & 4`）：
+分布极度偏斜（$`G = 0.9317`$）：**前 1% 的仓库拥有 62.0% 的星标**，而 **95.6% 的 GitHub 物理仓库不足 60 星**。因此 OpenPhysIndex 设有**小众宝藏**识别（`flags & 4`）：
 
 ```math
 \begin{aligned}
@@ -162,7 +162,7 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.92
 \end{aligned}
 ```
 
-人工信号指种子、JOSS 论文、物理组织成员身份或 arXiv 代码链接。对 GitHub 之外的记录，活跃窗口放宽到 $`\Delta t \le 540`$ 天；ASCL、HepForge、swMATH、物理软件目录与 Zenodo 等人工登记库视为活跃；下载量须低于 $`d < 50{,}000`$。当前目录中共有 **48,582 个工具（`49.0%`）** 属于活跃小众宝藏。
+人工信号指种子、JOSS 论文、物理组织成员身份或 arXiv 代码链接。对 GitHub 之外的记录，活跃窗口放宽到 $`\Delta t \le 540`$ 天；ASCL、HepForge、swMATH、物理软件目录与 Zenodo 等人工登记库视为活跃；下载量须低于 $`d < 50{,}000`$。当前目录中共有 **50,384 个工具（`49.7%`）** 属于活跃小众宝藏。
 
 ---
 
@@ -177,15 +177,15 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.92
    - 课题组或项目的专属主页
    - `(platform, id)` 二元组
 
-   [`normalizers.py`](../scripts/normalizers.py) 还会规范 SPDX 许可证（不区分大小写）、语言别名与 URL。因此全部 $`99{,}204`$ 条记录中 **`full_name` 重复数为零**（第 15 项核验）。
+   [`normalizers.py`](../scripts/normalizers.py) 还会规范 SPDX 许可证（不区分大小写）、语言别名与 URL。因此全部 $`101{,}354`$ 条记录中 **`full_name` 重复数为零**（第 15 项核验）。
 
 ---
 
 ## 7. 列式位掩码编码与前端检索（`loadCatalog.ts`、`searchEngine.ts`）
 
-浏览器无需后端服务器即可即时筛选全部 99,204 条记录。`public/data/repos.json` 把每条记录压成 **21 元组**：语言（`langIdx`）与许可证（`licIdx`）用字典编码，`flags`、`domMask`、`srcMask` 是整数位掩码。在当前目录上实测：
+浏览器无需后端服务器即可即时筛选全部 101,354 条记录。`public/data/repos.json` 把每条记录压成 **21 元组**：语言（`langIdx`）与许可证（`licIdx`）用字典编码，`flags`、`domMask`、`srcMask` 是整数位掩码。在当前目录上实测：
 
-- 列式 `repos.json` 为 **`23.92 MB`**，键值对象 JSON 则为 **`44.0 MB`**，压缩比 **1.92×**（体积减少 **48.0%**，gzip 传输约 `9 MB`）。
+- 列式 `repos.json` 为 **`24.64 MB`**，键值对象 JSON 则为 **`45.1 MB`**，压缩比 **1.91×**（体积减少 **47.8%**，gzip 传输约 `9 MB`）。
 - 前端加载（[`hydrateCatalog`](../src/data/loadCatalog.ts)）依次完成：
   - 一次性转小写
   - 把每条记录自身的文本（名称、简介、话题、人工中文简介）按约 1,024 条一组打包。含中日韩或其他宽字符的记录单独成组，其余文本在 V8 中保持单字节存储
@@ -219,7 +219,7 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.92
 | 多标签位掩码 | $`m_i^{\mathrm{dom}} \neq 0`$，$`(m_i^{\mathrm{dom}} \mathbin{\&} 2^{d_i^\star}) \neq 0`$ | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #9、#17 |
 | 影响力饱和 | $`I_{\mathrm{GH}} = \min(45, 13.5\log_{10}(s+1))`$（$`s^\star = 2{,}153`$） | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #1、#3 |
 | 活跃度半衰期 | $`R(\Delta t) = 22 e^{-\Delta t/365}`$（$`t_{1/2} = 253\text{ d}`$） | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #2、#4 |
-| 星标洛伦兹曲线与基尼系数 | $`G = \frac{\sum (2i-N-1)s_{(i)}}{N\sum s_{(i)}} = 0.9287`$ | [`InsightsView.tsx`](../src/components/InsightsView.tsx) | [`verify_methodology.py`](../scripts/verify_methodology.py) #11、#12 |
-| 划分守恒 | 平台 = 语言 = 许可证 = $`99{,}204`$ | [`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #5–#7、#15 |
+| 星标洛伦兹曲线与基尼系数 | $`G = \frac{\sum (2i-N-1)s_{(i)}}{N\sum s_{(i)}} = 0.9317`$ | [`InsightsView.tsx`](../src/components/InsightsView.tsx) | [`verify_methodology.py`](../scripts/verify_methodology.py) #11、#12 |
+| 划分守恒 | 平台 = 语言 = 许可证 = $`101{,}354`$ | [`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #5–#7、#15 |
 | 规范去重 | `extract_github_slug` + DOI + 规范 URL/主页 | [`normalizers.py`](../scripts/normalizers.py)、[`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`test_merge_dedup.py`](../scripts/tests/test_merge_dedup.py)、#13 |
-| 列式检索 | 21 列元组（`1.92×`），运算符 + 位掩码过滤（单次 < 60 ms） | [`loadCatalog.ts`](../src/data/loadCatalog.ts)、[`searchEngine.ts`](../src/data/searchEngine.ts) | [`verify_frontend.mjs`](../scripts/verify_frontend.mjs)、#19 |
+| 列式检索 | 21 列元组（`1.91×`），运算符 + 位掩码过滤（单次 < 60 ms） | [`loadCatalog.ts`](../src/data/loadCatalog.ts)、[`searchEngine.ts`](../src/data/searchEngine.ts) | [`verify_frontend.mjs`](../scripts/verify_frontend.mjs)、#19 |
