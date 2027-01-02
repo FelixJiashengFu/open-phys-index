@@ -131,7 +131,7 @@ export function InsightsView({
           className="rounded-3xl border p-5 sm:p-6 space-y-4 min-w-0 atlas-panel"
           style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
         >
-          <h2 className="text-sm font-semibold">{t(lang, 'platformDistTitle')}</h2>
+          <h3 className="text-sm font-semibold">{t(lang, 'platformDistTitle')}</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2.5">
             {activePlatforms.map((p) => {
               const rawPct = meta.total_repos > 0 ? (p.count / meta.total_repos) * 100 : 0;
@@ -177,7 +177,7 @@ export function InsightsView({
           className="rounded-3xl border p-5 sm:p-6 space-y-4 min-w-0 atlas-panel"
           style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
         >
-          <h2 className="text-sm font-semibold">{t(lang, 'domainDistTitle')}</h2>
+          <h3 className="text-sm font-semibold">{t(lang, 'domainDistTitle')}</h3>
           <div className="space-y-2">
             {meta.domains.map((d) => (
               <button
@@ -218,7 +218,7 @@ export function InsightsView({
             className="rounded-3xl border p-5 sm:p-6 space-y-4 min-w-0 atlas-panel"
             style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
           >
-            <h2 className="text-sm font-semibold">{t(lang, 'langDistTitle')}</h2>
+            <h3 className="text-sm font-semibold">{t(lang, 'langDistTitle')}</h3>
             <div className="space-y-2">
               {topLangs.map((l) => (
                 <button
@@ -256,7 +256,7 @@ export function InsightsView({
             className="rounded-3xl border p-5 sm:p-6 space-y-4 min-w-0 atlas-panel"
             style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
           >
-            <h2 className="text-sm font-semibold">{t(lang, 'channelDistTitle')}</h2>
+            <h3 className="text-sm font-semibold">{t(lang, 'channelDistTitle')}</h3>
             <div className="space-y-2">
               {activeSources.map((src) => {
                 const cnt = meta.channel_stats?.[src] || 0;
@@ -302,7 +302,7 @@ export function InsightsView({
           style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
         >
           <div>
-            <h2 id={lorenzHeadingId} className="text-sm font-semibold">{t(lang, 'lorenzCardTitle')}</h2>
+            <h3 id={lorenzHeadingId} className="text-sm font-semibold">{t(lang, 'lorenzCardTitle')}</h3>
             <p className="text-[11px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
               {t(lang, 'lorenzSubtitle')}
             </p>
@@ -405,7 +405,7 @@ export function InsightsView({
           style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
         >
           <div>
-            <h2 id={qualityHeadingId} className="text-sm font-semibold">{t(lang, 'qualityHistTitle')}</h2>
+            <h3 id={qualityHeadingId} className="text-sm font-semibold">{t(lang, 'qualityHistTitle')}</h3>
             <p className="text-[11px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
               {t(lang, 'qualityHistSubtitle')}
             </p>
@@ -490,7 +490,7 @@ export function InsightsView({
           className="rounded-3xl border p-5 sm:p-6 space-y-4 min-w-0 atlas-panel"
           style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
         >
-          <h2 className="text-sm font-semibold">{t(lang, 'licenseDistTitle')}</h2>
+          <h3 className="text-sm font-semibold">{t(lang, 'licenseDistTitle')}</h3>
           <div className="space-y-2">
             {topLicenses.map((lic) => {
               const isUnspecified = lic.name === 'Unspecified';
@@ -550,7 +550,7 @@ export function InsightsView({
         style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
       >
         <div>
-          <h2 className="text-sm font-semibold">{t(lang, 'reliabilityTitle')}</h2>
+          <h3 className="text-sm font-semibold">{t(lang, 'reliabilityTitle')}</h3>
           <p className="text-[11px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
             {t(lang, 'reliabilitySubtitle')}
           </p>
