@@ -30,6 +30,16 @@ export function verifyLazyViews() {
     }
   }
 
+  const suspenseFallbacks = [...appSource.matchAll(/<Suspense\s+fallback=\{(<LoadingView\b[^>]*\/?>)\}>/g)];
+  if (suspenseFallbacks.length !== 3) {
+    throw new Error(`Expected 3 Suspense LoadingView fallbacks in src/App.tsx, found ${suspenseFallbacks.length}`);
+  }
+  for (const [, tag] of suspenseFallbacks) {
+    if (!/\binline\b/.test(tag)) {
+      throw new Error(`Tab-level Suspense fallback must pass inline prop to avoid duplicate h1: ${tag}`);
+    }
+  }
+
   const assetsDir = path.join(ROOT, 'dist/assets');
   if (fs.existsSync(assetsDir)) {
     const files = fs.readdirSync(assetsDir).filter((f) => f.endsWith('.js'));
