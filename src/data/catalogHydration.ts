@@ -6,6 +6,7 @@ import type {
   RepoRecord,
   SubcategoryMeta,
 } from '../types/catalog';
+import type { CatalogWorkerClient } from './loadCatalog';
 
 export const ROW_BATCH_SIZE = 1000;
 export const SEARCH_CHUNK_CHAR_BUDGET = 150_000;
@@ -29,6 +30,8 @@ export interface LoadedCatalog {
   searchText: SearchTextChunk[];
   /** Where each record's text sits: searchText[chunk[id]], entry slot[id] (for per-record checks) */
   searchTextLoc: SearchTextLoc;
+  /** Present when the full hydrated catalog stays resident in catalogWorker.ts. */
+  workerClient?: CatalogWorkerClient;
 }
 
 /** Records ids[k] joined by NUL; starts[k] is record k's offset in text. wide: holds chars above U+00FF. */

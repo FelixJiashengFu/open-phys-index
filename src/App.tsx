@@ -14,13 +14,14 @@ import { RepoListToolbar } from './components/RepoListToolbar';
 import { RepoRow } from './components/RepoRow';
 import { SiteFooter } from './components/SiteFooter';
 import { EmptyView, ErrorView, HydratingListView, LoadingView } from './components/StatusViews';
-import { safeHttpUrl } from './data/safeUrl';
+import { formatReposAsJson } from './data/catalogWorker';
 import { exportReposAsCsv, filterAndSortRepos } from './data/searchEngine';
 import { useCatalog } from './hooks/useCatalog';
+import { useResolvedRepos } from './hooks/useResolvedRepos';
 import { useTheme } from './hooks/useTheme';
 import { DEFAULT_FILTERS, useUrlFilters } from './hooks/useUrlFilters';
 import { t, toBcp47 } from './i18n/translations';
-import type { Lang, RepoRecord } from './types/catalog';
+import type { FilterState, Lang, RepoRecord } from './types/catalog';
 
 const APP_VERSION = __APP_VERSION__;
 const EXPORT_LIMIT = 5000;
@@ -84,7 +85,9 @@ function AppContent() {
   });
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   // The open tool lives in the URL (?repo=owner/name), so the drawer can be linked to
-  const inspectedRepo = (repoParam && catalog?.repoByNameLower.get(repoParam.toLowerCase())) || null;
+  const repoParamNames = useMemo(() => (repoParam ? [repoParam] : []), [repoParam]);
+  const { map: repoParamMap, loading: resolvingRepoParam } = useResolvedRepos(catalog, repoParamNames);
+  const inspectedRepo = (repoParam && repoParamMap.get(repoParam.toLowerCase())) || null;
   const setInspectedRepo = useCallback((r: RepoRecord | null) => setRepo(r?.fullName ?? ''), [setRepo]);
   const closeDrawer = useCallback(() => setRepo(''), [setRepo]);
   const [searchController] = useState(createInputController);
@@ -121,13 +124,13 @@ function AppContent() {
   const [pendingJumpRepo, setPendingJumpRepo] = useState<string | null>(null);
 
   // A link to a tool the catalog no longer has falls back to a search for its name
-  // Wait for Stage 2 full hydration before concluding a deep-linked repo is absent.
+  // Wait for Stage 2 full hydration and worker lookup before concluding a deep-linked repo is absent.
   useEffect(() => {
-    if (!catalog || isHydratingFull || !repoParam || inspectedRepo) return;
+    if (!catalog || isHydratingFull || resolvingRepoParam || !repoParam || inspectedRepo) return;
     setRepo('');
     setActiveTab('catalog');
     updateFilters({ q: repoParam.split('/').pop() ?? repoParam });
-  }, [catalog, isHydratingFull, repoParam, inspectedRepo, setRepo, setActiveTab, updateFilters]);
+  }, [catalog, isHydratingFull, resolvingRepoParam, repoParam, inspectedRepo, setRepo, setActiveTab, updateFilters]);
   const [bilingualDesc, setBilingualDesc] = useState<boolean>(() => {
     try {
       const saved = localStorage.getItem('opi_bilingual');
@@ -188,9 +191,8 @@ function AppContent() {
     sort: filterSort,
   } = filters;
 
-  const filteredRepos = useMemo(() => {
-    if (!catalog || waitingForFullCatalog) return [];
-    return filterAndSortRepos(catalog, {
+  const activeQueryFilters = useMemo<FilterState>(
+    () => ({
       q: filterQ,
       domain: filterDomain,
       sub: filterSub,
@@ -206,43 +208,94 @@ function AppContent() {
       viewMode: 'list',
       page: 1,
       pageSize: 30,
-    });
-  }, [
-    catalog,
-    waitingForFullCatalog,
-    filterQ,
-    filterDomain,
-    filterSub,
-    filterPlatform,
-    filterPreset,
-    filterLang,
-    filterStars,
-    filterFreshness,
-    filterHideArchived,
-    filterSource,
-    filterLicense,
-    filterSort,
-  ]);
+    }),
+    [
+      filterQ,
+      filterDomain,
+      filterSub,
+      filterPlatform,
+      filterPreset,
+      filterLang,
+      filterStars,
+      filterFreshness,
+      filterHideArchived,
+      filterSource,
+      filterLicense,
+      filterSort,
+    ],
+  );
+
+  const workerClient = catalog?.workerClient;
+  const [workerQueryState, setWorkerQueryState] = useState<{
+    catalog: typeof catalog;
+    totalCount: number;
+    pageSlice: RepoRecord[];
+    ready: boolean;
+  }>({ catalog: null, totalCount: 0, pageSlice: [], ready: false });
+  const workerQuerySeqRef = useRef(0);
+
+  useEffect(() => {
+    if (!catalog || !workerClient || waitingForFullCatalog) return;
+    const seq = ++workerQuerySeqRef.current;
+    let cancelled = false;
+    workerClient
+      .query(activeQueryFilters, filters.page, filters.pageSize)
+      .then((res) => {
+        if (cancelled || seq !== workerQuerySeqRef.current) return;
+        setWorkerQueryState({
+          catalog,
+          totalCount: res.totalCount,
+          pageSlice: res.pageSlice,
+          ready: true,
+        });
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [catalog, workerClient, waitingForFullCatalog, activeQueryFilters, filters.page, filters.pageSize]);
+
+  const syncFilteredRepos = useMemo(() => {
+    if (!catalog || workerClient || waitingForFullCatalog) return [];
+    return filterAndSortRepos(catalog, activeQueryFilters);
+  }, [catalog, workerClient, waitingForFullCatalog, activeQueryFilters]);
+
+  const lastSyncSliceRef = useRef<{ totalCount: number; pageSlice: RepoRecord[] }>({
+    totalCount: 0,
+    pageSlice: [],
+  });
 
   const displayTotalMatches =
     isHydratingFull && isDefaultLandingQuery && catalog
       ? catalog.meta.total_repos
-      : filteredRepos.length;
+      : workerClient
+        ? workerQueryState.catalog === catalog && workerQueryState.ready
+          ? workerQueryState.totalCount
+          : lastSyncSliceRef.current.totalCount || catalog?.meta.total_repos || 0
+        : syncFilteredRepos.length;
 
   const totalPages = Math.max(1, Math.ceil(displayTotalMatches / filters.pageSize));
   const safePage = waitingForFullCatalog ? filters.page : Math.min(filters.page, totalPages);
 
   useEffect(() => {
-    if (catalog && !isHydratingFull && filters.page > totalPages) {
+    const workerSettled = !workerClient || (workerQueryState.catalog === catalog && workerQueryState.ready);
+    if (catalog && !isHydratingFull && workerSettled && filters.page > totalPages) {
       updateFilters({ page: totalPages }, false);
     }
-  }, [catalog, isHydratingFull, filters.page, totalPages, updateFilters]);
+  }, [catalog, workerClient, workerQueryState, isHydratingFull, filters.page, totalPages, updateFilters]);
 
   const pageSlice = useMemo(() => {
     if (waitingForFullCatalog) return [];
+    if (workerClient) {
+      return workerQueryState.catalog === catalog && workerQueryState.ready
+        ? workerQueryState.pageSlice
+        : lastSyncSliceRef.current.pageSlice;
+    }
     const start = (safePage - 1) * filters.pageSize;
-    return filteredRepos.slice(start, start + filters.pageSize);
-  }, [filteredRepos, safePage, filters.pageSize, waitingForFullCatalog]);
+    const slice = syncFilteredRepos.slice(start, start + filters.pageSize);
+    lastSyncSliceRef.current = { totalCount: syncFilteredRepos.length, pageSlice: slice };
+    return slice;
+  }, [workerClient, workerQueryState, catalog, syncFilteredRepos, safePage, filters.pageSize, waitingForFullCatalog]);
 
   useEffect(() => {
     if (!loading) {
@@ -274,28 +327,34 @@ function AppContent() {
 
   const runExportCsv = () => {
     if (!catalog) return;
-    triggerDownload(exportReposAsCsv(catalog, filteredRepos.slice(0, EXPORT_LIMIT)), 'openphysindex-filtered.csv', 'text/csv;charset=utf-8');
-    announceExport('CSV', filteredRepos.length);
+    if (catalog.workerClient) {
+      void catalog.workerClient
+        .exportMatches(activeQueryFilters, 'csv', EXPORT_LIMIT)
+        .then(({ content, totalCount }) => {
+          triggerDownload(content, 'openphysindex-filtered.csv', 'text/csv;charset=utf-8');
+          announceExport('CSV', totalCount);
+        })
+        .catch(() => {});
+      return;
+    }
+    triggerDownload(exportReposAsCsv(catalog, syncFilteredRepos.slice(0, EXPORT_LIMIT)), 'openphysindex-filtered.csv', 'text/csv;charset=utf-8');
+    announceExport('CSV', syncFilteredRepos.length);
   };
 
   const runExportJson = () => {
     if (!catalog) return;
-    const payload = filteredRepos.slice(0, EXPORT_LIMIT).map((r) => ({
-      full_name: r.fullName,
-      platform: r.platformId,
-      url: safeHttpUrl(r.url),
-      stars: r.stars,
-      forks: r.forks,
-      language: r.language,
-      license: r.license,
-      release_tag: r.releaseTag,
-      install_cmd: r.installCmd,
-      pushed_days_ago: r.pushedDays,
-      description: r.desc,
-      topics: r.topics,
-    }));
-    triggerDownload(JSON.stringify(payload, null, 2), 'openphysindex-filtered.json', 'application/json');
-    announceExport('JSON', filteredRepos.length);
+    if (catalog.workerClient) {
+      void catalog.workerClient
+        .exportMatches(activeQueryFilters, 'json', EXPORT_LIMIT)
+        .then(({ content, totalCount }) => {
+          triggerDownload(content, 'openphysindex-filtered.json', 'application/json');
+          announceExport('JSON', totalCount);
+        })
+        .catch(() => {});
+      return;
+    }
+    triggerDownload(formatReposAsJson(syncFilteredRepos.slice(0, EXPORT_LIMIT)), 'openphysindex-filtered.json', 'application/json');
+    announceExport('JSON', syncFilteredRepos.length);
   };
 
   const handleExportCsv = () => {
@@ -325,9 +384,36 @@ function AppContent() {
     } else {
       runExportJson();
     }
-  }, [pendingExport, isHydratingFull, catalog, filteredRepos]);
+  }, [pendingExport, isHydratingFull, catalog, syncFilteredRepos, activeQueryFilters]);
 
   const handleJumpToRepo = (fullName: string) => {
+    if (catalog?.workerClient) {
+      const cached = catalog.workerClient.getCachedRepo(fullName);
+      if (cached) {
+        setInspectedRepo(cached);
+        return;
+      }
+      if (isHydratingFull) {
+        setPendingJumpRepo(fullName);
+        return;
+      }
+      void catalog.workerClient
+        .lookupByNames([fullName])
+        .then((map) => {
+          const found = map.get(fullName.toLowerCase());
+          if (found) {
+            setInspectedRepo(found);
+          } else {
+            setActiveTab('catalog');
+            updateFilters({ q: fullName });
+          }
+        })
+        .catch(() => {
+          setActiveTab('catalog');
+          updateFilters({ q: fullName });
+        });
+      return;
+    }
     const found = catalog?.repoByNameLower.get(fullName.toLowerCase());
     if (found) {
       setInspectedRepo(found);
@@ -343,6 +429,24 @@ function AppContent() {
     if (!pendingJumpRepo || isHydratingFull || !catalog) return;
     const target = pendingJumpRepo;
     setPendingJumpRepo(null);
+    if (catalog.workerClient) {
+      void catalog.workerClient
+        .lookupByNames([target])
+        .then((map) => {
+          const found = map.get(target.toLowerCase());
+          if (found) {
+            setInspectedRepo(found);
+          } else {
+            setActiveTab('catalog');
+            updateFilters({ q: target });
+          }
+        })
+        .catch(() => {
+          setActiveTab('catalog');
+          updateFilters({ q: target });
+        });
+      return;
+    }
     const found = catalog.repoByNameLower.get(target.toLowerCase());
     if (found) {
       setInspectedRepo(found);
@@ -350,7 +454,7 @@ function AppContent() {
       setActiveTab('catalog');
       updateFilters({ q: target });
     }
-  }, [pendingJumpRepo, isHydratingFull, catalog, setActiveTab, updateFilters]);
+  }, [pendingJumpRepo, isHydratingFull, catalog, setActiveTab, updateFilters, setInspectedRepo]);
 
   const goHome = () => {
     setActiveTab('catalog');
@@ -460,7 +564,7 @@ function AppContent() {
                     onExportJson={handleExportJson}
                   />
 
-                  {waitingForFullCatalog ? (
+                  {waitingForFullCatalog || (Boolean(workerClient) && !(workerQueryState.catalog === catalog && workerQueryState.ready) && pageSlice.length === 0) ? (
                     <HydratingListView lang={lang} />
                   ) : pageSlice.length === 0 ? (
                     <EmptyView lang={lang} onReset={handleResetFilters} />
