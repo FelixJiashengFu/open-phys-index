@@ -1,11 +1,11 @@
-import { useId, useMemo } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import {
   AccessibleChartData,
   buildHistogramTableData,
   formatChartPercent,
   sampleLorenzDeciles,
 } from './AccessibleChartData';
-import { resolveInsightsAnalytics } from '../data/insightsAnalytics';
+import { isValidInsightsAnalytics, resolveInsightsAnalytics } from '../data/insightsAnalytics';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { SOURCE_LABELS, t } from '../i18n/translations';
 import type { Lang } from '../types/catalog';
@@ -64,7 +64,32 @@ export function InsightsView({
     .slice(0, 15);
   const maxSrc = Math.max(1, ...activeSources.map((s) => meta.channel_stats?.[s] || 0));
 
-  const analytics = useMemo(() => getCatalogAnalytics(catalog), [catalog]);
+  const hasPrecomputedAnalytics = isValidInsightsAnalytics(meta.insights);
+  const [workerAnalytics, setWorkerAnalytics] = useState<{
+    catalog: LoadedCatalog;
+    value: CatalogAnalytics;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!catalog.workerClient || hasPrecomputedAnalytics) return;
+    let cancelled = false;
+    catalog.workerClient
+      .getAnalytics()
+      .then((value) => {
+        if (!cancelled) setWorkerAnalytics({ catalog, value });
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [catalog, hasPrecomputedAnalytics]);
+
+  const analytics = useMemo(() => {
+    if (catalog.workerClient && !hasPrecomputedAnalytics && workerAnalytics?.catalog === catalog) {
+      return workerAnalytics.value;
+    }
+    return getCatalogAnalytics(catalog);
+  }, [catalog, hasPrecomputedAnalytics, workerAnalytics]);
 
   // SVG coordinate helpers for Lorenz chart (viewBox 0 0 360 180)
   const lorenzPath = useMemo(() => {
@@ -102,13 +127,14 @@ export function InsightsView({
     niche: analytics.nichePct.toFixed(1),
   });
 
+  const totalRepoCount = repos.length || meta.total_repos;
   const histogramTable = useMemo(
-    () => buildHistogramTableData(analytics.bins, repos.length, locale),
-    [analytics.bins, repos.length, locale],
+    () => buildHistogramTableData(analytics.bins, totalRepoCount, locale),
+    [analytics.bins, totalRepoCount, locale],
   );
 
   const qualityHistSummary = t(lang, 'qualityHistSummary', {
-    total: repos.length,
+    total: totalRepoCount,
     mean: analytics.meanQ.toFixed(1),
     median: analytics.medianQ.toFixed(1),
     peakRange: histogramTable.peakRange,

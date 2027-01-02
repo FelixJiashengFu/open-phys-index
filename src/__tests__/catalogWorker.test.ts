@@ -1,14 +1,18 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
-  buildSearchChunks,
   hydrateCatalog,
   hydrateCatalogTimeSliced,
-  hydrateRow,
-  prepareHydrationContext,
 } from '../data/catalogHydration';
+import {
+  createCatalogWorkerHandler,
+  formatReposAsJson,
+  type WorkerInboundMessage,
+  type WorkerOutboundMessage,
+} from '../data/catalogWorker';
+import { resolveInsightsAnalytics } from '../data/insightsAnalytics';
 import { fetchFullCatalogData } from '../data/loadCatalog';
-import type { WorkerInboundMessage, WorkerOutboundMessage } from '../data/catalogWorker';
+import { DEFAULT_FILTERS, exportReposAsCsv, filterAndSortRepos, findSimilarRepos } from '../data/searchEngine';
 import type { CatalogMeta } from '../types/catalog';
 
 function makeFixture(count: number, useTopicsVocab = false) {
@@ -42,7 +46,7 @@ function makeFixture(count: number, useTopicsVocab = false) {
     channel_stats: { github_search: count },
   };
   const rows = Array.from({ length: count }, (_, i) => [
-    `org/phys-repo-${i}`,
+    i === 1 ? 'gkeyllorg/gkeyll' : `org/phys-repo-${i}`,
     i % 10 === 0 ? `引力波仿真 ${i}` : `Physics simulation package ${i}`,
     1000 - i,
     20 + i,
@@ -61,7 +65,7 @@ function makeFixture(count: number, useTopicsVocab = false) {
     3,
     80,
     0,
-    `https://github.com/org/phys-repo-${i}`,
+    i === 1 ? 'https://github.com/gkeyllorg/gkeyll' : `https://github.com/org/phys-repo-${i}`,
     '',
   ]);
   const raw = useTopicsVocab
@@ -70,7 +74,33 @@ function makeFixture(count: number, useTopicsVocab = false) {
   return { meta, raw, descZhMap: { 'org/phys-repo-0': '引力波分析库' } };
 }
 
-describe('chunked catalog worker & fallback hydration', () => {
+function createInProcessMockWorker(
+  raw: ReturnType<typeof makeFixture>['raw'],
+  onOutbound?: (msg: WorkerOutboundMessage) => void,
+  terminateSpy = vi.fn(),
+) {
+  return class MockWorker {
+    onmessage: ((e: MessageEvent<WorkerOutboundMessage>) => void) | null = null;
+    onerror: ((e: ErrorEvent) => void) | null = null;
+    onmessageerror: (() => void) | null = null;
+    terminate = terminateSpy;
+    private handle = createCatalogWorkerHandler(
+      (msg) => {
+        onOutbound?.(msg);
+        const cloned = structuredClone(msg);
+        queueMicrotask(() => {
+          this.onmessage?.({ data: cloned } as MessageEvent<WorkerOutboundMessage>);
+        });
+      },
+      async () => structuredClone(raw),
+    );
+    postMessage(msg: WorkerInboundMessage) {
+      this.handle(structuredClone(msg));
+    }
+  };
+}
+
+describe('worker-resident catalog queries & fallback hydration', () => {
   const originalWorker = globalThis.Worker;
 
   afterEach(() => {
@@ -89,80 +119,114 @@ describe('chunked catalog worker & fallback hydration', () => {
     expect(sliced.searchText.length).toBe(sync.searchText.length);
   });
 
-  it('streams batches with topicsVocab decoding from Worker and matches sync/time-sliced hydration', async () => {
+  it('keeps catalog resident in Worker with topicsVocab decoding, seed aliases, and full RPC parity', async () => {
     const { meta, raw, descZhMap } = makeFixture(30, true);
     const expected = hydrateCatalog(meta, raw, descZhMap);
     const sliced = await hydrateCatalogTimeSliced(meta, raw, descZhMap);
+    const outboundMessages: WorkerOutboundMessage[] = [];
     const terminateSpy = vi.fn();
 
-    class MockWorker {
-      onmessage: ((e: MessageEvent<WorkerOutboundMessage>) => void) | null = null;
-      onerror: ((e: ErrorEvent) => void) | null = null;
-      onmessageerror: (() => void) | null = null;
-      terminate = terminateSpy;
-      postMessage(msg: WorkerInboundMessage) {
-        if (msg.type === 'hydrate') {
-          queueMicrotask(() => {
-            const ctx = prepareHydrationContext(msg.meta, raw.rows.length, msg.descZhMap, raw.topicsVocab);
-            const recordText: string[] = new Array(raw.rows.length);
-            const repos = raw.rows.map((r, i) => hydrateRow(ctx, r, i, recordText));
-            const { chunks, loc } = buildSearchChunks(recordText);
+    globalThis.Worker = createInProcessMockWorker(
+      raw,
+      (msg) => outboundMessages.push(msg),
+      terminateSpy,
+    ) as unknown as typeof Worker;
 
-            this.onmessage?.({ data: { type: 'meta', totalRows: repos.length, tables: ctx.tables } } as MessageEvent);
-            this.onmessage?.({ data: { type: 'rows', offset: 0, rows: repos } } as MessageEvent);
-            this.onmessage?.({ data: { type: 'indices', chunkCount: chunks.length, chunk: loc.chunk, slot: loc.slot } } as MessageEvent);
-            this.onmessage?.({ data: { type: 'search-chunks', startIndex: 0, chunks } } as MessageEvent);
-            this.onmessage?.({ data: { type: 'done' } } as MessageEvent);
-          });
-        }
-      }
-    }
+    const controller = new AbortController();
+    const loaded = await fetchFullCatalogData(meta, descZhMap, controller.signal);
 
-    globalThis.Worker = MockWorker as unknown as typeof Worker;
-    const loaded = await fetchFullCatalogData(meta, descZhMap);
-
-    expect(terminateSpy).toHaveBeenCalledTimes(1);
-    expect(loaded.repos).toEqual(expected.repos);
+    expect(outboundMessages.map((m) => m.type)).toEqual(['ready']);
+    expect(loaded.repos.length).toBe(0);
+    expect(loaded.repoByNameLower.size).toBe(0);
+    expect(loaded.workerClient).toBeDefined();
+    expect(terminateSpy).not.toHaveBeenCalled();
     expect(sliced.repos).toEqual(expected.repos);
-    expect(loaded.repos[0].topics).toEqual(['physics', 'simulation']);
-    expect('searchMetaLower' in loaded.repos[0]).toBe(false);
-    expect(loaded.searchText.length).toBe(expected.searchText.length);
+
+    const queryFilters = { ...DEFAULT_FILTERS, q: '引力波' };
+    const queryRes = await loaded.workerClient!.query(queryFilters, 1, 10);
+    const expectedFiltered = filterAndSortRepos(expected, queryFilters);
+    expect(queryRes.totalCount).toBe(expectedFiltered.length);
+    expect(queryRes.pageSlice).toEqual(expectedFiltered.slice(0, 10));
+    expect(queryRes.pageSlice[0].topics).toEqual(['physics', 'simulation']);
+    expect('searchMetaLower' in queryRes.pageSlice[0]).toBe(false);
+
+    // Verify applySeedAliases parity: old alias ammarhakim/gkylzero resolves to gkeyllorg/gkeyll.
+    const lookedUp = await loaded.workerClient!.lookupByNames([
+      'ORG/PHYS-REPO-0',
+      'ammarhakim/gkylzero',
+      'missing/repo',
+    ]);
+    expect(lookedUp.size).toBe(2);
+    expect(lookedUp.get('org/phys-repo-0')).toEqual(expected.repoByNameLower.get('org/phys-repo-0'));
+    expect(lookedUp.get('ammarhakim/gkylzero')).toEqual(expected.repoByNameLower.get('ammarhakim/gkylzero'));
+    expect(lookedUp.get('ammarhakim/gkylzero')?.fullNameLower).toBe('gkeyllorg/gkeyll');
+
+    const similar = await loaded.workerClient!.findSimilar('org/phys-repo-0', 6);
+    expect(similar).toEqual(findSimilarRepos(expected, expected.repos[0], 6));
+
+    const csvExport = await loaded.workerClient!.exportMatches(queryFilters, 'csv', 5000);
+    expect(csvExport.exportedCount).toBe(expectedFiltered.length);
+    expect(csvExport.totalCount).toBe(expectedFiltered.length);
+    expect(csvExport.content).toBe(exportReposAsCsv(expected, expectedFiltered));
+
+    const jsonExport = await loaded.workerClient!.exportMatches(queryFilters, 'json', 5000);
+    expect(jsonExport.content).toBe(formatReposAsJson(expectedFiltered));
+
+    const analytics = await loaded.workerClient!.getAnalytics();
+    expect(analytics).toEqual(resolveInsightsAnalytics(expected.meta, expected.repos));
+
+    controller.abort();
+    expect(terminateSpy).toHaveBeenCalledTimes(1);
+    await expect(loaded.workerClient!.query(DEFAULT_FILTERS, 1, 10)).rejects.toThrow();
   });
 
-  it('streams batches from Worker and terminates on completion', async () => {
-    const { meta, raw, descZhMap } = makeFixture(30);
-    const expected = hydrateCatalog(meta, raw, descZhMap);
+  it('matches out-of-order RPC responses strictly by requestId', async () => {
+    const { meta, raw, descZhMap } = makeFixture(20);
     const terminateSpy = vi.fn();
 
-    class MockWorker {
+    class OutOfOrderMockWorker {
       onmessage: ((e: MessageEvent<WorkerOutboundMessage>) => void) | null = null;
       onerror: ((e: ErrorEvent) => void) | null = null;
       onmessageerror: (() => void) | null = null;
       terminate = terminateSpy;
-      postMessage(msg: WorkerInboundMessage) {
-        if (msg.type === 'hydrate') {
+      private delayed: WorkerOutboundMessage | null = null;
+      private handle = createCatalogWorkerHandler(
+        (msg) => {
+          const cloned = structuredClone(msg);
+          if (cloned.type === 'queryResult' && cloned.requestId === 1) {
+            this.delayed = cloned;
+            return;
+          }
           queueMicrotask(() => {
-            const ctx = prepareHydrationContext(msg.meta, raw.rows.length, msg.descZhMap);
-            const recordText: string[] = new Array(raw.rows.length);
-            const repos = raw.rows.map((r, i) => hydrateRow(ctx, r, i, recordText));
-            const { chunks, loc } = buildSearchChunks(recordText);
-
-            this.onmessage?.({ data: { type: 'meta', totalRows: repos.length, tables: ctx.tables } } as MessageEvent);
-            this.onmessage?.({ data: { type: 'rows', offset: 0, rows: repos } } as MessageEvent);
-            this.onmessage?.({ data: { type: 'indices', chunkCount: chunks.length, chunk: loc.chunk, slot: loc.slot } } as MessageEvent);
-            this.onmessage?.({ data: { type: 'search-chunks', startIndex: 0, chunks } } as MessageEvent);
-            this.onmessage?.({ data: { type: 'done' } } as MessageEvent);
+            this.onmessage?.({ data: cloned } as MessageEvent<WorkerOutboundMessage>);
+            if (cloned.type === 'queryResult' && cloned.requestId === 2 && this.delayed) {
+              const first = this.delayed;
+              this.delayed = null;
+              queueMicrotask(() => {
+                this.onmessage?.({ data: first } as MessageEvent<WorkerOutboundMessage>);
+              });
+            }
           });
-        }
+        },
+        async () => structuredClone(raw),
+      );
+      postMessage(msg: WorkerInboundMessage) {
+        this.handle(structuredClone(msg));
       }
     }
 
-    globalThis.Worker = MockWorker as unknown as typeof Worker;
+    globalThis.Worker = OutOfOrderMockWorker as unknown as typeof Worker;
     const loaded = await fetchFullCatalogData(meta, descZhMap);
 
+    const p1 = loaded.workerClient!.query({ ...DEFAULT_FILTERS, q: 'phys-repo-0' }, 1, 10);
+    const p2 = loaded.workerClient!.query({ ...DEFAULT_FILTERS, q: 'package' }, 1, 10);
+
+    const [r1, r2] = await Promise.all([p1, p2]);
+    expect(r1.totalCount).toBe(1);
+    expect(r2.totalCount).toBe(18);
+
+    loaded.workerClient!.dispose();
     expect(terminateSpy).toHaveBeenCalledTimes(1);
-    expect(loaded.repos).toEqual(expected.repos);
-    expect(loaded.searchText.length).toBe(expected.searchText.length);
   });
 
   it('terminates the active worker and rejects with AbortError on AbortController.abort()', async () => {

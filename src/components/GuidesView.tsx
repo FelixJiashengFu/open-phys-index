@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, Check, Link2 } from 'lucide-react';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { safeHttpUrl } from '../data/safeUrl';
 import { useGuides } from '../hooks/useGuides';
+import { useResolvedRepos } from '../hooks/useResolvedRepos';
 import { t } from '../i18n/translations';
 import type { Guide, Lang, RepoRecord } from '../types/catalog';
 import { DomainIcon } from './DomainIcon';
@@ -41,6 +42,8 @@ function GuideDetail({
   const headingRef = useRef<HTMLHeadingElement>(null);
   const [copied, setCopied] = useState(false);
   const domain = catalog.meta.domains.find((d) => d.id === guide.domain);
+  const stepTools = useMemo(() => guide.steps.map((s) => s.tool), [guide.steps]);
+  const { map: resolvedRepos } = useResolvedRepos(catalog, stepTools);
 
   const firstGuide = useRef(guide.id);
   useEffect(() => {
@@ -102,7 +105,7 @@ function GuideDetail({
 
       <ol className="mt-7">
         {guide.steps.map((step, i) => {
-          const repo = catalog.repoByNameLower.get(step.tool.toLowerCase());
+          const repo = resolvedRepos.get(step.tool.toLowerCase());
           const last = i === guide.steps.length - 1;
           return (
             <li key={step.tool} className="relative flex gap-4 pb-6">

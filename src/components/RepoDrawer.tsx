@@ -8,6 +8,7 @@ import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { safeGitCloneUrl, safeHttpUrl, safeInstallCmd } from '../data/safeUrl';
 import { findSimilarRepos } from '../data/searchEngine';
 import { useGuides } from '../hooks/useGuides';
+import { useResolvedRepos } from '../hooks/useResolvedRepos';
 import { SOURCE_LABELS, t } from '../i18n/translations';
 import type { Lang, RepoRecord } from '../types/catalog';
 import { BilingualDescription } from './BilingualDescription';
@@ -71,10 +72,50 @@ export function RepoDrawer({
     };
   }, []);
 
-  const similar = useMemo(
-    () => (repo && !isHydratingFull ? findSimilarRepos(catalog, repo, 6) : []),
-    [catalog, repo, isHydratingFull]
+  const [workerSimilar, setWorkerSimilar] = useState<{
+    catalog: LoadedCatalog;
+    fullNameLower: string;
+    repos: RepoRecord[];
+  } | null>(null);
+
+  useEffect(() => {
+    if (!repo || isHydratingFull || !catalog.workerClient) return;
+    let cancelled = false;
+    const targetName = repo.fullNameLower;
+    catalog.workerClient
+      .findSimilar(targetName, 6)
+      .then((repos) => {
+        if (!cancelled) {
+          setWorkerSimilar({ catalog, fullNameLower: targetName, repos });
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setWorkerSimilar({ catalog, fullNameLower: targetName, repos: [] });
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [catalog, repo, isHydratingFull]);
+
+  const similar = useMemo(() => {
+    if (!repo || isHydratingFull) return [];
+    if (catalog.workerClient) {
+      return workerSimilar &&
+        workerSimilar.catalog === catalog &&
+        workerSimilar.fullNameLower === repo.fullNameLower
+        ? workerSimilar.repos
+        : [];
+    }
+    return findSimilarRepos(catalog, repo, 6);
+  }, [catalog, repo, isHydratingFull, workerSimilar]);
+
+  const guideToolNames = useMemo(
+    () => (repo ? guides.flatMap((g) => g.steps.map((s) => s.tool)) : []),
+    [repo, guides],
   );
+  const { map: resolvedGuideRepos } = useResolvedRepos(catalog, guideToolNames);
 
   if (!repo) return null;
 
@@ -127,7 +168,9 @@ export function RepoDrawer({
     }
   };
 
-  const inGuides = guides.filter((g) => g.steps.some((s) => catalog.repoByNameLower.get(s.tool.toLowerCase()) === repo));
+  const inGuides = guides.filter((g) =>
+    g.steps.some((s) => resolvedGuideRepos.get(s.tool.toLowerCase())?.id === repo.id),
+  );
   const matchedDomains = catalog.meta.domains.filter((_, i) => (repo.domMask & (1 << i)) !== 0);
   const matchedSources = catalog.meta.sources.filter((_, i) => (repo.srcMask & (1 << i)) !== 0);
   const showHomepage = Boolean(homepageHref) && homepageHref.replace(/\/$/, '') !== repoHref.replace(/\/$/, '');
